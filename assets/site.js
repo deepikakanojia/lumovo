@@ -72,7 +72,7 @@ if(reqForm)reqForm.addEventListener('submit',function(e){
     gs.forEach(function(x){x.hidden=x!==g});
     all('[data-topic]').forEach(function(x){x.hidden=x!==t});
     mark(all('.path'),g?g.id:'');mark(all('.topic'),t?t.id:'');
-    if(jump&&g)(el===t?g.querySelector('.topics'):el).scrollIntoView({behavior:jump});
+    if(jump&&g)(el===t||el.closest('.book')?g.querySelector('.topics'):el).scrollIntoView({behavior:jump});
   }
   addEventListener('hashchange',function(){go('smooth')});go('instant');addEventListener('load',function(){if(location.hash)go('instant')});
 })();
@@ -81,3 +81,38 @@ document.querySelectorAll('.flip').forEach(function(b){b.addEventListener('click
   var on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);
   b.querySelector('.front').setAttribute('aria-hidden',on);b.querySelector('.back').setAttribute('aria-hidden',!on);
 })});
+// Maths book: turns the page by itself every 8 seconds while it is on screen. It waits while someone points at it or uses it, and stops once they turn a page.
+(function(){
+  var b=document.querySelector('.book');if(!b)return;
+  var pages=b.querySelector('.book-pages'),sp=[].slice.call(b.querySelectorAll('.spread')),tabs=[].slice.call(b.querySelectorAll('.book-tabs button')),pause=b.querySelector('.book-pause');
+  var phone=matchMedia('(max-width: 760px)'),at=0,seen=false,over=false,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
+  b.classList.add('on');
+  function show(n,quick){
+    at=(n+sp.length)%sp.length;b.classList.toggle('turned',at===1);
+    tabs.forEach(function(t,i){t.setAttribute('aria-pressed',i===at)});
+    sp.forEach(function(s,i){[].forEach.call(s.children,function(p){p.inert=!phone.matches&&i!==at})});
+    if(phone.matches&&quick!=='keep')pages.scrollTo({left:at*pages.clientWidth,behavior:quick?'instant':'smooth'});
+  }
+  function plan(){clearTimeout(timer);pause.textContent=auto?'Pause':'Play';if(auto&&seen&&!over&&!phone.matches)timer=setTimeout(function(){show(at+1);plan()},8000)}
+  function pick(n){auto=false;show(n);plan()}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(i)})});
+  b.querySelectorAll('.book-arrow').forEach(function(a){a.addEventListener('click',function(){pick(at+Number(a.dataset.step))})});
+  pause.addEventListener('click',function(){auto=!auto;over=false;plan()});
+  var c=b.querySelector('.book-cover');
+  c.addEventListener('mouseenter',function(){over=true;plan()});c.addEventListener('mouseleave',function(){over=false;plan()});
+  c.addEventListener('focusin',function(){over=true;plan()});c.addEventListener('focusout',function(){over=false;plan()});
+  c.addEventListener('touchstart',function(){auto=false;plan()},{passive:true});
+  pages.addEventListener('scroll',function(){if(!phone.matches)return;var n=Math.round(pages.scrollLeft/pages.clientWidth);if(n!==at)show(n,'keep')},{passive:true});
+  phone.addEventListener('change',function(){pages.scrollLeft=0;show(at,true);plan()});
+  function hash(){var i=sp.map(function(s){return s.id}).indexOf(location.hash.slice(1));if(i>=0){auto=false;show(i,true);plan()}}
+  addEventListener('hashchange',hash);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;plan()},{threshold:.4}).observe(c);
+  show(0,true);hash();plan();
+})();
+// Maths Mastery growth line: draws itself once when it comes on screen.
+(function(){
+  var g=document.querySelector('.grow');
+  if(!g||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  g.classList.add('wait');
+  var o=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){g.classList.remove('wait');o.disconnect()}},{threshold:.6});o.observe(g);
+})();
