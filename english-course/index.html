@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8-Hour English Course for Children | UpLeaf</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#4FC3F7;--sun:#FFD54F;--grass:#81C784;--coral:#FF7043;--purple:#9575CD;--pink:#F48FB1;--navy:#1A237E;--cream:#FFFDE7}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#E3F2FD 0%,#F3E5F5 50%,#E8F5E9 100%);color:#333;display:flex;flex-direction:column;height:100dvh}
+
+/* top bar */
+.topbar{flex:0 0 auto;background:linear-gradient(135deg,var(--sky),var(--purple));color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topbar b{font-family:'Fredoka One',cursive;font-size:16px;font-weight:400}
+.topbar span{font-size:12px;font-weight:800;background:rgba(255,255,255,.22);padding:3px 12px;border-radius:20px;white-space:nowrap}
+.progress{flex:0 0 auto;height:5px;background:rgba(0,0,0,.08)}
+.progress i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+
+/* stage: pages never scroll the window; they sit in a fixed area */
+.stage{flex:1 1 auto;min-height:0;position:relative}
+.page{display:none;position:absolute;inset:0;overflow:auto;padding:14px 14px 10px;animation:fade .25s ease}
+.page.active{display:flex;flex-direction:column;justify-content:center}
+.page>.wrap{width:100%;max-width:820px;margin:0 auto}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* bottom nav (in flow, not overlaying content) */
+.nav{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;padding:10px 16px;box-shadow:0 -4px 16px rgba(0,0,0,.1)}
+.btn{background:var(--purple);color:#fff;border:0;font-family:'Fredoka One',cursive;font-size:15px;padding:10px 22px;border-radius:25px;cursor:pointer}
+.btn:hover:not(:disabled){background:var(--navy)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.ind{font-weight:800;font-size:13px;color:var(--navy);text-align:center}
+
+/* shared */
+.label{font-family:'Fredoka One',cursive;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--purple);margin-bottom:4px}
+.title{font-family:'Fredoka One',cursive;font-size:clamp(20px,4.5vw,28px);color:var(--navy);margin-bottom:12px}
+.card{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 4px 20px rgba(0,0,0,.07)}
+.hero{text-align:center}
+.badge{display:inline-block;background:var(--sun);color:var(--navy);font-family:'Fredoka One',cursive;font-size:12px;padding:5px 16px;border-radius:20px;margin-bottom:10px;letter-spacing:1px}
+.hero h1{font-family:'Fredoka One',cursive;font-weight:400;font-size:clamp(26px,6vw,42px);color:var(--navy);line-height:1.2;margin-bottom:8px}
+.hero p.sub{font-size:14px;font-weight:600;color:#555;margin-bottom:12px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
+.pill{background:#EDE7F6;color:var(--navy);border-radius:30px;padding:5px 14px;font-weight:800;font-size:12px}
+.intro{border-left:6px solid var(--coral);text-align:left}
+.intro h2{font-family:'Fredoka One',cursive;font-weight:400;font-size:18px;color:var(--coral);margin-bottom:8px}
+.intro p{font-size:14px;line-height:1.6;color:#555}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{background:#FFF3E0;color:var(--coral);border:2px solid #FFCC80;border-radius:20px;padding:3px 12px;font-size:12px;font-weight:700}
+
+/* schedule */
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tl div{display:flex;gap:10px;align-items:center;background:#fafafa;border-radius:12px;padding:8px 12px;border-left:5px solid var(--c)}
+.tl em{font-style:normal;font-weight:800;font-size:12px;color:#888;width:62px;flex-shrink:0}
+.tl strong{display:block;font-size:13px}
+.tl small{font-size:11px;color:#888}
+
+/* session pages */
+.sh{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px 18px 0 0}
+.si{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:rgba(255,255,255,.6)}
+.sm{flex:1}
+.sn{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.65}
+.st{font-family:'Fredoka One',cursive;font-size:clamp(17px,4vw,21px);line-height:1.2}
+.stime{background:rgba(0,0,0,.08);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.sb{background:#fff;border-radius:0 0 18px 18px;padding:14px 18px 18px;box-shadow:0 4px 20px rgba(0,0,0,.07)}
+.desc{font-size:13px;color:#666;line-height:1.55}
+.s1 .sh{background:linear-gradient(135deg,#E3F2FD,#BBDEFB);color:#1565C0}
+.s2 .sh{background:linear-gradient(135deg,#FCE4EC,#F8BBD0);color:#880E4F}
+.s3 .sh{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);color:#1B5E20}
+.s4 .sh{background:linear-gradient(135deg,#FFF3E0,#FFE0B2);color:#E65100}
+.s5 .sh{background:linear-gradient(135deg,#EDE7F6,#D1C4E9);color:#4527A0}
+.s6 .sh{background:linear-gradient(135deg,#E0F7FA,#B2EBF2);color:#006064}
+
+.ex{background:var(--cream);border:2px dashed #FFD54F;border-radius:12px;padding:10px 14px;margin-top:10px}
+.ex h4,.rule h4,.prac h4{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.ex h4{color:#F57F17}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:5px;font-size:12.5px}
+.row:last-child{margin-bottom:0}
+.wrong{background:#FFEBEE;color:#C62828;border-radius:6px;padding:2px 9px;font-weight:700;text-decoration:line-through}
+.right{background:#E8F5E9;color:#2E7D32;border-radius:6px;padding:2px 9px;font-weight:700}
+.arrow{color:#999}
+.rule{background:linear-gradient(135deg,#EDE7F6,#E8EAF6);border-radius:12px;padding:10px 14px;margin-top:10px;border-left:4px solid var(--purple)}
+.rule h4{color:var(--purple)}
+.rule p{font-size:13px;color:#555;line-height:1.6}
+.prac{background:linear-gradient(135deg,#E8F5E9,#F1F8E9);border-radius:12px;padding:10px 14px;margin-top:10px;border-left:4px solid var(--grass)}
+.prac h4{color:#388E3C}
+.pi{font-size:13px;color:#555;padding:5px 0;border-bottom:1px dashed #C8E6C9;line-height:1.5}
+.pi:last-child{border-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#1565C0;color:#fff;padding:7px 10px;text-align:left;font-size:11px;letter-spacing:1px}
+td{padding:6px 10px;border-bottom:1px solid #E3F2FD}
+tr:nth-child(even) td{background:#F8FBFF}
+.vb{font-weight:800;color:#1565C0}.vp{font-weight:800;color:#C62828}.vs{color:#555;font-style:italic}
+
+.reward{background:linear-gradient(135deg,var(--sun),#FFAB40);border-radius:24px;padding:30px 24px;text-align:center}
+.reward h2{font-family:'Fredoka One',cursive;font-weight:400;font-size:clamp(22px,5vw,30px);color:#5D4037;margin-bottom:12px}
+.reward p{font-size:14px;color:#6D4C41;line-height:1.7;max-width:500px;margin:0 auto 16px}
+.stars{font-size:32px;letter-spacing:8px}
+.pg h2{font-family:'Fredoka One',cursive;font-weight:400;font-size:21px;color:var(--purple);margin-bottom:10px}
+.tip{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F0F0F0}
+.tip:last-child{border-bottom:0}
+.num{width:28px;height:28px;background:var(--purple);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+.tip p{font-size:14px;color:#555;line-height:1.6}
+@media(max-width:560px){.tl{grid-template-columns:1fr}.sh{padding:12px}.stime{display:none}}
+</style>
+<link rel="icon" href="../assets/upleaf-mark.svg" type="image/svg+xml">
+</head>
+<body>
+
+<div class="topbar"><a href="../index.html#children" style="color:#fff;font-weight:800;font-size:.85rem;text-decoration:none;white-space:nowrap">← UpLeaf</a><b>📚 My English Adventure</b><span id="top">Page 1</span></div>
+<div class="progress"><i id="bar"></i></div>
+
+<div class="stage" id="stage">
+
+<!-- 1 INTRO -->
+<section class="page"><div class="wrap hero">
+  <div class="badge">📚 Learning Plan for Children</div>
+  <h1>My English Adventure<br>8-Hour Course</h1>
+  <p class="sub">Fix common mistakes, tell your story, share your dreams ✨</p>
+  <div class="pills"><span class="pill">⏱️ 8 Hours</span><span class="pill">📖 6 Sessions</span><span class="pill">🎯 4 Grammar Skills</span><span class="pill">✏️ Write + Practice</span></div>
+  <div class="card intro">
+    <h2>📋 About This Course</h2>
+    <p>Lots of learners have amazing ideas but get stuck on the grammar. In this course you will fix the most common mistakes, one at a time, so your ideas come out perfectly. At the end you will <strong>write your own story</strong> about your future.</p>
+    <div class="tags"><span class="tag">Past Tense Verbs</span><span class="tag">I am vs I go</span><span class="tag">A / An / The</span><span class="tag">Prepositions</span><span class="tag">Sentence Building</span><span class="tag">Creative Writing</span></div>
+  </div>
+</div></section>
+
+<!-- 2 SCHEDULE -->
+<section class="page"><div class="wrap">
+  <div class="label">Overview</div><div class="title">📅 Your 8-Hour Schedule</div>
+  <div class="card"><div class="tl">
+    <div style="--c:#1565C0"><em>9:00 AM</em><span><strong>Session 1 — Past Tense Verbs</strong><small>90 min · The most important fix!</small></span></div>
+    <div style="--c:#F48FB1"><em>10:30 AM</em><span><strong>☕ Break</strong><small>15 min · Snack time!</small></span></div>
+    <div style="--c:#AD1457"><em>10:45 AM</em><span><strong>Session 2 — "I am" vs Simple Present</strong><small>90 min · Fix "I am go" forever</small></span></div>
+    <div style="--c:#FFD54F"><em>12:15 PM</em><span><strong>🍱 Lunch Break</strong><small>45 min</small></span></div>
+    <div style="--c:#2E7D32"><em>1:00 PM</em><span><strong>Session 3 — Articles: A / An / The</strong><small>60 min</small></span></div>
+    <div style="--c:#FF7043"><em>2:00 PM</em><span><strong>Session 4 — Prepositions</strong><small>60 min</small></span></div>
+    <div style="--c:#FFD54F"><em>3:00 PM</em><span><strong>☕ Break</strong><small>15 min</small></span></div>
+    <div style="--c:#4527A0"><em>3:15 PM</em><span><strong>Session 5 — Sentence Structure</strong><small>60 min</small></span></div>
+    <div style="--c:#00838F"><em>4:15 PM</em><span><strong>Session 6 — Rewrite Your Story</strong><small>60 min · The grand finale!</small></span></div>
+    <div style="--c:#FFD54F"><em>5:15 PM</em><span><strong>🏆 Done! Reward time!</strong><small>You finished 8 hours!</small></span></div>
+  </div></div>
+</div></section>
+
+<!-- 3 S1 a -->
+<section class="page"><div class="wrap s1">
+  <div class="sh"><div class="si">🕐</div><div class="sm"><div class="sn">Session 1 · Part 1 of 3</div><div class="st">Past Tense Verbs</div></div><div class="stime">⏱ 90 min</div></div>
+  <div class="sb">
+    <div class="desc">One of the most common mistakes is writing "I was go" and "I was eat." Today you will learn the correct past tense of 12 important verbs, then use them in sentences about your future life!</div>
+    <div class="ex"><h4>📌 Common Mistakes</h4>
+      <div class="row"><span class="wrong">I was go to downstory</span><span class="arrow">→</span><span class="right">I went downstairs</span></div>
+      <div class="row"><span class="wrong">I was come out</span><span class="arrow">→</span><span class="right">I came out</span></div>
+      <div class="row"><span class="wrong">I was do study</span><span class="arrow">→</span><span class="right">I studied</span></div>
+      <div class="row"><span class="wrong">I was sit on chair</span><span class="arrow">→</span><span class="right">I sat on the chair</span></div>
+      <div class="row"><span class="wrong">I was sleep</span><span class="arrow">→</span><span class="right">I slept</span></div>
+    </div>
+    <div class="rule"><h4>📏 The Rule</h4><p><strong>"Was" + base verb = ALWAYS WRONG.</strong><br>❌ I was go · ❌ I was eat · ❌ I was sleep<br>✅ Use the past tense form directly: went / ate / slept</p></div>
+  </div>
+</div></section>
+
+<!-- 4 S1 b -->
+<section class="page"><div class="wrap s1">
+  <div class="sh"><div class="si">🕐</div><div class="sm"><div class="sn">Session 1 · Part 2 of 3</div><div class="st">Past Tense Verb Table</div></div><div class="stime">⏱ 90 min</div></div>
+  <div class="sb"><table>
+    <tr><th>Base Verb</th><th>Past Tense</th><th>Example Sentence</th></tr>
+    <tr><td class="vb">go</td><td class="vp">went</td><td class="vs">I went to my office.</td></tr>
+    <tr><td class="vb">come</td><td class="vp">came</td><td class="vs">I came out of the bathroom.</td></tr>
+    <tr><td class="vb">eat</td><td class="vp">ate</td><td class="vs">I ate my breakfast.</td></tr>
+    <tr><td class="vb">sleep</td><td class="vp">slept</td><td class="vs">I slept at night.</td></tr>
+    <tr><td class="vb">sit</td><td class="vp">sat</td><td class="vs">I sat on the chair.</td></tr>
+    <tr><td class="vb">make</td><td class="vp">made</td><td class="vs">I made breakfast.</td></tr>
+    <tr><td class="vb">take</td><td class="vp">took</td><td class="vs">I took a shower.</td></tr>
+    <tr><td class="vb">wake</td><td class="vp">woke</td><td class="vs">I woke up at 7 AM.</td></tr>
+    <tr><td class="vb">drive</td><td class="vp">drove</td><td class="vs">I drove to work.</td></tr>
+    <tr><td class="vb">think</td><td class="vp">thought</td><td class="vs">I thought about my new idea.</td></tr>
+    <tr><td class="vb">say</td><td class="vp">said</td><td class="vs">Everyone said good morning.</td></tr>
+    <tr><td class="vb">wear</td><td class="vp">wore</td><td class="vs">I wore my slippers.</td></tr>
+  </table></div>
+</div></section>
+
+<!-- 5 S1 c -->
+<section class="page"><div class="wrap s1">
+  <div class="sh"><div class="si">🕐</div><div class="sm"><div class="sn">Session 1 · Part 3 of 3</div><div class="st">Practice Time</div></div><div class="stime">⏱ 90 min</div></div>
+  <div class="sb"><div class="prac" style="margin-top:0"><h4>✏️ Practice Activities</h4>
+    <div class="pi"><strong>Part A (20 min):</strong> Copy the verb table in your notebook. Cover the "Past Tense" column and test yourself.</div>
+    <div class="pi"><strong>Part B (25 min):</strong> Rewrite correctly: (1) "I was wake up." (2) "I was eat breakfast." (3) "I was drive car." (4) "I was think about car." (5) "I was sleep in night."</div>
+    <div class="pi"><strong>Part C (25 min):</strong> Write 8 sentences about "What I did yesterday" using verbs from the table.</div>
+    <div class="pi"><strong>Part D (20 min):</strong> Parent says 5 sentences in the native language — child writes them in English past tense.</div>
+  </div></div>
+</div></section>
+
+<!-- 6 S2 a -->
+<section class="page"><div class="wrap s2">
+  <div class="sh"><div class="si">🏃</div><div class="sm"><div class="sn">Session 2 · Part 1 of 2</div><div class="st">"I am" vs Simple Present</div></div><div class="stime">⏱ 90 min</div></div>
+  <div class="sb">
+    <div class="desc">Many learners write "I am go," "I am eat," "I am wash." Today you will learn exactly when to use "I am going" vs "I go" — and never mix them up again.</div>
+    <div class="ex"><h4>📌 Common Mistakes</h4>
+      <div class="row"><span class="wrong">I am go to downstory</span><span class="arrow">→</span><span class="right">I go downstairs</span></div>
+      <div class="row"><span class="wrong">I am eat my breakfast</span><span class="arrow">→</span><span class="right">I eat my breakfast</span></div>
+      <div class="row"><span class="wrong">I am wash my face</span><span class="arrow">→</span><span class="right">I wash my face</span></div>
+      <div class="row"><span class="wrong">I am drive a car</span><span class="arrow">→</span><span class="right">I drive a car</span></div>
+    </div>
+    <div class="rule"><h4>📏 The Three Tenses — Simple Chart</h4><p><strong>I eat breakfast</strong> → Habit / Routine (every day)<br><strong>I am eating breakfast</strong> → Right NOW<br><strong>I ate breakfast</strong> → Already done<br>❌ <strong>NEVER say:</strong> "I am eat," "I am go," "I am drive"</p></div>
+  </div>
+</div></section>
+
+<!-- 7 S2 b -->
+<section class="page"><div class="wrap s2">
+  <div class="sh"><div class="si">🏃</div><div class="sm"><div class="sn">Session 2 · Part 2 of 2</div><div class="st">Practice Time</div></div><div class="stime">⏱ 90 min</div></div>
+  <div class="sb"><div class="prac" style="margin-top:0"><h4>✏️ Practice Activities</h4>
+    <div class="pi"><strong>Part A (25 min):</strong> Sort into 3 columns — "Every Day / Right Now / Already Done": I eat lunch. I am eating lunch. I ate lunch. Then try: wake up, drive, study, sleep, wash face.</div>
+    <div class="pi"><strong>Part B (30 min):</strong> Complete 10 sentences: "Every morning I ___." "Right now I am ___." "Yesterday I ___." Use different verbs each time.</div>
+    <div class="pi"><strong>Part C (35 min):</strong> Write a paragraph "My Morning Routine" with at least 8 sentences in simple present. No "I am go" allowed!</div>
+  </div></div>
+</div></section>
+
+<!-- 8 S3 a -->
+<section class="page"><div class="wrap s3">
+  <div class="sh"><div class="si">📖</div><div class="sm"><div class="sn">Session 3 · Part 1 of 2</div><div class="st">Articles — A, An, The</div></div><div class="stime">⏱ 60 min</div></div>
+  <div class="sb">
+    <div class="desc">Articles are small words but very important. Today you will learn exactly when to use "a," "an," or "the" — and when to use nothing at all!</div>
+    <div class="ex"><h4>📌 Common Mistakes</h4>
+      <div class="row"><span class="wrong">go to bathroom</span><span class="arrow">→</span><span class="right">go to the bathroom</span></div>
+      <div class="row"><span class="wrong">make a breakfast</span><span class="arrow">→</span><span class="right">make breakfast</span></div>
+      <div class="row"><span class="wrong">get of bed</span><span class="arrow">→</span><span class="right">get out of bed</span></div>
+      <div class="row"><span class="wrong">sit on chair</span><span class="arrow">→</span><span class="right">sit on the chair</span></div>
+    </div>
+    <div class="rule"><h4>📏 Simple Rules</h4><p><strong>A / An</strong> = one thing, first mention ("I saw <strong>a</strong> dog.")<br><strong>The</strong> = a specific thing you both know ("I went to <strong>the</strong> bathroom.")<br><strong>Nothing</strong> = meals, sports, subjects ("I eat breakfast." "I play cricket.")<br><strong>AN</strong> before vowel sounds: <strong>an</strong> apple, <strong>an</strong> egg, <strong>an</strong> idea</p></div>
+  </div>
+</div></section>
+
+<!-- 9 S3 b -->
+<section class="page"><div class="wrap s3">
+  <div class="sh"><div class="si">📖</div><div class="sm"><div class="sn">Session 3 · Part 2 of 2</div><div class="st">Practice Time</div></div><div class="stime">⏱ 60 min</div></div>
+  <div class="sb"><div class="prac" style="margin-top:0"><h4>✏️ Practice Activities</h4>
+    <div class="pi"><strong>Part A (20 min):</strong> Fill in a / an / the / nothing: "I wake up and go to ___ bathroom. I brush ___ teeth. I eat ___ breakfast. I drive ___ car. I have ___ idea."</div>
+    <div class="pi"><strong>Part B (20 min):</strong> Look around the room. Write 10 sentences: "a/an" for new things, "the" for things already mentioned.</div>
+    <div class="pi"><strong>Part C (20 min):</strong> Rewrite with correct articles: "I wake up. I go to bathroom. I wash face. I eat breakfast. I take shower. I wear uniform. I go to school."</div>
+  </div></div>
+</div></section>
+
+<!-- 10 S4 a -->
+<section class="page"><div class="wrap s4">
+  <div class="sh"><div class="si">📍</div><div class="sm"><div class="sn">Session 4 · Part 1 of 2</div><div class="st">Prepositions</div></div><div class="stime">⏱ 60 min</div></div>
+  <div class="sb">
+    <div class="desc">Prepositions are little words like "in," "on," "at," "to," "out of." They tell us WHERE or HOW. Let's fix common mistakes with fun practice!</div>
+    <div class="ex"><h4>📌 Common Mistakes</h4>
+      <div class="row"><span class="wrong">get of bed</span><span class="arrow">→</span><span class="right">get out of bed</span></div>
+      <div class="row"><span class="wrong">go in my room</span><span class="arrow">→</span><span class="right">go to my room</span></div>
+      <div class="row"><span class="wrong">think how to a cake</span><span class="arrow">→</span><span class="right">think about how to make a cake</span></div>
+      <div class="row"><span class="right">enter my classroom ✅ (this one is correct!)</span></div>
+    </div>
+    <div class="rule"><h4>📏 Most Common Prepositions</h4><p><strong>IN</strong> = inside ("in the room")<br><strong>ON</strong> = on a surface ("on the chair")<br><strong>AT</strong> = a point/place ("at school," "at 7 AM")<br><strong>TO</strong> = direction ("go to school")<br><strong>OUT OF</strong> = leaving ("get out of bed")<br><strong>ABOUT</strong> = topic ("think about")</p></div>
+  </div>
+</div></section>
+
+<!-- 11 S4 b -->
+<section class="page"><div class="wrap s4">
+  <div class="sh"><div class="si">📍</div><div class="sm"><div class="sn">Session 4 · Part 2 of 2</div><div class="st">Practice Time</div></div><div class="stime">⏱ 60 min</div></div>
+  <div class="sb"><div class="prac" style="margin-top:0"><h4>✏️ Practice Activities</h4>
+    <div class="pi"><strong>Part A (20 min):</strong> Fill in in / on / at / to / out of: "I get ___ bed. I go ___ the bathroom. I sit ___ the chair. I think ___ my work. I arrive ___ school ___ 8 AM."</div>
+    <div class="pi"><strong>Part B (20 min):</strong> Draw a simple room. Write 8 sentences about where things are ("The book is on the table.").</div>
+    <div class="pi"><strong>Part C (20 min):</strong> Write 5 sentences about a day in your dream job, using a preposition in each.</div>
+  </div></div>
+</div></section>
+
+<!-- 12 S5 a -->
+<section class="page"><div class="wrap s5">
+  <div class="sh"><div class="si">🔗</div><div class="sm"><div class="sn">Session 5 · Part 1 of 2</div><div class="st">Sentence Structure</div></div><div class="stime">⏱ 60 min</div></div>
+  <div class="sb">
+    <div class="desc">Many learners write very long sentences — everything joined with "and then and then." Today you will break long sentences into short, clear ones and use joining words properly.</div>
+    <div class="ex"><h4>📌 Example — Long Sentence</h4>
+      <div class="row"><span class="wrong" style="text-decoration:none;line-height:1.5">"I wake up in the morning and I was come out then I was go to downstory and I make a breakfast and then I eat my breakfast and then I was do study..."</span></div>
+      <div class="row" style="color:#999">↓ Break it into clear sentences:</div>
+      <div class="row"><span class="right" style="line-height:1.5">"I woke up in the morning. I went downstairs and made breakfast. After eating, I studied for my exams."</span></div>
+    </div>
+    <div class="rule"><h4>📏 Sentence Connectors</h4><p><strong>Then</strong> = next action · <strong>After that</strong> = sequence<br><strong>Because</strong> = reason ("I study because I want to be a boss.")<br><strong>So</strong> = result ("I was tired, so I slept early.")<br><strong>But</strong> = contrast ("I wanted to sleep, but I had work.")</p></div>
+  </div>
+</div></section>
+
+<!-- 13 S5 b -->
+<section class="page"><div class="wrap s5">
+  <div class="sh"><div class="si">🔗</div><div class="sm"><div class="sn">Session 5 · Part 2 of 2</div><div class="st">Practice Time</div></div><div class="stime">⏱ 60 min</div></div>
+  <div class="sb"><div class="prac" style="margin-top:0"><h4>✏️ Practice Activities</h4>
+    <div class="pi"><strong>Part A (20 min):</strong> Break into 4 short sentences: "I wake up and I go to bathroom and I wash face and I brush teeth and I eat breakfast and I go to school."</div>
+    <div class="pi"><strong>Part B (20 min):</strong> Join with because / so / but: (1) "I study hard. I want a good job." (2) "I was hungry. I ate early." (3) "I wanted to watch phone. I had to sleep."</div>
+    <div class="pi"><strong>Part C (20 min):</strong> Write 5 good sentences about your favourite hobby — each complete and correct.</div>
+  </div></div>
+</div></section>
+
+<!-- 14 S6 a -->
+<section class="page"><div class="wrap s6">
+  <div class="sh"><div class="si">🏆</div><div class="sm"><div class="sn">Session 6 · Part 1 of 2 — Grand Finale!</div><div class="st">Rewrite Your Story</div></div><div class="stime">⏱ 60 min</div></div>
+  <div class="sb">
+    <div class="desc">First write a short story called "When I am 25 years old." Then rewrite it beautifully using everything you learned!</div>
+    <div class="ex"><h4>📌 Example Opening</h4>
+      <div class="row"><span class="wrong" style="text-decoration:none;line-height:1.5">"When I am 25 year old I am wake up in morning and wear slippers and go to bathroom..."</span></div>
+      <div class="row" style="color:#2E7D32;font-weight:700">✅ Corrected version:</div>
+      <div class="row"><span class="right" style="line-height:1.5">"When I am 25 years old, I will wake up in the morning, put on my slippers, and go to the bathroom..."</span></div>
+    </div>
+    <div class="rule"><h4>🌟 Checklist Before Submitting</h4><p>✅ No "I was go / I was eat / I was sleep"?<br>✅ No "I am go / I am eat / I am drive"?<br>✅ "the" before bathroom, room, chair?<br>✅ "out of bed" not "of bed"?<br>✅ Short, clear sentences?<br>✅ Added 3 new sentences?</p></div>
+  </div>
+</div></section>
+
+<!-- 15 S6 b -->
+<section class="page"><div class="wrap s6">
+  <div class="sh"><div class="si">🏆</div><div class="sm"><div class="sn">Session 6 · Part 2 of 2</div><div class="st">Step-by-Step Rewriting</div></div><div class="stime">⏱ 60 min</div></div>
+  <div class="sb"><div class="prac" style="margin-top:0"><h4>✏️ Steps</h4>
+    <div class="pi"><strong>Step 1 (10 min):</strong> Read your original story again. Underline every mistake you can find now.</div>
+    <div class="pi"><strong>Step 2 (30 min):</strong> Rewrite the full story in your notebook using all 4 rules: past tense, no "I am go," articles, prepositions.</div>
+    <div class="pi"><strong>Step 3 (10 min):</strong> Read your new version aloud. Does it sound right? Fix anything that feels wrong.</div>
+    <div class="pi"><strong>Step 4 (10 min):</strong> Add 3 NEW sentences. Make your dream even bigger!</div>
+  </div></div>
+</div></section>
+
+<!-- 16 REWARD -->
+<section class="page"><div class="wrap"><div class="reward">
+  <h2>🏆 You Did It! 8 Hours Complete!</h2>
+  <p>You studied past tense verbs, fixed "I am go" forever, learned articles, mastered prepositions, and rewrote your whole story. That is incredible hard work. Your dreams just got one step closer!</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+</div></div></section>
+
+<!-- 17 PARENT a -->
+<section class="page"><div class="wrap"><div class="card pg">
+  <h2>👩‍👧 Parent Guide — How to Help Your Child (1 of 2)</h2>
+  <div class="tip"><div class="num">1</div><p><strong>Do Session 1 first, every time.</strong> Past tense errors are among the most common. Mastering this one skill makes a big difference to writing.</p></div>
+  <div class="tip"><div class="num">2</div><p><strong>Use your child's own sentences as examples.</strong> Don't just correct — ask "What rule does this break?" This builds understanding, not just memory.</p></div>
+  <div class="tip"><div class="num">3</div><p><strong>Ask your child to tell you about their day in English every evening.</strong> 5 minutes daily beats 1 hour per week. Gently correct verb tense.</p></div>
+</div></div></section>
+
+<!-- 18 PARENT b -->
+<section class="page"><div class="wrap"><div class="card pg">
+  <h2>👩‍👧 Parent Guide — How to Help Your Child (2 of 2)</h2>
+  <div class="tip"><div class="num">4</div><p><strong>Encourage their hobbies!</strong> Ask your child to write one short English paragraph about something they made or did.</p></div>
+  <div class="tip"><div class="num">5</div><p><strong>Never correct all mistakes at once.</strong> One error type per week: Week 1 past tense, Week 2 "I am," Week 3 articles, Week 4 prepositions.</p></div>
+  <div class="tip"><div class="num">6</div><p><strong>Drawing is a great way in.</strong> Let your child draw a story first, then write it — the writing is often longer and richer.</p></div>
+</div></div></section>
+
+</div>
+
+<div class="nav">
+  <button class="btn" id="prev">← Previous</button>
+  <div class="ind" id="ind"></div>
+  <button class="btn" id="next">Next →</button>
+</div>
+
+<script>
+const pages=[...document.querySelectorAll('.page')],N=pages.length;
+let i=0;
+const $=id=>document.getElementById(id);
+function show(n){
+  i=Math.max(0,Math.min(N-1,n));
+  pages.forEach((p,k)=>p.classList.toggle('active',k===i));
+  pages[i].scrollTop=0;
+  $('ind').textContent='Page '+(i+1)+' of '+N;
+  $('top').textContent=(i+1)+' / '+N;
+  $('bar').style.width=((i+1)/N*100)+'%';
+  $('prev').disabled=i===0; $('next').disabled=i===N-1;
+}
+$('prev').onclick=()=>show(i-1);
+$('next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+let x0=null;
+document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>70)show(i+(d<0?1:-1));x0=null});
+show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volume · Formula Inventors Lab</title><meta name="description" content="Build boxes from unit cubes and discover why three dimensions are multiplied.">
+<link rel="stylesheet" href="styles/style.css"></head>
+<body data-module="volume">
+<header><div class="wrap"><div class="topline"><a class="home" href="index.html">← Home · Formula Inventors Lab</a></div>
+<h1 class="mh1">🧊 Volume</h1><p class="lead">Build boxes from unit cubes and discover why three dimensions are multiplied.</p></div></header>
+<main>
+<div class="progress-card"><div><strong>🚀 Your discovery progress</strong><div class="small" id="progressText"></div></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="badge" id="starCount"></div></div>
+
+<section class="lesson active" id="volume">
+<div class="section-head"><div class="eyebrow">Mission 5 · Build in three dimensions</div><h2>Volume: how much space can fit inside?</h2><p class="lead">Area covers a flat surface. Volume fills a 3D object. Build a box from unit cubes and discover why three dimensions are multiplied.</p></div>
+<div class="card">
+<h3>🧊 Stack unit cubes inside a box</h3><p>Each small cube is 1 unit × 1 unit × 1 unit = 1 cubic unit. Change the box dimensions.</p>
+<div class="controls">
+<label>Length <input id="boxL" max="6" min="1" type="range" value="4"/><strong id="boxLv">4</strong></label>
+<label>Width <input id="boxW" max="5" min="1" type="range" value="3"/><strong id="boxWv">3</strong></label>
+<label>Height <input id="boxH" max="4" min="1" type="range" value="2"/><strong id="boxHv">2</strong></label>
+</div>
+<div class="visual"><svg aria-label="Isometric box made from unit cubes" id="boxSvg" role="img" viewbox="0 0 460 270"></svg></div>
+<div class="metric-row"><div class="metric"><small>Base layer</small><strong id="baseLayer">12 cubes</strong></div><div class="metric"><small>Number of layers</small><strong id="layers">2</strong></div><div class="metric"><small>Total volume</small><strong id="boxVolume">24 cubic units</strong></div></div>
+<div class="formula">Volume = length × width × height</div>
+<div class="callout">First count the cubes in one flat layer (length × width). Then multiply by the number of layers (height). That is why three dimensions are multiplied.</div>
+</div>
+<div class="card soft-orange" style="margin-top:16px"><h3><span class="new">NEW</span>📦 Mission: pack exactly 30 cubes</h3><p>A shop needs a box that holds exactly <strong>30</strong> cubic units. Use the sliders above to design one. How many different boxes can you find?</p>
+
+<div class="callout">🎓 Challenge: which of your boxes needs the least cardboard? (Surface area = 2lw + 2lh + 2wh)</div>
+<button class="btn secondary" id="packCheck">Check my box</button><div class="feedback" id="packFb" aria-live="polite"></div></div>
+<button class="btn" onclick="complete('volume')">Volume builder badge ✓</button>
+</section>
+<footer>🌟 A formula is a shortcut for a relationship you understand. <a class="home" href="index.html">← Back to all topics</a></footer>
+</main>
+<script src="scripts/common.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function boxDraw(){let l=+$('boxL').value,w=+$('boxW').value,h=+$('boxH').value;$('boxLv').textContent=l;$('boxWv').textContent=w;$('boxHv').textContent=h;$('baseLayer').textContent=(l*w)+' cubes';$('layers').textContent=h;$('boxVolume').textContent=(l*w*h)+' cubic units';let s='',ox=135,oy=55,dx=30,dy=16,dz=30;for(let z=0;z<h;z++)for(let y=0;y<w;y++)for(let x=0;x<l;x++){let px=ox+(x-y)*dx,py=oy+(x+y)*dy-z*dz;let c=['#d9eaff','#b9d8ff','#a2c7f2'];s+=`<path d="M${px} ${py}l${dx} ${dy}l0 ${dz}l-${dx} -${dy}Z" fill="${c[0]}" stroke="#397bc6" stroke-width="1"/>`;s+=`<path d="M${px} ${py}l${dx} ${dy}l${dx} -${dy}l-${dx} -${dy}Z" fill="${c[1]}" stroke="#397bc6" stroke-width="1"/>`;s+=`<path d="M${px+dx} ${py+dy}l${dx} -${dy}v${dz}l-${dx} ${dy}Z" fill="${c[2]}" stroke="#397bc6" stroke-width="1"/>`;} $('boxSvg').innerHTML=s}
+['boxL','boxW','boxH'].forEach(id=>$(id).addEventListener('input',boxDraw));boxDraw();
+
+const packFound=new Set();
+$('packCheck').addEventListener('click',()=>{const l=+$('boxL').value,w=+$('boxW').value,h=+$('boxH').value,f=$('packFb'),v=l*w*h;
+ if(v===30){packFound.add(l+'×'+w+'×'+h);f.textContent='✓ '+l+' × '+w+' × '+h+' = 30. Boxes found: '+[...packFound].join(', ')+'.';complete('box')}
+ else f.textContent='That box holds '+v+' cubic units, not 30. '+(v<30?'It needs more cubes.':'It is too big.')});
+</script></body></html>

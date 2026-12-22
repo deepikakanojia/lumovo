@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula Inventors Lab: don't just learn formulas, discover how they work</title>
+<meta name="description" content="A free maths discovery lab for ages 8–14: perimeter, area, volume and circumference through experiments, predictions and games.">
+<link rel="stylesheet" href="styles/style.css"></head>
+<body data-module="home">
+<header><div class="wrap"><div class="topline"><div class="brand"><a href="../index.html#kids-maths" style="color:inherit;font-weight:600;margin-right:14px">← UpLeaf</a>🧪 FORMULA INVENTORS LAB</div><div class="pill">⭐ <span id="hStars">0 stars</span> · <span id="hLevel">Explorer</span></div></div>
+<div class="hero-grid"><div class="hero"><h1>Don't just learn formulas.<br><span style="color:#7357d8">Discover how they work.</span></h1>
+<p>Touch, move, predict, make mistakes and invent. Every topic is a lab experiment where the formula appears after you find the pattern. Made for ages 8 to 14.</p></div>
+<div class="hero-art"><svg viewBox="0 0 340 205" role="img" aria-label="A rectangle grid, triangle, circle and cube"><rect x="14" y="25" width="128" height="91" rx="5" fill="#e9e2ff" stroke="#7357d8" stroke-width="3"/><path d="M39.6 25V116M65.2 25V116M90.8 25V116M116.4 25V116M14 47.75H142M14 70.5H142M14 93.25H142" stroke="#9b88e8" stroke-width="1.5"/><path d="M178 116L226 27L274 116Z" fill="#ffe9d2" stroke="#e58a35" stroke-width="3"/><circle cx="285" cy="68" r="39" fill="#e0f6f1" stroke="#168b83" stroke-width="3"/><path d="M285 68L324 68M285 68L285 29" stroke="#168b83" stroke-width="2" stroke-dasharray="4 3"/><path d="M65 150L112 150L112 188L65 188Z" fill="#dfeeff" stroke="#397bc6" stroke-width="2"/><path d="M65 150L83 136L130 136L112 150M112 150L130 136L130 174L112 188" fill="#c8e0ff" stroke="#397bc6" stroke-width="2"/><text x="170" y="169" font-size="14" fill="#51428e" font-weight="700">See it. Build it. Explain it.</text></svg></div></div></div></header>
+<main>
+<div class="section-head"><div class="eyebrow">Choose an experiment</div><h2>Topics</h2></div>
+<div class="topics" id="topics"></div>
+<noscript><p>Open: <a href="perimeter.html">Perimeter</a> · <a href="area.html">Area</a> · <a href="volume.html">Volume</a> · <a href="circumference.html">Circumference</a> · <a href="units.html">Units</a> · <a href="challenges.html">Invent &amp; Solve</a></p></noscript>
+<div class="card soft-purple"><h3>🏅 Your inventor rank</h3><p>Earn stars by finishing missions. Rank up as you explore, predict and explain.</p><div class="rank" id="rank"></div><p class="small"><button class="btn secondary" id="rst">Reset my progress</button></p></div>
+<footer>Progress is saved only in this browser. No account needed.</footer></main>
+<script src="scripts/common.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function render(){
+
+ $('topics').innerHTML=Object.values(FIL.MODS).map(m=>{const n=FIL.got(Object.keys(FIL.MODS).find(k=>FIL.MODS[k]===m));return `<a class="card topic ${m.cls}" href="${m.file}"><div class="big-icon">${m.icon}</div><h3>${m.name}</h3><p>${m.blurb}</p><div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${n/m.total*100}%"></div></div><span class="small">${n} of ${m.total} missions</span><span class="btn go">Explore →</span></a>`}).join('');
+ $('hStars').textContent=FIL.stars()+' stars';$('hLevel').textContent=FIL.level();
+ $('rank').innerHTML=FIL.LV.map(l=>`<span class="badge${FIL.stars()>=l[1]?' got':''}">${l[0]} · ${l[1]}⭐</span>`).join('');
+}
+$('rst').onclick=()=>{if(confirm('Clear all stars and start again?')){FIL.reset();render()}};
+document.addEventListener('DOMContentLoaded',render);window.addEventListener('pageshow',render);
+</script></body></html>

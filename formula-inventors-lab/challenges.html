@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invent & Solve · Formula Inventors Lab</title><meta name="description" content="Combine what you know to solve shapes you have never seen.">
+<link rel="stylesheet" href="styles/style.css"></head>
+<body data-module="challenges">
+<header><div class="wrap"><div class="topline"><a class="home" href="index.html">← Home · Formula Inventors Lab</a></div>
+<h1 class="mh1">🧠 Invent & Solve</h1><p class="lead">Combine what you know to solve shapes you have never seen.</p></div></header>
+<main>
+<div class="progress-card"><div><strong>🚀 Your discovery progress</strong><div class="small" id="progressText"></div></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="badge" id="starCount"></div></div>
+
+<section class="lesson active" id="invent">
+<div class="section-head"><div class="eyebrow">Final mission · Think like a formula inventor</div><h2>Can you solve a shape you have never seen?</h2><p class="lead">Mathematicians often create a new solution by combining familiar ideas. Identify the parts, calculate each part, then add or subtract.</p></div>
+<div class="card">
+<h3>🏠 Challenge A: the house shape</h3><p>A house outline is made from a rectangle and a triangle roof. The rectangle is 8 m wide and 5 m high. The roof triangle has base 8 m and perpendicular height 3 m.</p>
+<div class="visual"><svg aria-label="House composite shape split into rectangle and triangle" role="img" viewbox="0 0 430 250"><path d="M90 115L215 28L340 115V220H90Z" fill="#f3eaff" stroke="#7357d8" stroke-width="3"></path><path d="M90 115H340M215 28V115" stroke="#e58a35" stroke-dasharray="6 4" stroke-width="2"></path><text fill="#8c5b1c" font-size="14" font-weight="bold" text-anchor="middle" x="215" y="85">Triangle roof</text><text fill="#51428e" font-size="15" font-weight="bold" text-anchor="middle" x="215" y="172">Rectangle body</text><text fill="#6b7188" font-size="12" text-anchor="middle" x="215" y="239">Split into two familiar shapes</text></svg></div>
+<div class="steps"><div class="step"><b>Rectangle</b>8 × 5 = 40 m²</div><div class="step"><b>Triangle</b>½ × 8 × 3 = 12 m²</div><div class="step"><b>Total</b>40 + 12 = 52 m²</div></div>
+<div class="formula">Total area = rectangle area + triangle area</div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>🧩 Challenge B: the missing corner</h3><p>A large rectangle is 10 cm by 8 cm. A smaller 3 cm by 2 cm rectangle is cut out of one corner. What is the remaining area?</p>
+<div class="visual"><svg aria-label="Large rectangle with smaller corner removed" role="img" viewbox="0 0 420 210"><path d="M65 30H350V175H150V115H65Z" fill="#e5f5ef" stroke="#168b83" stroke-width="3"></path><path d="M65 30H350V175H150V115H65Z" fill="none" stroke="#168b83" stroke-width="3"></path><rect fill="#fff" height="85" stroke="#d95d91" stroke-dasharray="5 4" stroke-width="2" width="85" x="65" y="30"></rect><text fill="#a33c6c" font-size="12" text-anchor="middle" x="108" y="72">cut-out</text><text fill="#176e66" font-size="15" font-weight="bold" text-anchor="middle" x="250" y="105">Remaining shape</text></svg></div>
+<div class="callout">Large area = 10 × 8 = 80 cm². Cut-out area = 3 × 2 = 6 cm². Remaining area = 80 − 6 = 74 cm².</div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>🏆 The formula inventor's checklist</h3>
+<p>Use this thinking routine whenever you see an unfamiliar shape.</p>
+<ol>
+<li><strong>Understand the question:</strong> Is it asking for perimeter, area or volume?</li>
+<li><strong>Draw and label:</strong> Mark known lengths, heights, radii and units.</li>
+<li><strong>Find familiar parts:</strong> Can you see rectangles, triangles, circles or cuboids?</li>
+<li><strong>Choose a strategy:</strong> Cover, count, multiply, rearrange, add or subtract.</li>
+<li><strong>Build the relationship:</strong> Explain why the operations make sense.</li>
+<li><strong>Check the unit:</strong> length units, square units or cubic units?</li>
+<li><strong>Check your answer:</strong> Does it make sense in the real world?</li>
+</ol>
+</div>
+<div class="card soft-purple">
+<h3>🎓 Final boss: explain, don't just answer</h3>
+<div class="question">A garden is 9 m long and 4 m wide. You want to put a fence around it AND lay grass over it. What two measurements do you need?</div>
+<div class="quiz-options" data-answer="Perimeter and area"><button>Area and volume</button><button>Perimeter and area</button><button>Length and volume</button></div><div class="feedback"></div>
+<div class="question">A box is 5 cm long, 3 cm wide and 2 cm high. What does 5 × 3 × 2 calculate?</div>
+<div class="quiz-options" data-answer="Volume"><button>Perimeter</button><button>Area</button><button>Volume</button></div><div class="feedback"></div>
+<button class="btn" onclick="complete('invent')">I am a Formula Inventor! 🏆</button>
+</div>
+</section>
+<footer>🌟 A formula is a shortcut for a relationship you understand. <a class="home" href="index.html">← Back to all topics</a></footer>
+</main>
+<script src="scripts/common.js"></script>
+<script>
+
+</script></body></html>

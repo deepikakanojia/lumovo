@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" role="img" aria-label="UpLeaf">
+  <defs>
+    <linearGradient id="ulLeaf" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#3FA34D"/>
+      <stop offset="1" stop-color="#A6D94A"/>
+    </linearGradient>
+    <linearGradient id="ulArrow" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1E4FD8"/>
+      <stop offset="1" stop-color="#22B8E0"/>
+    </linearGradient>
+  </defs>
+  <path d="M14 86C10 52 38 22 78 22C74 58 50 84 14 86Z" fill="url(#ulLeaf)"/>
+  <path d="M16 84Q40 60 68 32" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+  <path d="M20 91C60 93 93 70 102 28" fill="none" stroke="url(#ulArrow)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M106 7L113 30L91 25Z" fill="#22B8E0" stroke="#22B8E0" stroke-width="2" stroke-linejoin="round"/>
+</svg>

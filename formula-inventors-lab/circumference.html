@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circle Detective Lab: discover how the circle formula is invented</title>
+<meta name="description" content="A free interactive maths workbook where children discover pi and the circumference formula C = 2πr through experiments, not memorising.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F2A5C;--ink:#26304F;--pink:#E83E8C;--blue:#2F80ED;--or:#FF8A3D;--teal:#14B8A6;--pur:#7C5CFF;--grn:#3DB35A;--gold:#C98F00;--yel:#FFC93C}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 Fredoka,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:#F5F8FF}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}
+.w{max-width:760px;margin:auto;padding:0 18px}
+.hero{background:var(--navy);color:#fff;padding:40px 0 30px}
+.hero h1{font-size:clamp(42px,10vw,76px);font-weight:600;margin:0}
+.hero p{color:#DCE3FF;max-width:30em}
+.hero .sub{color:var(--yel);font-weight:500;font-size:1.25em;margin:.2em 0 .6em}
+.ring{width:90px;height:90px;border:8px solid var(--pink);border-radius:50%;display:grid;place-items:center;color:var(--yel);font-size:34px;flex:none}
+.un{display:flex;max-width:0;overflow:hidden;transition:max-width 2.4s ease-in-out;margin-top:8px}
+.un.on{max-width:100%}
+.un i{flex:0 0 31.85%;background:var(--blue);color:#fff;text-align:center;font-style:normal;border-radius:6px;margin-right:2px;padding:2px 0}
+.un i:nth-child(2){background:#78AEF5}.un .bit{flex:0 0 4.46%;background:var(--yel);margin:0}
+.th{height:8px;background:var(--pink);border-radius:4px;max-width:0;transition:max-width 2.4s ease-in-out;margin-top:14px}.th.on{max-width:100%}
+button{font:inherit;cursor:pointer;border:2px solid var(--c,var(--navy));background:#fff;color:var(--c,var(--navy));border-radius:999px;padding:6px 16px;font-weight:500}
+button:hover{background:var(--c,var(--navy));color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero button{--c:var(--yel);background:transparent;margin-top:14px}
+nav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:2px solid #D9DDEA}
+nav .w{display:flex;gap:6px;justify-content:space-between;padding:8px 18px;align-items:center}
+nav a{width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;text-decoration:none;font-weight:600;position:relative}
+nav a.d::after{content:"★";position:absolute;right:-4px;top:-8px;color:var(--yel);font-size:17px;-webkit-text-stroke:1px var(--gold)}
+nav span{font-size:14px;color:#6B7494;flex:1;text-align:right;padding-right:8px}
+section{padding:34px 0 8px;border-top:6px solid var(--c)}
+section h2{font-size:clamp(26px,6vw,36px);color:var(--c)}
+section h2 small{display:block;font-size:.5em;color:#6B7494;font-weight:400}
+.card{border:2px solid var(--c);border-radius:14px;padding:14px 18px;margin:14px 0;background:#fff}
+.say{border-left:6px solid var(--yel);background:#FFF6D6;padding:10px 14px;border-radius:0 12px 12px 0;margin:14px 0}
+.big{font-size:1.5em;font-weight:600;text-align:center;margin:.3em 0}
+.P{color:var(--pink)}.B{color:var(--blue)}.O{color:var(--or)}.T{color:var(--teal)}.U{color:var(--pur)}
+input,textarea{font:inherit;border:2px solid #B9C0D6;border-radius:10px;padding:4px 10px;width:6em;max-width:100%}
+textarea{width:100%;min-height:70px;display:block;margin:6px 0}
+em.m{font-style:normal;margin-left:8px;font-weight:500}
+.ok{color:var(--grn)}.no{color:var(--pink)}
+table{border-collapse:collapse;width:100%;text-align:center}
+td,th{border-bottom:1px solid #D9DDEA;padding:4px}
+th{background:var(--c);color:#fff}
+.rev{background:#EEF4FF;border-radius:12px;padding:8px 14px;margin:10px 0}
+svg{max-width:100%;height:auto;display:block;margin:auto}
+details{border:2px solid var(--c);border-radius:14px;margin:12px 0;background:#fff}
+summary{cursor:pointer;padding:10px 16px;font-weight:600;color:var(--c)}
+details>div{padding:0 16px 12px}
+.x{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;font-size:.95em}
+.x b{color:var(--c)}
+.opts{display:grid;gap:6px;margin:6px 0}.opts button{text-align:left;border-radius:12px}
+.opts button.r{background:var(--grn);border-color:var(--grn);color:#fff}.opts button.w{background:#fff;border-color:var(--pink);color:var(--pink);text-decoration:line-through}
+.fin{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.done{--c:var(--gold);margin:18px 0}.done.on{background:var(--yel);color:var(--navy)}
+#cert{--c:var(--gold)}
+.cert{border:6px double var(--gold);border-radius:18px;text-align:center;padding:24px;background:#fff}
+footer{padding:30px 18px;text-align:center;color:#6B7494;font-size:14px}
+.pc header,.pc nav,.pc main>section:not(#cert),.pc footer,.pc .noprint{display:none}
+@media (prefers-reduced-motion:reduce){.un,.th{transition:none}}
+@media (max-width:520px){.x{grid-template-columns:1fr}}
+.fi .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}.fi .visual{background:#f2faf8;border-radius:14px;padding:10px}
+.fi .metric-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.fi .metric{background:#f5f8ff;border:1px solid #D9DDEA;border-radius:12px;padding:8px 12px}.fi .metric small{display:block;color:#6B7494;font-size:.8rem}
+.fi .callout{border-left:6px solid var(--yel);background:#FFF6D6;padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}.fi .formula{font-weight:600;font-size:1.3em;margin:8px 0}.fi svg{max-width:100%}
+.hb{background:#1F2A5C;padding:8px 18px}.hb a{color:#FFC93C;font-weight:600;text-decoration:none}
+/* WIDE-SCREEN */
+@media(min-width:1000px){.w{max-width:min(1600px,94vw)}
+ main.w>section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px;align-items:start}
+ main.w>section>*{grid-column:1/-1}main.w>section>.card{grid-column:auto;margin:0!important}
+ .hero .w>*{max-width:900px}}
+</style>
+</head>
+<body data-module="circumference"><div class="hb"><a href="index.html">← Home · Formula Inventors Lab</a></div>
+<header class="hero"><div class="w">
+<div style="display:flex;gap:18px;align-items:center"><div class="ring" aria-hidden="true">π</div><div><h1>Circle Detective Lab</h1><div class="sub">Discover how a formula is invented</div></div></div>
+<p>You will not memorise the circle formula. You will measure, spot a pattern and build it yourself, like a real mathematician. You need a ruler, thread, and a few round things: lids, a plate, a bowl.</p>
+<div class="th" id="th"></div>
+<div class="un" id="un"><i>d</i><i>d</i><i>d</i><i class="bit"></i></div>
+<button id="unw">Unwrap a circle and see what happens</button>
+</div></header>
+<nav aria-label="Missions"><div class="w" id="nav"></div></nav>
+<main class="w">
+
+<section id="m1" style="--c:var(--teal)">
+<h2>Mission 1: What is circumference?</h2>
+<div class="big">Circumference is the distance <span class="P">all the way around</span> a circle.</div>
+<div class="card"><svg viewBox="0 0 640 150" role="img" aria-label="Four round things: a cake with ribbon, a bicycle wheel, a tree trunk with tape, a garden with fence">
+<g stroke="#1F2A5C" stroke-width="3"><ellipse cx="80" cy="95" rx="50" ry="14" fill="#F7B2CF"/><rect x="30" y="55" width="100" height="40" fill="#F7B2CF" stroke="none"/><ellipse cx="80" cy="55" rx="50" ry="14" fill="#FFE9F2"/><path d="M30 78Q80 100 130 78V92Q80 114 30 92Z" fill="#E83E8C"/>
+<circle cx="240" cy="75" r="46" fill="none" stroke-width="8"/><circle cx="240" cy="75" r="56" fill="none" stroke="#E83E8C" stroke-dasharray="8 6"/>
+<rect x="365" y="30" width="46" height="100" fill="#B07A4C"/><path d="M365 75Q388 88 411 75V95Q388 108 365 95Z" fill="#FFC93C"/><circle cx="388" cy="28" r="26" fill="#6CC97A"/>
+<circle cx="540" cy="75" r="50" fill="#A5DDA0"/><circle cx="540" cy="75" r="52" fill="none" stroke="#B07A4C" stroke-width="6" stroke-dasharray="3 5"/></g></svg>
+<p>The ribbon, the tyre, the tape and the fence all go <b>all the way around</b>. That distance is the circumference. It is a length, so we measure it in cm or m.</p></div>
+<div class="card"><b>String trace.</b> Lay a piece of string around a lid, pinch where it meets, pull it straight and measure it.
+<p>1. Are we measuring the space inside or the distance around?<br>
+<span class="fin"><button data-o="1">The space inside</button><button data-o="2">The distance around</button><em class="m" id="q1"></em></span></p>
+<p>2. Predict: if the circle gets bigger, the circumference gets…<br>
+<span class="fin"><button data-p="s">shorter</button><button data-p="a">the same</button><button data-p="l">longer</button><em class="m" id="q2"></em></span> Test it with a bigger object!</p></div>
+<button class="done" data-m="1">Mark Mission 1 done</button>
+</section>
+
+<section id="m2" style="--c:var(--or)">
+<h2>Mission 2: Discover π <small>the secret number hiding in every circle</small></h2>
+<div class="card"><b>The experiment.</b> Wrap thread once around an object (<b class="P">circumference, C</b>). Measure straight across the middle (<b class="B">diameter, d</b>). Divide C by d. Do it for a small lid, a plate and a bowl.</div>
+<div class="card"><b>Detective Dot's notebook</b>
+<table><tr><th>Object<th>C<th>d<th>C ÷ d<tr><td>Small lid<td>31.4 cm<td>10 cm<td>3.14<tr><td>Plate<td>62.8 cm<td>20 cm<td>3.14<tr><td>Large bowl<td>94.2 cm<td>30 cm<td>3.14</table>
+<div class="say">The circles are different sizes. <b>What number keeps appearing?</b> Write your idea before you read on.<textarea aria-label="My idea"></textarea></div></div>
+<div class="card"><b>Or try a virtual thread.</b> Slide to pick a circle, then add it to your table.
+<svg viewBox="0 0 300 180" aria-hidden="true"><circle id="cir" cx="150" cy="90" r="40" fill="#FFF4F8" stroke="#E83E8C" stroke-width="5"/><line id="dl" x1="110" y1="90" x2="190" y2="90" stroke="#2F80ED" stroke-width="4"/></svg>
+<div class="fin"><label>Diameter <input id="sl" type="range" min="2" max="40" value="10" style="width:12em"> <b id="dv">10</b> cm</label></div>
+<div class="fin"><span>Thread around it: <b class="P" id="cv"></b> cm</span><button id="add">Add to my table</button></div>
+<table id="tb"><tr><th>d (cm)<th>C (cm)<th>C ÷ d</table></div>
+<button data-r="r2">I found it! Reveal the secret</button>
+<div class="rev" id="r2" hidden><div class="big">This number is called π (pi). π ≈ 3.14</div>
+<p>π is the <b>ratio</b> of circumference to diameter: how many diameters fit around a circle. Unwrap any circle and you get <b>3 diameters and a little bit</b>. <i>Your hand measurements may say 3.1 or 3.2. That is fine!</i></p>
+<div class="big"><span class="P">C</span> ÷ <span class="B">d</span> = π, so <span class="P">C</span> = π × <span class="B">d</span></div>
+<p>Quick check: plate, d = 20 cm. C = 3.14 × <input data-a="20" inputmode="decimal"> = <input data-a="62.8" inputmode="decimal"> cm <button data-c>Check</button><em class="m"></em></p></div>
+<button class="done" data-m="2">Mark Mission 2 done</button>
+</section>
+
+<section id="m3" style="--c:var(--pur)">
+<h2>Mission 3: Discover the diameter</h2>
+<div class="card"><svg viewBox="0 0 320 210" role="img" aria-label="A circle with centre, radius and diameter"><circle cx="160" cy="105" r="90" fill="#F2EEFF" stroke="#E83E8C" stroke-width="5"/>
+<line x1="70" y1="105" x2="250" y2="105" stroke="#2F80ED" stroke-width="4" stroke-dasharray="9 5"/><line x1="160" y1="105" x2="250" y2="105" stroke="#FF8A3D" stroke-width="7"/><circle cx="160" cy="105" r="5" fill="#1F2A5C"/>
+<text x="205" y="94" fill="#FF8A3D" font-weight="600" text-anchor="middle">radius</text><text x="115" y="94" fill="#2F80ED" font-weight="600" text-anchor="middle">diameter</text><text x="160" y="130" text-anchor="middle" fill="#1F2A5C">centre</text></svg>
+<p><b class="O">Radius</b>: from the centre to the edge. <b class="B">Diameter</b>: from edge to edge, straight through the centre.</p></div>
+<div class="say"><b>How many radii fit inside one diameter?</b> Fold a paper circle in half to help.
+<span class="fin"><input data-a="2" inputmode="numeric"><button data-c>Check</button><em class="m"></em></span></div>
+<div class="rev"><svg viewBox="0 0 300 60" aria-hidden="true"><rect x="20" y="10" width="130" height="30" rx="6" fill="#FF8A3D"/><rect x="150" y="10" width="130" height="30" rx="6" fill="#14B8A6"/><text x="85" y="31" fill="#fff" text-anchor="middle" font-weight="600">r</text><text x="215" y="31" fill="#fff" text-anchor="middle" font-weight="600">r</text><path d="M20 50H280" stroke="#2F80ED" stroke-width="4"/></svg>
+<div class="big"><span class="B">d</span> = <span class="O">r</span> + <span class="T">r</span> = 2 × r</div></div>
+<p>Quick checks: r = 3 cm, d = <input data-a="6" inputmode="decimal"> cm &nbsp; d = 16 cm, r = <input data-a="8" inputmode="decimal"> cm <button data-c>Check</button><em class="m"></em></p>
+<button class="done" data-m="3">Mark Mission 3 done</button>
+</section>
+
+<section id="m4" style="--c:var(--pink)">
+<h2>Mission 4: Invent the formula</h2>
+<p>You made two discoveries. Join them like puzzle pieces.</p>
+<div class="card"><svg viewBox="0 0 330 150" role="img" aria-label="The circumference is 3.14 diameters, which is 6.28 radii">
+<g font-weight="600" fill="#fff" text-anchor="middle"><rect x="5" y="10" width="100" height="26" rx="5" fill="#2F80ED"/><rect x="105" y="10" width="100" height="26" rx="5" fill="#78AEF5"/><rect x="205" y="10" width="100" height="26" rx="5" fill="#2F80ED"/><rect x="305" y="10" width="14" height="26" rx="3" fill="#FFC93C"/>
+<text x="55" y="28">d</text><text x="155" y="28">d</text><text x="255" y="28">d</text></g>
+<text x="5" y="58" font-size="13" fill="#E83E8C">C = 3.14 diameters</text>
+<g fill="#fff" font-weight="600" text-anchor="middle"><rect x="5" y="80" width="50" height="26" fill="#FF8A3D"/><rect x="55" y="80" width="50" height="26" fill="#14B8A6"/><rect x="105" y="80" width="50" height="26" fill="#FF8A3D"/><rect x="155" y="80" width="50" height="26" fill="#14B8A6"/><rect x="205" y="80" width="50" height="26" fill="#FF8A3D"/><rect x="255" y="80" width="50" height="26" fill="#14B8A6"/><rect x="305" y="80" width="14" height="26" fill="#FFC93C"/></g>
+<text x="5" y="128" font-size="13" fill="#E83E8C">Each d is 2 radii, so C = 6.28 radii</text></svg></div>
+<ol id="st" style="font-size:1.15em"></ol>
+<button id="nx" style="--c:var(--pink)">Show the next step</button>
+<div class="card"><b>Test it.</b> Try any radius: <input id="rr" value="5" inputmode="decimal"> cm <div id="ro" style="margin-top:6px"></div></div>
+<p>Where does each part come from? <b>π</b> comes from comparing circumference with diameter. The <b>2</b> comes from a diameter holding two radii.</p>
+<button class="done" data-m="4">Mark Mission 4 done</button>
+</section>
+
+<section id="m5" style="--c:var(--blue)">
+<h2>Mission 5: Real-world challenges <small>use π = 3.14 and your discoveries</small></h2>
+<div id="ch"></div>
+<button class="done" data-m="5">Mark Mission 5 done</button>
+</section>
+
+<section id="m6" style="--c:var(--grn)">
+<h2>Mission 6: Hands-on experiments</h2>
+<div id="ex"></div>
+<button class="done" data-m="6">Mark Mission 6 done</button>
+</section>
+
+<section id="m7" style="--c:var(--gold)">
+<h2>Mission 7: Formula detective game</h2>
+<h3>Multiple choice</h3><div id="mq"></div>
+<h3>Find the mistake</h3><div id="mk"></div>
+<h3>Missing numbers</h3>
+<div class="card" id="mn"></div>
+<h3>Explain your reasoning</h3>
+<div class="card"><p>1. A friend says a bigger circle needs more ribbon. Use the thread experiment to explain why.</p><textarea></textarea>
+<p>2. Explain to a younger child where the <b>2</b> in C = 2πr comes from.</p><textarea></textarea>
+<button data-r="ex7">See a sample answer</button><div class="rev" id="ex7" hidden>1. A bigger circle has a bigger diameter, and C is about 3.14 diameters, so the thread is longer. 2. Two radii make one diameter, so in C = π × d we swap d for 2 × r and get C = 2πr.</div></div>
+<h3>The final challenge</h3>
+<div class="card" style="--c:var(--pink)"><p><b>A circular flower bed has a radius of 7 metres. How much edging is needed to go around it?</b></p>
+<p>1. What are we measuring? The distance around (the circumference).<br>
+2. Discovery 1: C = π × d. &nbsp; Discovery 2: d = 2 × r.<br>
+3. Build it: C = π × (2 × r) = 2πr.</p>
+<div class="fin"><span>d = 2 × 7 = <input data-a="14" inputmode="decimal"> m</span><span>C = 3.14 × 14 = <input data-a="43.96" inputmode="decimal"> m</span><button data-c>Check</button><em class="m"></em></div></div>
+<div class="card" style="--c:var(--pur)"><b>Bonus: a brand-new case.</b> A half-circle pond has a straight side of 10 m (its diameter). A fence goes only along the curved edge. Invent a formula for the curved edge. What is its length?
+<div class="fin"><input data-a="15.7" inputmode="decimal"> m <button data-c>Check</button><em class="m"></em><button data-r="bn">Reveal the formula</button></div>
+<div class="rev" id="bn" hidden>The curve is half a circle: curved edge = ½ × π × d = ½ × 3.14 × 10 = 15.7 m. You just invented a formula.</div></div>
+<button class="done" data-m="7">Mark Mission 7 done</button>
+</section>
+
+<section id="mfi" style="--c:var(--teal)"><h2>Bonus lab: change the radius <small>from the original Formula Inventors tab</small></h2><div class="fi"><div class="card soft-teal">
+<h3>🧵 Experiment A: measure around a circle</h3><p>Wrap thread around a circular lid, mark the point where it meets, straighten the thread and measure it. That distance is circumference.</p>
+<div class="visual"><svg aria-label="Circle with radius diameter and circumference" role="img" viewbox="0 0 430 190"><circle cx="150" cy="92" fill="#e5f7f3" r="65" stroke="#168b83" stroke-width="3"></circle><path d="M85 92H215" stroke="#397bc6" stroke-width="3"></path><path d="M150 92L215 92" stroke="#e58a35" stroke-width="4"></path><circle cx="150" cy="92" fill="#20243a" r="4"></circle><text fill="#20243a" font-size="12" text-anchor="middle" x="150" y="80">centre</text><text fill="#397bc6" font-size="12" text-anchor="middle" x="150" y="113">diameter</text><text fill="#a35c13" font-size="12" x="184" y="83">radius</text><path d="M238 55Q290 92 238 129" fill="none" stroke="#168b83" stroke-width="3"></path><text fill="#168b83" font-size="14" font-weight="bold" x="275" y="94">around</text><text fill="#168b83" font-size="12" x="275" y="113">= circumference</text></svg></div>
+<div class="controls"><label>Radius: <input id="circleR" max="8" min="1" type="range" value="4"/><strong id="circleRv">4</strong> cm</label></div>
+<div class="metric-row"><div class="metric"><small>Diameter = 2 × radius</small><strong id="diameter">8 cm</strong></div><div class="metric"><small>Circumference ≈ π × diameter</small><strong id="circum">25.13 cm</strong></div><div class="metric"><small>π (pi)</small><strong>≈ 3.1416</strong></div></div>
+<div class="callout">Try measuring three different circular objects. Divide circumference by diameter each time. Your answers should be close to 3.14. This constant ratio is called π (pi).</div>
+<div class="formula">C = π × diameter = 2πr</div>
+</div></div></section>
+<section id="cert" style="--c:var(--gold)">
+<h2>Your certificate</h2>
+<div class="cert"><h3>Certificate of Detective Excellence</h3><p>Awarded to</p><p><input id="nm" style="width:14em;text-align:center" placeholder="Your name" aria-label="Your name"></p>
+<p>for discovering that <b>C = 2πr</b> by measuring, finding patterns and thinking clearly.</p><div id="stars" style="font-size:30px;color:var(--yel)"></div></div>
+<p class="noprint"><button id="pr">Print certificate</button> <button id="rs">Start again</button></p>
+<details style="--c:var(--navy)"><summary>For parents and teachers</summary><div>
+<p>Let the child predict and write before pressing any reveal. Thin, non-stretchy thread works best. Hand measurements give C ÷ d between about 3.0 and 3.3. All answers use π = 3.14. The real test is the bonus pond: can the child spot what to measure, find the relationship and build a new formula?</p></div></details>
+</section>
+</main>
+<footer>Circle Detective Lab. Free to read, share and teach with.</footer>
+
+<script src="scripts/common.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],P=3.14;
+let done={};try{done=JSON.parse(localStorage.getItem('cdl')||'{}')}catch(e){}
+const C=['','--teal','--or','--pur','--pink','--blue','--grn','--gold'];
+$('#nav').innerHTML=[1,2,3,4,5,6,7].map(i=>`<a href="#m${i}" style="--c:var(${C[i]})" aria-label="Mission ${i}" id="n${i}">${i}</a>`).join('')+'<span id="cnt"></span>';
+function paint(){let n=0;for(let i=1;i<8;i++){const d=!!done[i];n+=d;$('#n'+i).classList.toggle('d',d);const b=$(`[data-m="${i}"]`);b.classList.toggle('on',d);b.textContent=d?`★ Mission ${i} done`:`Mark Mission ${i} done`}
+$('#cnt').textContent=n+' of 7 stars';if(window.FIL)FIL.report('circumference',n);$('#stars').textContent='★'.repeat(n)+'☆'.repeat(7-n);try{localStorage.setItem('cdl',JSON.stringify(done))}catch(e){}}
+document.addEventListener('click',e=>{const t=e.target;let b;
+if(b=t.closest('[data-m]')){done[b.dataset.m]=!done[b.dataset.m];paint()}
+if(b=t.closest('[data-r]')){const r=$('#'+b.dataset.r);r.hidden=!r.hidden}
+if(b=t.closest('[data-c]')){const ins=$$('input[data-a]',b.closest('p,.fin,div'));const ok=ins.length&&ins.every(i=>{const v=parseFloat(i.value.replace(',','.'));return Math.abs(v-+i.dataset.a)<=Math.max(.06,.003*+i.dataset.a)});const m=b.parentElement.querySelector('em.m')||b.nextElementSibling;m.textContent=ok?'Yes! Well done.':'Not quite. Try again, or use the hint.';m.className='m '+(ok?'ok':'no')}
+if(b=t.closest('[data-o]')){$('#q1').textContent=b.dataset.o==2?'Yes! Circumference is the distance around.':'Look again: circumference is the distance around.';$('#q1').className='m '+(b.dataset.o==2?'ok':'no')}
+if(b=t.closest('[data-p]')){$('#q2').textContent=b.dataset.p=='l'?'Test it: a bigger circle has a longer way around.':'Test it with a bigger object, then see if you were right.'}
+});
+paint();
+$('#unw').onclick=()=>{$('#un').classList.toggle('on');$('#th').classList.toggle('on')};
+// Mission 2 virtual thread
+const sl=$('#sl'),fmt=x=>Math.round(x*10)/10;
+function upd(){const d=+sl.value;$('#dv').textContent=d;$('#cv').textContent=fmt(P*d);$('#cir').setAttribute('r',d*2.1);$('#dl').setAttribute('x1',150-d*2.1);$('#dl').setAttribute('x2',150+d*2.1)}
+sl.oninput=upd;upd();
+$('#add').onclick=()=>{const d=+sl.value,c=fmt(P*d),r=$('#tb').insertRow();r.innerHTML=`<td>${d}<td>${c}<td>${(c/d).toFixed(2)}`};
+// Mission 4 stepper
+const S=['Discovery 1: <b class="P">C</b> = π × <b class="B">d</b>','Discovery 2: <b class="B">d</b> = 2 × <b class="O">r</b>','Swap the diameter for two radii: C = π × (2 × r)','Put the 2 at the front: <b class="P">C = 2 × π × r = 2πr</b>. You invented it!'];let k=0;
+$('#nx').onclick=()=>{if(k<4){$('#st').insertAdjacentHTML('beforeend','<li>'+S[k++]+'</li>')}if(k==4)$('#nx').hidden=true};$('#nx').click();
+function ro(){const r=parseFloat($('#rr').value.replace(',','.'));$('#ro').innerHTML=r>0?`d = 2 × ${r} = <b>${+(2*r).toFixed(2)}</b>; C = 3.14 × ${+(2*r).toFixed(2)} = <b class="P">${+(P*2*r).toFixed(2)}</b>`:'Type a radius.'}
+$('#rr').oninput=ro;ro();
+// Mission 5 + word problems
+const A=[['The birthday cake','A round cake has a diameter of 20 cm. How much ribbon goes all the way around it?','Which discovery uses the diameter?',62.8,'cm','C = 3.14 × 20'],
+['The bicycle wheel','A wheel has a radius of 35 cm. How far does the bike travel in one full turn?','One full turn is one circumference. Find d first.',219.8,'cm','d = 70, C = 3.14 × 70'],
+['The tree trunk','A trunk is 50 cm across. How much tape goes around it?','Tape around = circumference.',157,'cm','C = 3.14 × 50'],
+['The circular garden','The garden has a radius of 4 m. How much fencing is needed?','Radius is given, so find d = 2 × r first.',25.12,'m','d = 8, C = 3.14 × 8'],
+['Garden bonus','Fencing comes in 5 m rolls. How many rolls must be bought?','Divide, then round up.',6,'rolls','25.12 ÷ 5 = 5.02, so 6 rolls'],
+['The running track','A circular track has a radius of 30 m. How far is one lap?','d = 60 m first.',188.4,'m','d = 60, C = 3.14 × 60'],
+['Track bonus','How many full laps to run at least 1000 m?','1000 ÷ lap length, round up.',6,'laps','1000 ÷ 188.4 = 5.3, so 6 laps']];
+const W=[['Pizza crust','A pizza has a diameter of 30 cm. How long is its crust?','',94.2,'cm','3.14 × 30'],['Lace trim','A table has a radius of 60 cm. How much lace goes round the edge?','',376.8,'cm','d = 120, C = 3.14 × 120'],['Hula hoop','A hoop has a diameter of 80 cm. How far does it roll in one turn?','',251.2,'cm','3.14 × 80']];
+const card=(a,i,p)=>`<div class="card"><b>${a[0]}</b><p>${a[1]}</p><div class="fin"><input data-a="${a[3]}" inputmode="decimal" aria-label="Answer"> ${a[4]} <button data-c>Check</button>${a[2]?`<button data-r="${p}h${i}">Hint</button>`:''}<button data-r="${p}s${i}">Show working</button><em class="m"></em></div><div class="rev" id="${p}h${i}" hidden>${a[2]}</div><div class="rev" id="${p}s${i}" hidden>${a[5]}</div></div>`;
+$('#ch').innerHTML=A.map((a,i)=>card(a,i,'a')).join('');
+// Mission 6
+const E=[['The Thread Test','Is C ÷ d the same for small and big circles?','I predict it will be different / about the same.','Wrap thread round a lid, plate and bowl. Measure C and d. Divide.','C ÷ d is always close to 3.14, called π.'],
+['Double Trouble','If a circle is twice as wide, how long is its circumference?','Same / twice / four times as long?','Find two objects, one twice as wide. Measure d and C for both.','When d doubles, C doubles, because C = π × d.'],
+['The Rolling Lid','How far does a lid roll in one full turn?','Radius / diameter / circumference?','Mark a dot on the edge. Roll the lid one turn along paper. Measure the distance.','One full turn travels one circumference. That is how the bicycle wheel works.'],
+['Paper Fold Detective','How are radius and diameter connected?','The diameter is __ times the radius.','Cut a paper circle. Fold it in half twice. Measure a whole crease (d) and centre to edge (r).','d is always 2 times r, so d = 2 × r, and C = π × 2 × r = 2πr.']];
+$('#ex').innerHTML=E.map((e,i)=>`<details><summary>Experiment ${i+1}: ${e[0]}</summary><div><div class="x"><b>Question</b><span>${e[1]}</span><b>Prediction</b><span>${e[2]}</span><b>Activity</b><span>${e[3]}</span><b>Observation</b><span><textarea aria-label="My observations"></textarea></span><b>Discovery</b><span><button data-r="e${i}">Check my discovery</button><div class="rev" id="e${i}" hidden>${e[4]}</div></span></div></div></details>`).join('');
+// Mission 7
+const Q=[['Circumference means…',['The space inside a circle','The distance all the way around','The distance across the middle'],1],['A circle has radius 6 cm. Its diameter is…',['3 cm','12 cm','36 cm'],1],['For any circle, C ÷ d is about…',['1','2','3.14'],2],['Why is there a 2 in C = 2πr?',['Circles are round','A diameter holds 2 radii','Because π is 2'],1],['A circle has d = 10 cm. Its circumference is closest to…',['13 cm','31.4 cm','314 cm'],1]];
+$('#mq').innerHTML=Q.map((q,i)=>`<div class="card"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-j="${j}">${o}</button>`).join('')}</div></div>`).join('');
+$('#mq').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const ok=+b.dataset.j==Q[b.dataset.q][2];b.classList.add(ok?'r':'w')};
+const M=[['Sam','Radius = 4 cm, so C = 3.14 × 4 = 12.56 cm.','Sam forgot to double the radius. d = 8, so C = 3.14 × 8 = 25.12 cm.'],['Mia','A circle has diameter 20 cm, so its radius is 40 cm.','The radius is half the diameter: 10 cm.'],['Leo','C ÷ d = 3.14 for a small lid, so a bigger plate must give a bigger C ÷ d.','C ÷ d is the same for every circle. A bigger plate has a bigger C and a bigger d.']];
+$('#mk').innerHTML=M.map((m,i)=>`<div class="card"><b>${m[0]} says:</b> "${m[1]}"<p><button data-r="k${i}">What is the mistake?</button></p><div class="rev" id="k${i}" hidden>${m[2]}</div></div>`).join('');
+const N=[['r = 9 cm, so d =',18],['d = 14 cm, so r =',7],['d = 10 cm, so C =',31.4],['r = 3 cm, so C =',18.84],['C = 62.8 cm, so d =',20]];
+$('#mn').innerHTML=N.map(n=>`<p>${n[0]} <input data-a="${n[1]}" inputmode="decimal" aria-label="Answer"> <button data-c>Check</button><em class="m"></em></p>`).join('')+'<h3>Word problems</h3>'+W.map((a,i)=>card(a,i,'w')).join('');
+$('#pr').onclick=()=>{document.body.classList.add('pc');window.print()};onafterprint=()=>document.body.classList.remove('pc');
+$('#rs').onclick=()=>{if(confirm('Clear your stars and start again?')){done={};paint()}};
+const rr=document.getElementById('circleR');function cm(){const r=+rr.value;document.getElementById('circleRv').textContent=r;document.getElementById('diameter').textContent=(2*r)+' cm';document.getElementById('circum').textContent=(2*Math.PI*r).toFixed(2)+' cm'}rr.addEventListener('input',cm);cm();
+</script>
+</body>
+</html>

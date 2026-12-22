@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area · Formula Inventors Lab</title><meta name="description" content="Find out how much surface a shape covers, and why the formulas work.">
+<link rel="stylesheet" href="styles/style.css"></head>
+<body data-module="area">
+<header><div class="wrap"><div class="topline"><a class="home" href="index.html">← Home · Formula Inventors Lab</a></div>
+<h1 class="mh1">🟦 Area</h1><p class="lead">Find out how much surface a shape covers, and why the formulas work.</p></div></header>
+<main>
+<div class="progress-card"><div><strong>🚀 Your discovery progress</strong><div class="small" id="progressText"></div></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="badge" id="starCount"></div></div>
+<nav class="tabs" aria-label="Learning missions"><button class="tab active" data-tab="rectangle">▦ Rectangle & square</button><button class="tab" data-tab="triangle">🔺 Triangle</button><button class="tab" data-tab="circle">🍕 Circle area</button></nav>
+<section class="lesson active" id="rectangle">
+<div class="section-head"><div class="eyebrow">Mission 2 · Discover by covering</div><h2>Rectangle and square: invent the area rule</h2><p class="lead">Instead of counting every tile, look for rows and columns. You are about to invent multiplication as a shortcut.</p></div>
+<div class="card">
+<h3>▦ Experiment A: cover a rectangle with unit squares</h3><p>Change the length and width. Each small tile represents 1 square unit.</p>
+<div class="controls">
+<label>Length: <input id="rectL" max="10" min="1" type="range" value="5"/><strong id="rectLv">5</strong> units</label>
+<label>Width: <input id="rectW" max="8" min="1" type="range" value="4"/><strong id="rectWv">4</strong> units</label>
+</div>
+<div class="visual"><svg aria-label="Interactive rectangle tiled with unit squares" id="rectSvg" role="img" viewbox="0 0 460 300"></svg></div>
+<div class="metric-row"><div class="metric"><small>Squares in each row</small><strong id="rowCount">5</strong></div><div class="metric"><small>Number of rows</small><strong id="colCount">4</strong></div><div class="metric"><small>Total unit squares</small><strong id="rectArea">20 square units</strong></div></div>
+<div class="callout" id="rectReason">5 squares in each row × 4 rows = 20 unit squares. Multiplication is a quicker way to count equal rows.</div>
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card soft-purple"><h3>💡 Invent the area rule</h3><p>Each tile is 1 unit × 1 unit = 1 square unit. The rectangle has length rows? Count the squares across and down.</p><div class="formula">Area = length × width</div><p>For 5 m × 4 m: 5 m × 4 m = 20 m². The square unit appears because metre × metre = square metre.</p></div>
+<div class="card soft-teal"><h3>🔲 Experiment B: what makes a square special?</h3><p>Make the length and width equal. A square is a rectangle with all four sides equal.</p><div class="formula">Area of square = side × side</div><p>If each side is 4 cm: 4 cm × 4 cm = 16 cm². The notation 4² means 4 × 4, not 4 × 2.</p></div>
+</div>
+<div class="card">
+<h3>🧠 Explain it in your own words</h3><p>Why do we multiply length by width instead of counting every tile?</p><button class="btn secondary" onclick="toggleAnswer('rectAnswer')">Show a thinking hint</button><div class="answer" id="rectAnswer">Because the tiles form equal rows. We can count how many tiles are in one row, then multiply by the number of rows. This works because every row has the same number of tiles.</div>
+</div>
+<div class="card soft-orange" style="margin-top:16px"><h3><span class="new">NEW</span>🧱 Mission: design a floor</h3><p>Use the sliders above to cover a floor with exactly <strong>24</strong> unit squares. Can you find more than one way?</p>
+
+<div class="callout">🎓 Challenge: list every whole-number pair with l × w = 24 and explain how factors help.</div>
+<button class="btn secondary" id="tileCheck">Check my floor</button><div class="feedback" id="tileFb" aria-live="polite"></div></div>
+<button class="btn" onclick="complete('rectangle')">Rectangle inventor badge ✓</button>
+</section><section class="lesson" id="triangle">
+<div class="section-head"><div class="eyebrow">Mission 3 · Cut and compare</div><h2>Triangle: discover why half?</h2><p class="lead">A triangle's area is not half of any rectangle. It is half of a rectangle with the same base and perpendicular height.</p></div>
+<div class="card">
+<h3>✂️ Experiment: cut a rectangle along its diagonal</h3>
+<div class="visual"><svg aria-label="Rectangle split diagonally into two equal triangles" role="img" viewbox="0 0 440 240"><rect fill="#fff0dc" height="150" stroke="#d88a36" stroke-width="3" width="260" x="85" y="35"></rect><path d="M85 35L345 185" stroke="#7357d8" stroke-dasharray="7 5" stroke-width="3"></path><path d="M85 35L85 185L345 185Z" fill="#f4c98d" opacity=".8"></path><path d="M85 35L345 35L345 185Z" fill="#d8ccff" opacity=".8"></path><text fill="#80521c" font-size="18" font-weight="bold" x="165" y="135">A</text><text fill="#51428e" font-size="18" font-weight="bold" x="270" y="80">B</text><text fill="#6a6f86" font-size="13" text-anchor="middle" x="215" y="215">Same rectangle, two equal-area triangles</text></svg></div>
+<p>Ask your child to imagine cutting the rectangle along the diagonal. The two triangles match exactly, so each has half the rectangle's area.</p>
+<div class="callout">If the rectangle's base is 8 cm and height is 6 cm, its area is 48 cm². Each half is 24 cm².</div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>🔺 Experiment: change the base and height</h3>
+<div class="controls">
+<label>Base: <input id="triB" max="12" min="2" type="range" value="8"/><strong id="triBv">8</strong> cm</label>
+<label>Perpendicular height: <input id="triH" max="10" min="2" type="range" value="6"/><strong id="triHv">6</strong> cm</label>
+</div>
+<div class="visual"><svg aria-label="Triangle with highlighted perpendicular height" id="triSvg" role="img" viewbox="0 0 420 260"></svg></div>
+<div class="metric-row"><div class="metric"><small>Matching rectangle</small><strong id="triRect">48 cm²</strong></div><div class="metric"><small>Half the rectangle</small><strong id="triArea">24 cm²</strong></div></div>
+<div class="formula">Triangle area = ½ × base × perpendicular height</div>
+<p class="small">Height means the straight, 90-degree distance from the base to the opposite vertex. It is not necessarily the sloping side.</p>
+</div>
+<button class="btn" onclick="complete('triangle')">Triangle inventor badge ✓</button>
+</section><section class="lesson" id="circle"><div class="section-head"><div class="eyebrow">Mission 4 · The circle puzzle</div><h2>Circle area: slice it, rearrange it, discover πr²</h2><p class="lead">Cut a circle into thin slices and rearrange them into an almost-rectangle. (Circumference has its own lab: see circumference.html.)</p></div><div class="card" style="margin-top:16px">
+<h3>🍕 Experiment B: turn a circle into an almost-rectangle</h3><p>Imagine cutting a circle into thin pizza slices. Put one slice point-up, the next point-down, and keep alternating.</p>
+<div class="controls"><label>Number of slices: <input id="sliceCount" max="40" min="6" step="2" type="range" value="16"/><strong id="sliceCountV">16</strong></label><button class="btn secondary" id="animateCircle">▶ Show rearrangement</button></div>
+<div class="visual"><svg aria-label="Circle sectors rearranged into an approximate rectangle" id="circleRearrange" role="img" viewbox="0 0 520 260"></svg></div>
+<div class="callout"><strong>Look carefully:</strong> The original curved edge is split into two equal collections of arcs. One collection makes the wavy top edge; the other makes the wavy bottom edge. Each collection is half of the circle's circumference. With more, thinner slices, the wavy edges look straighter.</div>
+<div class="steps"><div class="step"><b>1 · Length</b>Half the circumference: C ÷ 2 = πr.</div><div class="step"><b>2 · Height</b>The centre-to-edge distance: radius r.</div><div class="step"><b>3 · Area</b>Length × height: πr × r.</div></div>
+<div class="formula">Circle area = π × radius × radius = πr²</div>
+<p class="small">The rearranged shape has exactly the same area as the circle because we only cut and moved the pieces. For a finite number of slices, it is not a perfect rectangle; it approaches one as the slices become thinner.</p>
+</div><button class="btn" onclick="complete('circle')">Circle explorer badge ✓</button></section>
+<footer>🌟 A formula is a shortcut for a relationship you understand. <a class="home" href="index.html">← Back to all topics</a></footer>
+</main>
+<script src="scripts/common.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function rectDraw(){let l=+$('rectL').value,w=+$('rectW').value;$('rectLv').textContent=l;$('rectWv').textContent=w;$('rowCount').textContent=l;$('colCount').textContent=w;$('rectArea').textContent=(l*w)+' square units';$('rectReason').textContent=l+' squares in each row × '+w+' rows = '+(l*w)+' unit squares. Multiplication is a quicker way to count equal rows.';let cell=32,ox=(460-l*cell)/2,oy=(300-w*cell)/2,s='';for(let y=0;y<w;y++)for(let x=0;x<l;x++)s+=`<rect x="${ox+x*cell}" y="${oy+y*cell}" width="${cell}" height="${cell}" fill="${(x+y)%2?'#dcd4ff':'#eeeaff'}" stroke="#8b78dc" stroke-width="1.4"/>`;s+=`<text x="230" y="18" text-anchor="middle" font-size="13" fill="#51428e" font-weight="bold">${l} columns × ${w} rows</text>`;$('rectSvg').innerHTML=s}
+['rectL','rectW'].forEach(id=>$(id).addEventListener('input',rectDraw));rectDraw();
+
+const tileFound=new Set();
+$('tileCheck').addEventListener('click',()=>{const l=+$('rectL').value,w=+$('rectW').value,f=$('tileFb');
+ if(l*w===24){tileFound.add(l+' × '+w);f.textContent='✓ '+l+' × '+w+' = 24 unit squares. Found so far: '+[...tileFound].join(', ')+'. Can you find another?';complete('tile')}
+ else f.textContent='That floor has '+(l*w)+' squares. Not 24 yet. Which way do you need to slide?'});
+function triDraw(){let b=+$('triB').value,h=+$('triH').value;$('triBv').textContent=b;$('triHv').textContent=h;let scale=Math.min(26,300/b,145/h),w=b*scale,hh=h*scale,x=(420-w)/2,y=220-hh; $('triSvg').innerHTML=`<path d="M${x} 220 L${x+w} 220 L${x+w*.66} ${y} Z" fill="#f8dcb6" stroke="#d88a36" stroke-width="3"/><path d="M${x+w*.66} ${y}V220" stroke="#397bc6" stroke-width="3" stroke-dasharray="5 4"/><path d="M${x+w*.66} 207h13v13" fill="none" stroke="#397bc6" stroke-width="2"/><text x="210" y="245" text-anchor="middle" fill="#80521c" font-size="13">base = ${b} cm</text><text x="${x+w*.66+9}" y="${y+hh/2}" fill="#397bc6" font-size="12">height ${h} cm</text>`;$('triRect').textContent=(b*h)+' cm²';$('triArea').textContent=(b*h/2)+' cm²'}
+['triB','triH'].forEach(id=>$(id).addEventListener('input',triDraw));triDraw();
+function circleSectors(){let n=+$('sliceCount').value;$('sliceCountV').textContent=n;let r=76,cx=116,cy=124,s='';for(let i=0;i<n;i++){let a1=2*Math.PI*i/n,a2=2*Math.PI*(i+1)/n;let x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);s+=`<path d="M${cx} ${cy}L${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}Z" fill="${i%2?'#e4dcff':'#c9f0e7'}" stroke="#6b61a8" stroke-width=".8"/>`;}
+let x=300,top=60,bottom=188,width=170;s+=`<path d="M${x} ${top} Q${x+width/2} ${top-12} ${x+width} ${top} L${x+width} ${bottom} Q${x+width/2} ${bottom+12} ${x} ${bottom}Z" fill="#e9e3ff" stroke="#7357d8" stroke-width="2"/>`;for(let i=1;i<n/2;i++){let xx=x+width*i/(n/2);s+=`<path d="M${xx} ${top}V${bottom}" stroke="#9c8de0" stroke-width=".65"/>`}s+=`<text x="116" y="225" text-anchor="middle" font-size="12" fill="#51428e">Original circle</text><text x="385" y="225" text-anchor="middle" font-size="12" fill="#51428e">Alternating slices</text><text x="385" y="43" text-anchor="middle" font-size="12" fill="#51428e">Top edge ≈ half circumference</text>`;$('circleRearrange').innerHTML=s}
+$('sliceCount').addEventListener('input',circleSectors);circleSectors();
+$('animateCircle').addEventListener('click',()=>{let b=$('animateCircle');b.textContent='✓ Rearranged!';circleSectors();setTimeout(()=>b.textContent='▶ Show rearrangement',1200)});
+</script></body></html>

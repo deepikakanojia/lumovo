@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parallelograms, Trapeziums & Rhombuses · Formula Inventors Lab</title><meta name="description" content="Turn every shape into a rectangle you already know, and discover the area rules for yourself.">
+<link rel="stylesheet" href="styles/style.css"></head>
+<body data-module="quadrilaterals">
+<header><div class="wrap"><div class="topline"><a class="home" href="index.html">← Home · Formula Inventors Lab</a></div>
+<h1 class="mh1">🔷 Parallelograms, Trapeziums & Rhombuses</h1><p class="lead">Turn every shape into a rectangle you already know, and discover the area rules for yourself.</p></div></header>
+<main>
+<div class="progress-card"><div><strong>🚀 Your discovery progress</strong><div class="small" id="progressText"></div></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="badge" id="starCount"></div></div>
+<nav class="tabs" aria-label="Learning missions"><button class="tab active" data-tab="para">🟩 Parallelogram</button><button class="tab" data-tab="trap">🔁 Trapezium</button><button class="tab" data-tab="rhombus">◆ Rhombus</button></nav>
+<section class="lesson active" id="para"><div class="section-head"><div class="eyebrow">Mission 1 · Cut and slide</div><h2>Parallelogram: why base × height?</h2><p class="lead">A parallelogram leans over. Can you turn it into a rectangle without changing its area?</p></div>
+<div class="card"><div class="question">A parallelogram has base 8 cm, slanted side 5 cm and height 4 cm. What is its area?</div><div class="quiz-options" data-answer="32 cm²"><button>32 cm²</button><button>40 cm²</button><button>20 cm²</button></div><div class="feedback"></div></div>
+<div class="card soft-teal" style="margin-top:16px"><h3>✂️ Cut it and slide the triangle</h3>
+<div class="controls"><label>Base: <input id="pb" type="range" min="2" max="12" step="1" value="8"><strong id="pbv">8</strong> </label><label>Height: <input id="ph" type="range" min="2" max="8" step="1" value="4"><strong id="phv">4</strong> </label><label>Lean: <input id="ps" type="range" min="0" max="12" step="1" value="3"><strong id="psv">3</strong> </label></div>
+<div class="walkbtns"><button class="btn" id="pslide">✂️ Cut and slide</button></div><div class="visual"><svg id="psvg" viewBox="0 0 380 230" role="img" aria-label="A parallelogram with a triangle that slides to make a rectangle"></svg></div>
+<div class="metric-row"><div class="metric"><small>Base</small><strong id="pB"></strong></div><div class="metric"><small>Height (straight up)</small><strong id="pH"></strong></div><div class="metric"><small>Area</small><strong id="pA"></strong></div></div><div class="callout" id="pMsg"></div>
+<div class="callout">🎓 Challenge: why must the height be perpendicular to the base? What goes wrong if you use the slanted side?</div>
+<button class="btn" onclick="complete('para')">Mark this mission done ✓</button></div></section><section class="lesson" id="trap"><div class="section-head"><div class="eyebrow">Mission 2 · Copy, flip and join</div><h2>Trapezium: two make a parallelogram</h2><p class="lead">A trapezium has two parallel sides of different lengths. Copy it, turn the copy upside down and join them.</p></div>
+<div class="card"><div class="question">A trapezium has parallel sides 4 cm and 10 cm, and height 6 cm. What is its area?</div><div class="quiz-options" data-answer="42 cm²"><button>60 cm²</button><button>42 cm²</button><button>84 cm²</button></div><div class="feedback"></div></div>
+<div class="card soft-orange" style="margin-top:16px"><h3>🔁 Make a parallelogram</h3>
+<div class="controls"><label>Top: <input id="ta" type="range" min="2" max="8" step="1" value="4"><strong id="tav">4</strong> </label><label>Bottom: <input id="tb" type="range" min="2" max="12" step="1" value="10"><strong id="tbv">10</strong> </label><label>Height: <input id="th" type="range" min="2" max="8" step="1" value="5"><strong id="thv">5</strong> </label></div>
+<div class="walkbtns"><button class="btn" id="tflip">🔁 Copy, flip and join</button></div><div class="visual"><svg id="tsvg" viewBox="0 0 380 230" role="img" aria-label="A trapezium and its rotated copy that join into a parallelogram"></svg></div>
+<div class="metric-row"><div class="metric"><small>Top + bottom</small><strong id="tS"></strong></div><div class="metric"><small>Two together (parallelogram)</small><strong id="tP"></strong></div><div class="metric"><small>One trapezium</small><strong id="tA"></strong></div></div><div class="callout" id="tMsg"></div>
+<div class="callout">🎓 Challenge: show that ½(a + b) × h equals the average of the parallel sides times the height.</div><button class="btn" onclick="complete('trap')">Mark this mission done ✓</button></div></section><section class="lesson" id="rhombus"><div class="section-head"><div class="eyebrow">Mission 3 · The box around it</div><h2>Rhombus: half of a rectangle</h2><p class="lead">The corners of a rhombus touch the middle of each side of a box. How much of the box does it fill?</p></div>
+<div class="card"><div class="question">A rhombus has diagonals of 6 cm and 8 cm. What is its area?</div><div class="quiz-options" data-answer="24 cm²"><button>48 cm²</button><button>24 cm²</button><button>14 cm²</button></div><div class="feedback"></div></div>
+<div class="card soft-purple" style="margin-top:16px"><h3>📦 Fit the rhombus in a box</h3>
+<div class="controls"><label>Long diagonal: <input id="rd1" type="range" min="2" max="12" step="1" value="10"><strong id="rd1v">10</strong> </label><label>Short diagonal: <input id="rd2" type="range" min="2" max="12" step="1" value="6"><strong id="rd2v">6</strong> </label></div>
+<div class="walkbtns"><button class="btn" id="rcor">Show the corner triangles</button></div><div class="visual"><svg id="rsvg" viewBox="0 0 380 230" role="img" aria-label="A rhombus inside a rectangle whose sides are the diagonals"></svg></div>
+<div class="metric-row"><div class="metric"><small>Box area</small><strong id="rB"></strong></div><div class="metric"><small>Rhombus area</small><strong id="rA"></strong></div></div><div class="callout" id="rMsg"></div>
+<div class="chk"><div class="question">A rhombus has diagonals of 10 cm and 7 cm. What is its area in cm²?</div><input data-a="35" inputmode="decimal" aria-label="Answer" data-why="½ × 10 × 7 = 35." data-hint="Half of the box 10 × 7."> cm² <button class="btn secondary" data-check>Check</button><div class="feedback" aria-live="polite"></div></div>
+<button class="btn" onclick="complete('rhombus')">Mark this mission done ✓</button></div></section>
+<footer><a class="home" href="index.html">← Back to all topics</a></footer>
+</main>
+<script src="scripts/common.js"></script>
+<script>
+const $=id=>document.getElementById(id),f=x=>+x.toFixed(2);
+let slid=false,flip=false,cor=false,shift=0;
+const poly=(pts,fill,x='',sw=2)=>`<polygon points="${pts.map(p=>p.map(v=>f(v)).join(',')).join(' ')}" fill="${fill}" stroke="#51428e" stroke-width="${sw}" ${x}/>`;
+const T=(x,y,t,c='#51428e',a='middle')=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" font-size="14" font-weight="700" fill="${c}">${t}</text>`;
+function pmsg(b,h){$('pMsg').textContent=slid?`The triangle slid across and made a rectangle ${b} by ${h}, so area = ${b} × ${h} = ${b*h}.`:'Press "Cut and slide" and watch the area stay the same.'}
+function para(){const b=+$('pb').value,h=+$('ph').value;$('ps').max=b;const s=Math.min(+$('ps').value,b);$('ps').value=s;$('pbv').textContent=b;$('phv').textContent=h;$('psv').textContent=s;
+ const c=Math.min(28,290/(b+s),160/h),x0=30,oy=22,B=oy+h*c,xs=x0+s*c;shift=b*c;
+ $('psvg').innerHTML=poly([[xs,oy],[xs,B],[x0+b*c,B],[x0+(b+s)*c,oy]],'#cfeede')+`<rect id="rout" x="${xs}" y="${oy}" width="${b*c}" height="${h*c}" fill="none" stroke="#168b83" stroke-width="3" stroke-dasharray="6 4" style="transition:opacity 1s;opacity:${slid?1:0}"/>`+
+ poly([[x0,B],[xs,B],[xs,oy]],'#ffd9b0',`id="tri" style="transition:transform 1s;transform:translateX(${slid?shift:0}px)"`)+`<line x1="${xs}" y1="${oy}" x2="${xs}" y2="${B}" stroke="#d95d91" stroke-width="3" stroke-dasharray="5 4"/>`+
+ T((x0+x0+b*c)/2,B+20,'base = '+b)+T(xs+6,(oy+B)/2+4,'height = '+h,'#d95d91','start')+(s&&!slid?T(x0+(b+s)*c,oy-6,'slanted side (not used)','#8a8fa8','end'):'');
+ $('pB').textContent=b;$('pH').textContent=h;$('pA').textContent=b*h+' square units';pmsg(b,h)}
+['pb','ph','ps'].forEach(i=>$(i).addEventListener('input',para));
+$('pslide').onclick=()=>{slid=!slid;$('tri').style.transform=`translateX(${slid?shift:0}px)`;$('rout').style.opacity=slid?1:0;pmsg(+$('pb').value,+$('ph').value)};para();
+function trap(){const a=+$('ta').value,b=+$('tb').value,h=+$('th').value,t=(b-a)/2;$('tav').textContent=a;$('tbv').textContent=b;$('thv').textContent=h;
+ const P=[[0,h],[b,h],[t+a,0],[t,0]],Mx=(b+t+a)/2,Q=P.map(p=>[2*Mx-p[0],h-p[1]]),all=P.concat(Q),mn=Math.min(...all.map(p=>p[0])),mx=Math.max(...all.map(p=>p[0]));
+ const c=Math.min(26,320/(mx-mn),150/h),ox=30-mn*c,oy=24,m=p=>[ox+p[0]*c,oy+p[1]*c],o=m([Mx,h/2]);
+ $('tsvg').innerHTML=poly(P.map(m),'#cfeede')+poly(P.map(m),'#ffd9b0',`style="opacity:.8;transform-origin:${f(o[0])}px ${f(o[1])}px;transition:transform 1.2s;transform:rotate(${flip?180:0}deg)"`)+
+ T(ox+(t+a/2)*c,oy-6,'top = '+a)+T(ox+b*c/2,oy+h*c+18,'bottom = '+b)+T(ox+t*c+5,oy+h*c/2+4,'h = '+h,'#d95d91','start');
+ $('tS').textContent=(a+b);$('tP').textContent=flip?`(${a}+${b}) × ${h} = ${(a+b)*h}`:'press the button';$('tA').textContent=`½ × ${a+b} × ${h} = ${f((a+b)*h/2)}`;
+ $('tMsg').textContent=flip?`Two copies make a parallelogram with base ${a+b} and height ${h}. One trapezium is half of it: area = ½ × (top + bottom) × height.`:'Press "Copy, flip and join".'}
+['ta','tb','th'].forEach(i=>$(i).addEventListener('input',trap));$('tflip').onclick=()=>{flip=!flip;trap()};trap();
+function rh(){const p=+$('rd1').value,q=+$('rd2').value;$('rd1v').textContent=p;$('rd2v').textContent=q;const c=Math.min(26,300/p,170/q),W=p*c,Hh=q*c,x0=40,y0=22,cx=x0+W/2,cy=y0+Hh/2;
+ const corners=[[[x0,y0],[cx,y0],[x0,cy]],[[x0+W,y0],[cx,y0],[x0+W,cy]],[[x0,y0+Hh],[cx,y0+Hh],[x0,cy]],[[x0+W,y0+Hh],[cx,y0+Hh],[x0+W,cy]]];
+ $('rsvg').innerHTML=`<rect x="${x0}" y="${y0}" width="${W}" height="${Hh}" fill="#fff" stroke="#8a8fa8" stroke-dasharray="6 4"/>`+corners.map(k=>poly(k,cor?'#ffd9b0':'#f3f1fa','',1.5)).join('')+poly([[cx,y0],[x0+W,cy],[cx,y0+Hh],[x0,cy]],'rgba(115,87,216,.25)','',3)+
+ `<line x1="${x0}" y1="${cy}" x2="${x0+W}" y2="${cy}" stroke="#168b83" stroke-width="2.5" stroke-dasharray="5 4"/><line x1="${cx}" y1="${y0}" x2="${cx}" y2="${y0+Hh}" stroke="#e58a35" stroke-width="2.5" stroke-dasharray="5 4"/>`+T(cx+4,cy-6,p,'#168b83','start')+T(cx+6,y0+Hh*0.8,q,'#e58a35','start');
+ $('rB').textContent=`${p} × ${q} = ${p*q}`;$('rA').textContent=`½ × ${p} × ${q} = ${f(p*q/2)}`;
+ $('rMsg').textContent=cor?'The 4 orange corner triangles outside match the 4 triangles inside the rhombus. So the rhombus is exactly half the box.':'Look at the box. How much of it does the rhombus fill?'}
+['rd1','rd2'].forEach(i=>$(i).addEventListener('input',rh));$('rcor').onclick=()=>{cor=!cor;$('rcor').textContent=cor?'Hide the corner triangles':'Show the corner triangles';rh()};rh();
+</script></body></html>

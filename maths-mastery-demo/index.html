@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#10152d" name="theme-color"/>
+<meta content="A playful, accessible maths adventure about perimeter for learners aged 6–15." name="description"/>
+<title>Maths Mastery demo: Perimeter Quest | UpLeaf</title>
+<style>
+:root{--bg:#0d1228;--panel:#171f3e;--panel2:#202b50;--ink:#f4f6ff;--muted:#bac5e8;--cyan:#48e5ff;--pink:#ff69c9;--gold:#ffd66e;--green:#72f0b0;--violet:#a995ff;--line:#34436d;--shadow:0 18px 48px #05081788;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#24356a 0,transparent 34%),radial-gradient(ellipse at 0% 35%,#202052 0,transparent 30%),var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}a{color:var(--cyan)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid #ffffff18}.brand{font-weight:900;letter-spacing:.04em}.brand span{color:var(--cyan)}.tiny{font-size:.86rem;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff25;background:#ffffff0c;border-radius:999px;padding:7px 13px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:center;padding:32px 0 24px}.hero h1{font-size:clamp(2.2rem,5vw,4.3rem);line-height:1.02;margin:.35em 0}.hero p{font-size:1.12rem;color:var(--muted);max-width:58ch}.eyebrow{color:var(--cyan);font-weight:850;text-transform:uppercase;letter-spacing:.12em;font-size:.76rem}.hero-art{border:1px solid #ffffff24;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);background:#17224a}.hero-art img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1.55}
+.btn{border:0;border-radius:14px;padding:12px 17px;background:linear-gradient(120deg,#00cce8,#7468ff);color:#081126;font-weight:900;box-shadow:0 7px 20px #00d5ff30}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:#ffffff10;border:1px solid #ffffff2b;color:var(--ink);box-shadow:none}.btn.gold{background:linear-gradient(120deg,#ffe28a,#ffb84f);color:#291b00}.btn.small{padding:8px 12px;font-size:.9rem}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.stat{background:#ffffff0b;border:1px solid #ffffff1c;border-radius:14px;padding:9px 13px;color:var(--muted)}.stat b{color:var(--gold)}
+.agebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 24px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:#111a37}.agebar label{font-weight:800}.agebar select{background:#0b1230;color:var(--ink);border:1px solid #50618e;border-radius:10px;padding:8px}
+.progressbox{padding:14px 16px;background:#111a37;border:1px solid var(--line);border-radius:18px;margin:16px 0 22px}.progressline{height:10px;background:#303b60;border-radius:99px;overflow:hidden;margin-top:9px}.progressline span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--gold));transition:width .3s}
+.milestones{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0}.mile{position:relative;text-align:center;padding:13px 7px;border:1px solid var(--line);background:#111a37;border-radius:16px;color:var(--muted);font-size:.88rem}.mile strong{display:block;color:var(--ink);font-size:.96rem}.mile .num{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:#28345d;color:var(--cyan);font-weight:900}.mile.active{border-color:var(--cyan);box-shadow:0 0 0 1px #48e5ff44,0 0 25px #48e5ff18}.mile.done .num{background:var(--gold);color:#241700}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 1px 12px;margin:18px 0}.tab{flex:1;min-width:150px;text-align:center;padding:12px 10px;border-radius:14px;border:1px solid var(--line);background:#121a36;color:var(--muted);font-weight:850}.tab[aria-selected=true]{color:#081126;background:linear-gradient(120deg,var(--cyan),#9e8cff);border-color:transparent}
+.section{display:none;scroll-margin-top:20px}.section.active{display:block}.sectionhead{margin:24px 0 18px}.sectionhead h2{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.15;margin:.25em 0}.sectionhead p{color:var(--muted);max-width:75ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:linear-gradient(145deg,#1a2447,#141c39);border:1px solid #ffffff20;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin:14px 0}.card h3{margin:.15em 0 .45em;font-size:1.2rem}.card p{color:var(--muted)}.card.cyan{border-color:#48e5ff66}.card.pink{border-color:#ff69c966}.card.gold{border-color:#ffd66e66}
+.callout{background:#0e1734;border-left:4px solid var(--cyan);border-radius:12px;padding:13px 15px;margin:14px 0;color:#e9f7ff}.callout.goldline{border-color:var(--gold)}.formula{font-size:clamp(1.15rem,3vw,1.7rem);font-weight:950;text-align:center;padding:16px;border-radius:16px;background:linear-gradient(110deg,#093c57,#31245d);border:1px solid #48e5ff66;color:#fff;letter-spacing:.02em}.mathnote{font-size:.92rem;color:var(--muted)}
+.visual{background:#0c1530;border:1px solid #34436d;border-radius:16px;padding:8px;overflow:hidden}.visual svg{display:block;width:100%;height:auto;min-height:0;max-height:360px}.controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.controls label{display:grid;gap:5px;min-width:160px;color:var(--muted);font-weight:700}.controls input[type=range]{accent-color:var(--cyan);width:100%}.metricrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin:12px 0}.metric{padding:10px;border-radius:13px;background:#ffffff0b;border:1px solid #ffffff18}.metric small{display:block;color:var(--muted)}.metric b{font-size:1.2rem;color:var(--gold)}
+.question{font-size:1.05rem;font-weight:750;margin:12px 0}.choices{display:flex;flex-wrap:wrap;gap:9px}.choices button{background:#202c52;color:var(--ink);border:1px solid #53638f;border-radius:12px;padding:10px 13px}.choices button:hover{border-color:var(--cyan)}.feedback{min-height:28px;margin:9px 0;color:var(--green);font-weight:750}.feedback.warn{color:var(--gold)}.answerrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.answerrow input{max-width:180px;background:#0b1430;color:white;border:1px solid #61729d;border-radius:10px;padding:10px}.hint{display:none;background:#332b58;border:1px solid #8e7ce5;border-radius:12px;padding:12px;margin:10px 0;color:#f1eaff}.hint.show{display:block}
+.mascot{display:flex;gap:12px;align-items:center;background:#102b49;border:1px solid #48e5ff66;border-radius:17px;padding:12px;margin:12px 0}.bot{width:54px;height:54px;flex:0 0 54px;border-radius:17px;background:linear-gradient(145deg,#e9ffff,#58d5e6);display:grid;place-items:center;color:#09213a;font-size:1.8rem;box-shadow:0 0 22px #48e5ff55}.mascot p{margin:0;color:#eafaff}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;display:flex;gap:12px;margin:12px 0;color:var(--muted)}.steps li:before{content:counter(step);display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:#27365f;color:var(--cyan);font-weight:900}
+.example{border:1px solid #ffffff20;border-radius:16px;padding:15px;margin:12px 0;background:#ffffff08}.example h4{margin:0 0 8px;color:var(--gold)}.solution{display:none;margin-top:10px}.solution.show{display:block}.tag{display:inline-block;padding:4px 9px;border-radius:999px;background:#ffffff12;color:var(--cyan);font-size:.8rem;font-weight:800}
+.checklist{display:grid;gap:8px}.checklist label{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:#ffffff08}.checklist input{accent-color:var(--green);margin-top:5px}
+footer{margin:42px 0 24px;padding:20px 0;border-top:1px solid #ffffff20;color:var(--muted);font-size:.9rem}
+#celebrate{display:none;text-align:center;padding:28px;background:linear-gradient(145deg,#45376d,#173c57);border:1px solid var(--gold);border-radius:24px;margin:18px 0}#celebrate.show{display:block}#celebrate h2{color:var(--gold);font-size:2rem}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{order:-1}.milestones{grid-template-columns:repeat(2,1fr)}.mile:last-child{grid-column:span 2}.grid2{grid-template-columns:1fr}.wrap{width:min(100% - 22px,1120px)}.card{padding:16px}.topbar{align-items:flex-start}.brand{max-width:65%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Interactive mission-control map: original Formula Inventors Lab visual system */
+.mission-control{margin:22px 0 28px;padding:clamp(16px,3vw,28px);border:1px solid #3c5b91;border-radius:26px;background:linear-gradient(145deg,#101a3b,#171b43 55%,#102b45);box-shadow:0 18px 55px #03081688;position:relative;overflow:hidden}.mission-control:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 15%,#48e5ff18,transparent 25%),radial-gradient(circle at 90% 70%,#ff69c918,transparent 27%);pointer-events:none}
+.map-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;position:relative}.map-heading h2{font-size:clamp(1.45rem,3vw,2.1rem);margin:3px 0}.map-sub{margin:0;color:var(--muted)}.crew-buddy{width:86px;min-width:86px;height:86px;border-radius:24px;background:linear-gradient(145deg,#203c6b,#34265e);border:1px solid #6e8ee0;display:grid;place-items:center;position:relative;box-shadow:0 0 28px #48e5ff33}.buddy-face{font-size:2.65rem;filter:drop-shadow(0 5px 5px #0008);animation:bob 2.8s ease-in-out infinite}.buddy-name{position:absolute;bottom:4px;font-size:.58rem;letter-spacing:.16em;font-weight:900;color:var(--cyan)}.buddy-spark{position:absolute;right:9px;top:4px;color:var(--gold);animation:twinkle 1.8s infinite}
+.map-progress{position:relative;margin:20px 0 15px;padding:12px 15px;border-radius:15px;background:#090f28aa;border:1px solid #ffffff18}.map-progress>div:first-child,.map-meta{display:flex;justify-content:space-between;gap:12px;align-items:center}.map-progress>div:first-child b{font-size:.72rem;letter-spacing:.13em;color:var(--cyan)}.map-progress>div:first-child span,.map-meta{font-size:.78rem;color:var(--muted)}.map-track{height:9px;border-radius:99px;background:#273252;margin:9px 0;overflow:hidden}.map-track span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));box-shadow:0 0 12px var(--cyan);transition:width .55s ease}.map-meta span:last-child{color:var(--gold)}
+.mission-route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;z-index:1}.mission-route:before{content:"";position:absolute;left:8%;right:8%;top:55px;border-top:3px dashed #5874aa;opacity:.65;z-index:-1}.station{min-width:0;min-height:190px;padding:13px 9px 12px;border:1px solid #435782;border-radius:19px;background:linear-gradient(160deg,#202d56,#111a39);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;position:relative;transition:transform .2s,border-color .2s,box-shadow .2s;cursor:pointer}.station:hover:not(.locked),.station:focus-visible{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 0 25px #48e5ff28}.station-no{font-size:.7rem;font-weight:900;letter-spacing:.15em;color:#a9bce8}.station-art{width:76px;height:76px;display:grid;place-items:center;border-radius:23px;font-size:2.65rem;border:1px solid #ffffff24;box-shadow:inset 0 0 22px #ffffff10,0 8px 20px #05091c88;position:relative}.lab-art{background:radial-gradient(circle at 35% 25%,#2a7187,#14365c)}.example-art{background:radial-gradient(circle at 35% 25%,#7b5d28,#3d2b5c)}.practice-art{background:radial-gradient(circle at 35% 25%,#226e62,#153d50)}.mastery-art{background:radial-gradient(circle at 35% 25%,#68458e,#242d68)}.finish-art{background:radial-gradient(circle at 35% 25%,#8d6722,#49365f)}.station-title{font-weight:900;line-height:1.2;font-size:.91rem;min-height:2.25em}.station-action{font-size:.62rem;letter-spacing:.12em;font-weight:900;color:var(--cyan)}.station-state{font-size:.62rem;font-weight:900;letter-spacing:.08em;color:var(--gold);margin-top:auto}.station.locked{opacity:.58;filter:saturate(.55)}.station.locked .station-art:after{content:"🔒";position:absolute;right:-7px;bottom:-6px;font-size:1rem;background:#111a39;border-radius:50%;padding:4px}.station.done{border-color:#e9c65f;background:linear-gradient(160deg,#3a3451,#1c2443);box-shadow:0 0 22px #ffd66e20}.station.done .station-art{border-color:#ffd66e;box-shadow:0 0 22px #ffd66e35}.station.done .station-state{color:#ffe08a}.station.active{border-color:var(--cyan);box-shadow:0 0 0 1px #48e5ff55,0 0 25px #48e5ff25}.station.active .station-state{color:var(--green)}.map-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:15px;color:#b8c9ef;font-size:.72rem;letter-spacing:.06em}.map-foot span:last-child{color:var(--cyan);font-weight:900}.map-toast{display:none;margin-top:12px;padding:9px 12px;border:1px solid #48e5ff66;background:#0b1c36;border-radius:12px;color:#dffaff;font-size:.86rem}.map-toast.show{display:block;animation:fadeIn .2s ease}.tabs[role=tablist]{display:none!important}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes twinkle{50%{opacity:.3;transform:scale(.75)}}@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.mission-route{grid-template-columns:repeat(3,minmax(0,1fr))}.mission-route:before{display:none}.station{min-height:178px}}@media(max-width:520px){.mission-control{padding:14px;border-radius:20px}.crew-buddy{width:66px;min-width:66px;height:66px;border-radius:19px}.buddy-face{font-size:2rem}.mission-route{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.station{min-height:166px;padding:11px 7px}.station-art{width:65px;height:65px;font-size:2.25rem}.station-title{font-size:.84rem}.station-action,.station-state{font-size:.57rem}.station:last-child{grid-column:1/-1;min-height:145px}.map-heading{align-items:flex-start}}
+
+
+/* Robotics mission-console navigation: each milestone is a distinct screen. */
+html,body{height:100%;overflow:hidden}
+body{overscroll-behavior:none}
+.wrap{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.topbar{flex:0 0 auto;padding:9px 0;min-height:54px}
+.home-screen{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:16px}
+.hero{padding:16px 0 12px;gap:18px}
+.hero h1{font-size:clamp(1.8rem,4vw,3.3rem)}
+.hero p{font-size:1rem;line-height:1.45}
+.hero-art img{max-height:270px;object-fit:cover}
+.mission-control{margin:12px 0 14px;padding:clamp(13px,2vw,22px)}
+.station{min-height:158px}
+.game-stage{display:none;flex:1;min-height:0;overflow:hidden;flex-direction:column}
+.game-stage.visible{display:flex}
+body:has(.game-stage.visible) footer{display:none}
+.station-art{font-family:system-ui;filter:drop-shadow(0 0 9px #48e5ff55)}
+.station.active .station-art{animation:botPulse 1.8s ease-in-out infinite}
+@keyframes botPulse{50%{transform:translateY(-3px);box-shadow:0 0 24px #48e5ff55}}
+.mission-toolbar button:disabled{cursor:not-allowed}
+.mission-toolbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff20;flex:0 0 auto}
+.toolbar-center{text-align:center;line-height:1.2;min-width:0}
+.toolbar-center span{display:block;color:var(--cyan);font-size:.65rem;font-weight:900;letter-spacing:.13em}
+.toolbar-center b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toolbar-arrows{display:flex;gap:6px}
+.section{display:none;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 22px;scroll-behavior:auto}
+.section.active{display:block;animation:screenIn .22s ease both}
+.sectionhead{margin:12px 0 12px}
+.sectionhead p{margin:.35em 0;line-height:1.45}
+.card{padding:16px;margin:10px 0}
+.section .actions:last-child{padding-bottom:12px}
+@keyframes screenIn{from{opacity:.35;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:760px){.wrap{width:calc(100% - 20px)}.hero{padding-top:12px}.hero-art img{max-height:190px}.mission-toolbar{grid-template-columns:auto 1fr;row-gap:6px}.toolbar-center{text-align:right}.toolbar-arrows{grid-column:1/-1;justify-content:space-between}.toolbar-arrows button{flex:1}.section{padding-left:0;padding-right:0}.station{min-height:145px}}
+@media(max-height:740px) and (min-width:761px){.hero{padding:10px 0}.hero-art img{max-height:190px}.mission-control{margin:8px 0;padding:13px}.station{min-height:138px}.sectionhead{margin:8px 0}.card{padding:13px;margin:8px 0}}
+@media(prefers-reduced-motion:reduce){.section.active{animation:none}}
+
+
+/* Responsive collision guards: keep every illustration and control inside its card. */
+*,*::before,*::after{box-sizing:border-box}
+img,picture,video,canvas{display:block;max-width:100%;height:auto}
+.hero,.grid2,.card,.section,.home-screen,.game-stage,.visual,.example,.mascot{min-width:0}
+.hero-art{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+.hero-art img{width:100%;max-width:100%;height:clamp(170px,30vh,270px);max-height:30vh;aspect-ratio:auto;object-fit:contain;object-position:center}
+.section img{max-width:100%;height:auto;object-fit:contain}
+.section svg{display:block;max-width:100%;height:auto}
+.section p,.section li,.section h2,.section h3,.section label,.section summary{overflow-wrap:anywhere}
+.card,.example,.visual{overflow:hidden}
+.answerrow{min-width:0;flex-wrap:wrap}
+.answerrow input,.answerrow textarea{min-width:0;max-width:100%}
+textarea{max-width:100%;box-sizing:border-box}
+.choices button,.actions button,.mission-toolbar button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.metricrow>*{min-width:0}
+@media(max-width:760px){
+ .hero{grid-template-columns:minmax(0,1fr);min-width:0}
+ .hero-art{width:100%}
+ .hero-art img{height:clamp(145px,24vh,190px);max-height:24vh}
+ .grid2{grid-template-columns:minmax(0,1fr)}
+ .section{width:100%;max-width:100%;overflow-x:hidden}
+ .card{width:100%;max-width:100%}
+ .answerrow label{max-width:100%}
+}
+@media(max-width:390px){
+ .wrap{width:calc(100% - 16px)}
+ .topbar{gap:6px}
+ .brand{font-size:.82rem;max-width:58%}
+ .topbar .pill{font-size:.72rem;padding:6px 8px}
+ .card{padding:12px}
+ .sectionhead h2{font-size:1.45rem}
+ .mission-toolbar{gap:6px}
+ .toolbar-center b{font-size:.82rem}
+ .answerrow input{flex:1 1 110px}
+}
+
+.garden-labels{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;padding:12px 8px;margin-top:8px;border:1px solid #34436d;border-radius:12px;background:#101a34;color:#eaf3ff;text-align:center}
+.garden-labels span{display:inline-block;color:#b9c8e8;font-size:.92rem}
+.garden-labels b{color:#9ce7a5}
+.visual{height:auto;min-height:0}
+.visual svg{overflow:visible}
+
+/* BRIGHT ARCADE PASS — stronger contrast, playful colour coding, clear question hierarchy */
+:root{
+ --bg:#080d24;--panel:#151d42;--panel2:#202c5b;--ink:#ffffff;--muted:#d5defe;
+ --cyan:#35f3ff;--pink:#ff4fd8;--gold:#ffe34d;--green:#7dff65;--violet:#bd8bff;
+ --line:#5266a8;--orange:#ff9b42;--blue:#4d8dff
+}
+body{
+ background:
+ radial-gradient(ellipse at 12% 8%,#00d9ff30,transparent 30%),
+ radial-gradient(ellipse at 88% 18%,#ff32c426,transparent 28%),
+ radial-gradient(ellipse at 65% 92%,#8c45ff20,transparent 32%),#080d24
+}
+.card,.example,.mission-control{background:linear-gradient(145deg,#192653f5,#111a3bf5);border-color:#6278c7;box-shadow:0 12px 32px #020617aa,0 0 18px #35f3ff12}
+.card.cyan{border:2px solid #35f3ff;box-shadow:0 0 0 1px #35f3ff44,0 0 24px #35f3ff22}
+.card.pink{border:2px solid #ff4fd8;box-shadow:0 0 24px #ff4fd822}
+.card.gold{border:2px solid #ffe34d;box-shadow:0 0 24px #ffe34d20}
+.btn{background:linear-gradient(115deg,#35f3ff,#6d8dff 52%,#bd8bff);box-shadow:0 0 18px #35f3ff55,0 5px 14px #02061788}
+.btn.gold{background:linear-gradient(115deg,#fff36a,#ff9b42);box-shadow:0 0 18px #ffe34d66;color:#251300}
+.btn.secondary{background:#222d59;border:1px solid #8ca4f2;color:#fff}
+.mile,.station{background:linear-gradient(155deg,#25366c,#141d43);border-color:#6078c0;color:#f3f6ff}
+.station.active,.mile.active{border:2px solid var(--cyan);box-shadow:0 0 25px #35f3ff55}
+.station.done .station-art{background:linear-gradient(135deg,#ffe34d,#ff9b42);color:#251300}
+.station-art{border-color:#8ba7ff}
+.eyebrow,.tag{color:#43f5ff;text-shadow:0 0 10px #35f3ff55}
+.tag{background:#163b69;border:1px solid #35f3ff88}
+.question{
+ display:block;margin:14px 0;padding:16px 18px;border-radius:16px;
+ color:#fff;font-size:clamp(1.15rem,2.5vw,1.55rem);font-weight:950;line-height:1.3;
+ background:linear-gradient(110deg,#4a176f,#172e69 55%,#07516b);
+ border:2px solid #ff4fd8;box-shadow:0 0 0 2px #ff4fd822,0 0 24px #ff4fd833;
+ text-shadow:0 1px 2px #000
+}
+#qText{font-size:clamp(1.2rem,2.8vw,1.65rem);margin:12px 0 18px}
+#qTitle{font-size:1.25rem;color:#ffe34d;text-shadow:0 0 12px #ffe34d44}
+#practiceCard{border:2px solid #bd8bff;background:linear-gradient(145deg,#241c59,#142b55);box-shadow:0 0 28px #bd8bff2c}
+#practiceCard .answerrow{padding:12px;border-radius:15px;background:#07142f;border:1px solid #6684e8}
+#qAnswer{font-size:1.3rem;font-weight:900;text-align:center;border:2px solid #35f3ff;box-shadow:0 0 12px #35f3ff22}
+.choices button{background:linear-gradient(145deg,#263b75,#182751);border:2px solid #718de0;color:#fff;font-weight:850;box-shadow:0 4px 0 #0a1230;transition:transform .15s,box-shadow .15s,border-color .15s}
+.choices button:hover,.choices button:focus-visible{border-color:#35f3ff;box-shadow:0 0 18px #35f3ff66;transform:translateY(-2px)}
+.feedback{color:#8dff9b;text-shadow:0 0 10px #7dff6544;font-size:1rem}
+.feedback.warn{color:#ffe34d}
+.hint{background:linear-gradient(110deg,#49316f,#183f65);border:2px solid #bd8bff;color:#fff;font-weight:750;box-shadow:0 0 18px #bd8bff33}
+.formula{background:linear-gradient(110deg,#075b76,#52217c);border:2px solid #35f3ff;box-shadow:0 0 20px #35f3ff25;font-size:clamp(1.35rem,3vw,1.9rem)}
+.metric{background:linear-gradient(145deg,#253362,#141e43);border:1px solid #7187cb}
+.metric b{color:#ffe34d;text-shadow:0 0 10px #ffe34d33}
+.callout{background:linear-gradient(110deg,#113b60,#28204e);border-left:5px solid #35f3ff;color:#fff}
+.callout.goldline{border-left-color:#ffe34d}
+.visual{background:linear-gradient(145deg,#091b38,#10183a);border:1px solid #6685cf;box-shadow:inset 0 0 18px #35f3ff10}
+.garden-labels{color:#fff}
+.garden-labels span:nth-child(2){color:#ff9bff}
+.garden-labels span:nth-child(3){color:#35f3ff}
+.mascot{background:linear-gradient(100deg,#123b62,#30205d);border:1px solid #35f3ff;box-shadow:0 0 18px #35f3ff22}
+.bot{background:linear-gradient(135deg,#fff36a,#35f3ff);box-shadow:0 0 24px #35f3ff77}
+.sectionhead h2{color:#fff;text-shadow:0 0 18px #35f3ff22}
+.sectionhead p{color:#e1e8ff}
+.example h4{color:#ffe34d}
+.example>p{padding:13px 15px;border-radius:13px;background:linear-gradient(100deg,#3a1c62,#153c64);border:1px solid #ff4fd8;color:#fff;font-weight:700}
+#mastery .card.gold>p{padding:14px;border:2px solid #ff4fd8;border-radius:14px;background:linear-gradient(100deg,#4a176f,#172e69);font-size:1.18rem;color:#fff}
+#mastery .card.gold>ol{padding:14px 18px 14px 38px;background:#10274b;border:1px solid #35f3ff;border-radius:14px;color:#fff;font-weight:700}
+#mastery .card.gold>ol li{padding:5px 0}
+.station-action{color:#59f6ff}
+.station-state{color:#ffe34d}
+@media(max-width:520px){
+ .question{padding:13px;font-size:1.12rem}
+ #qText{font-size:1.18rem}
+ .choices button{flex:1 1 42%}
+}
+
+
+/* One discovery at a time — bright, child-friendly visual hierarchy */
+.topic-panel{display:none;animation:topicPop .28s ease-out}
+.topic-panel.active{display:block}
+@keyframes topicPop{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:none}}
+.topic-progress{display:inline-flex;align-items:center;gap:8px;margin:8px 0 14px;padding:8px 14px;border-radius:999px;background:#fff36a;color:#25304d;font-weight:1000;letter-spacing:.08em;box-shadow:0 0 18px #fff36a66}
+.topic-nav{display:flex;justify-content:space-between;gap:12px;margin:18px 0 8px}
+.topic-nav .btn{min-width:150px}
+.mascot{justify-content:center;text-align:center;padding:18px 16px;background:linear-gradient(100deg,#164d78,#493078);border:2px solid #35f3ff}
+.mascot p{width:100%;margin:0;text-align:center}
+.mascot strong{display:block;margin:3px auto;color:#fff36a;font-size:clamp(1.45rem,4vw,2.5rem);line-height:1.18;font-weight:1000;letter-spacing:.025em;text-shadow:0 0 14px #ffe34d88,0 3px 0 #6c2c91}
+.card.cyan>.visual{background:linear-gradient(145deg,#d7fff0,#b9f6df);border:3px solid #4fffb0;box-shadow:0 0 22px #4fffb055}
+.card.cyan svg rect{fill:#a8f5bd!important;stroke:#15b86a!important}
+.card.cyan svg path[stroke="#9ce7a5"]{stroke:#16a765!important}
+.card.cyan svg text{fill:#174b38!important;font-weight:900}
+.card.cyan .garden-labels{background:#d8fff0;color:#134d38;border:2px solid #54e99b}
+.card.cyan .garden-labels span:nth-child(2){color:#b22a9c}
+.card.cyan .garden-labels span:nth-child(3){color:#087fbd}
+.card.cyan .metric{background:#d5fff0;border:2px solid #39d98a;color:#164b37}
+.card.cyan .metric small{color:#315f4b}
+.card.cyan .metric b{color:#086b43;text-shadow:none}
+.card.cyan .feedback{background:#ecfff3;color:#075b37;border-radius:12px;padding:12px;border:1px solid #5cdb91;text-shadow:none}
+.card.cyan .btn.secondary{background:#dfffea;color:#075b37;border:2px solid #25c875}
+.visual{background:linear-gradient(145deg,#e8fff5,#d5f5ff)!important;border:2px solid #62dfb0!important}
+.visual svg text{font-weight:900}
+.card:not(.cyan) .visual svg rect[fill="#183d39"],.card:not(.cyan) .visual svg rect[fill="#183d39"]{fill:#a9edb7}
+.card:not(.cyan) .visual svg path[stroke="#72f0b0"]{stroke:#12a968}
+.card:not(.cyan) .visual svg text{filter:drop-shadow(0 1px 0 #fff)}
+.question{margin:16px 0;text-align:center;font-size:clamp(1.35rem,3vw,1.8rem);padding:18px;background:linear-gradient(100deg,#ff4fd8,#754dff 52%,#19cfff);border:3px solid #fff36a;color:#fff;text-shadow:0 2px 3px #3b145b;box-shadow:0 0 25px #ff4fd866}
+@media(max-width:520px){.topic-nav .btn{min-width:0;flex:1}.mascot strong{font-size:1.5rem}}
+
+
+.card.cyan{background:linear-gradient(135deg,#eafff3,#d9fff7 48%,#e3f7ff)!important;color:#123f37!important;border:3px solid #35e99a!important;box-shadow:0 0 26px #35e99a55}
+.card.cyan h3,.card.cyan p,.card.cyan details{color:#124b3b}
+.card.cyan .visual{background:linear-gradient(135deg,#f1fff8,#d9fff0 55%,#e0fbff)!important}
+#gardenSvg rect{fill:#a9f3bd!important;stroke:#14c875!important}
+#gardenSvg text{fill:#15563d!important;font-weight:950}
+.card.cyan .metricrow .metric{background:linear-gradient(145deg,#f3fff8,#c9ffe1);border:2px solid #4edb91}
+.card.cyan .metric b{color:#075f3b!important}
+.card.cyan .metric small{color:#27664d!important}
+.card.cyan .feedback{background:#f2fff5!important;color:#075b37!important;border:2px solid #5edb8f!important}
+.card.cyan .mathnote{color:#124b3b}
+</style>
+<style>
+.demo-bar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:8px 0;font-size:.9rem}
+.demo-bar a{color:#48e5ff;font-weight:700}
+.demo-bar a.reg,.demo-end a{background:#39FF14;color:#06210A;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:800;display:inline-block}
+@media(max-width:600px){.demo-bar .what{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="demo-bar"><a href="../index.html#maths-mastery">← Back to UpLeaf</a><span class="what">Demo lesson from the paid Maths Mastery course</span><a class="reg" href="../index.html?need=maths#contact">Register: 1 month free</a></div>
+<header class="topbar">
+<div class="brand">⚡ FORMULA <span>INVENTORS LAB</span></div>
+<div aria-label="Player status" class="pill">🤖 <span id="rank">Curious Inventor</span> · <b id="stars">0</b> ⭐</div>
+</header>
+<div class="home-screen" id="homeScreen">
+<section aria-labelledby="main-title" class="hero">
+<div>
+<div class="eyebrow">NEON INVENTORS' UNIVERSE · TERRITORY 01</div>
+<h1 id="main-title">The Great<br/><span style="color:var(--cyan)">Perimeter Quest</span></h1>
+<p>Help the young inventors protect their garden, build a better fence and discover the maths hiding around every edge. You are not just answering questions — you are the scientist designing the experiment.</p>
+<div class="actions"><button class="btn" onclick="goTo('learn')">🚀 Enter the lab</button><button class="btn secondary" onclick="goTo('practice')">Jump to practice</button></div>
+<div class="stats"><div class="stat">🧠 <b>Predict</b> before you calculate</div><div class="stat">🛠️ <b>Build</b> and test</div><div class="stat">💬 <b>Explain</b> your discovery</div></div>
+</div>
+<div class="hero-art"><img alt="Original illustration: a child places a glowing gear on a garden fence beside a friendly robot, with another child observing" src="perimeter-quest.jpg"/></div>
+</section>
+<div class="agebar"><label for="age">Choose your explorer level:</label><select id="age" onchange="setAge(this.value)"><option value="young">6–8 · Young Explorer</option><option selected="" value="middle">9–12 · Adventurer</option><option value="senior">13–15 · Master Inventor</option></select><span class="tiny" id="ageTip">You can change this at any time. The core idea stays the same; the challenge changes.</span></div>
+<section aria-labelledby="map-title" class="mission-control">
+<div class="map-heading"><div><div class="eyebrow">🛰️ YOUR ADVENTURE MAP · TERRITORY 01</div><h2 id="map-title">Choose your next mission</h2><p class="map-sub">Five stops. One big discovery. Your robot crew is ready.</p></div><div aria-label="Your robot companion" class="crew-buddy"><span class="buddy-spark">✦</span><span class="buddy-face">🤖</span><span class="buddy-name">QUILL</span></div></div>
+<div class="map-progress"><div><b>MISSION PROGRESS</b><span id="progressText">0 / 5 cleared</span></div><div class="map-track"><span id="progressFill"></span></div><div class="map-meta"><span id="mapRank">Curious Inventor</span><span><b id="mapStars">0</b> ⭐ XP STARS</span></div></div>
+<nav aria-label="Five interactive learning milestones" class="mission-route">
+<button class="station active" data-mile="learn" onclick="goTo('learn')"><span class="station-no">01</span><span class="station-art lab-art">🤖</span><span class="station-title">Formula Inventors Lab</span><span class="station-action">DISCOVER</span><span class="station-state">READY TO PLAY</span></button>
+<button class="station locked" data-mile="examples" onclick="goTo('examples')"><span class="station-no">02</span><span class="station-art example-art">⚙️</span><span class="station-title">Formula in Action</span><span class="station-action">SEE IT WORK</span><span class="station-state">🔒 LOCKED</span></button>
+<button class="station locked" data-mile="practice" onclick="goTo('practice')"><span class="station-no">03</span><span class="station-art practice-art">🦾</span><span class="station-title">Practice Arena</span><span class="station-action">TRAIN</span><span class="station-state">🔒 LOCKED</span></button>
+<button class="station locked" data-mile="mastery" onclick="goTo('mastery')"><span class="station-no">04</span><span class="station-art mastery-art">🛸</span><span class="station-title">Mastery Challenge</span><span class="station-action">SHOW WHAT YOU KNOW</span><span class="station-state">🔒 LOCKED</span></button>
+<button class="station locked" data-mile="achieve" onclick="goTo('achieve')"><span class="station-no">05</span><span class="station-art finish-art">🏆</span><span class="station-title">Mission Accomplished</span><span class="station-action">CELEBRATE</span><span class="station-state">🔒 LOCKED</span></button>
+</nav>
+<div class="map-foot"><span>✨ Clear a mission to light up the next portal.</span><span>YOU COMMAND · QUILL ASSISTS</span></div>
+<div aria-live="polite" class="map-toast show" id="mapToast" role="status">Welcome, Inventor! Start at Mission 01.</div>
+</section>
+<footer><b>Formula Inventors Lab</b> · Original learning experience and original generated illustration. No third-party character, logo or game artwork is used. Progress is stored only in this browser on this device. For classroom use, a teacher should review learner explanations and adapt challenge levels to the taught curriculum.</footer>
+</div>
+<main aria-live="polite" class="game-stage" id="gameStage">
+<div class="mission-toolbar">
+<button class="btn secondary small" onclick="showHome()">⌂ Mission map</button>
+<div class="toolbar-center"><span id="screenMission">MISSION 01 / 05</span><b id="screenTitle">Formula Inventors Lab</b></div>
+<div class="toolbar-arrows"><button aria-label="Previous mission" class="btn secondary small" id="prevMission" onclick="goPrevious()">←</button><button class="btn small" id="nextMission" onclick="goNext()">Next →</button></div>
+</div>
+<section aria-labelledby="tab-learn" class="section active" id="learn" role="tabpanel"><div class="sectionhead"><div class="eyebrow">MISSION 01 · DISCOVER</div><h2>Fence the garden!</h2><p>Tap an edge. Then walk the fence with Quill.</p></div><div class="mascot"><div aria-hidden="true" class="bot">🤖</div><p><strong>WHERE DOES THE FENCE GO?</strong></p></div><div class="topic-panel active" data-topic="0"><div class="topic-progress">DISCOVERY 1 / 5</div><div class="card cyan">
+<h3>Tap the fence</h3>
+<div class="visual">
+<svg aria-label="Interactive rectangular garden. Tap each glowing outside edge to learn that perimeter is the distance around." role="img" viewbox="0 0 440 250">
+<rect fill="#174638" height="150" rx="8" stroke="#72f0b0" stroke-width="2" width="264" x="88" y="48"></rect>
+<path d="M115 160q18-35 36 0t36 0t36 0t36 0t36 0" fill="none" stroke="#9ce7a5" stroke-width="4"></path>
+<g fill="none" opacity=".18" stroke="#48e5ff" stroke-linecap="round" stroke-width="15"><path d="M88 48H352 M352 48V198 M352 198H88 M88 198V48"></path></g>
+<g aria-label="Top edge" fill="none" onclick="edgeTap('top',5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();edgeTap('top',5)}" role="button" stroke="#48e5ff" stroke-linecap="round" stroke-width="8" tabindex="0"><path d="M88 48H352"></path></g>
+<g aria-label="Right edge" fill="none" onclick="edgeTap('right',3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();edgeTap('right',3)}" role="button" stroke="#ffd66e" stroke-linecap="round" stroke-width="8" tabindex="0"><path d="M352 48V198"></path></g>
+<g aria-label="Bottom edge" fill="none" onclick="edgeTap('bottom',5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();edgeTap('bottom',5)}" role="button" stroke="#48e5ff" stroke-linecap="round" stroke-width="8" tabindex="0"><path d="M352 198H88"></path></g>
+<g aria-label="Left edge" fill="none" onclick="edgeTap('left',3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();edgeTap('left',3)}" role="button" stroke="#ffd66e" stroke-linecap="round" stroke-width="8" tabindex="0"><path d="M88 198V48"></path></g>
+<text fill="#fff" font-size="14" text-anchor="middle" x="220" y="30">5 units</text><text fill="#fff" font-size="13" x="365" y="128">3</text>
+<text fill="#bac5e8" font-size="12" text-anchor="middle" x="220" y="225">Tap a bright edge</text>
+</svg>
+</div>
+<div aria-live="polite" class="garden-labels"><b>🌱 Garden</b><span>Inside space = area</span><span>Outside edge = perimeter</span></div>
+<div class="metricrow"><div class="metric"><small>Your edge</small><b id="edgeName">None yet</b></div><div class="metric"><small>That edge</small><b id="edgeValue">—</b></div><div class="metric"><small>Total fence</small><b id="edgeTotal">16 units</b></div></div>
+<div aria-live="polite" class="feedback" id="edgeFeedback">Perimeter = all the way around!</div>
+<button class="btn small secondary" onclick="edgeTap('inside',0)">Tap the inside</button>
+<details class="mathnote"><summary>Why perimeter?</summary>Perimeter is the total distance around the outside boundary. The space inside is called area.</details>
+</div><div class="topic-nav"><button class="btn gold" onclick="topicStep(1)">Next discovery →</button></div></div><div class="topic-panel" data-topic="1"><div class="topic-progress">DISCOVERY 2 / 5</div><div class="card"><h3>Spot the boundary</h3><p>Tap the fence path.</p>
+<div class="visual"><svg aria-label="A rectangle garden with its outside boundary highlighted" role="img" viewbox="0 0 420 190"><rect fill="#183d39" height="120" rx="9" stroke="#48e5ff" stroke-dasharray="12 6" stroke-width="7" width="250" x="85" y="34"></rect><path d="M112 122q20-46 42 0t42 0t42 0t42 0" fill="none" stroke="#72f0b0" stroke-width="4"></path><text fill="#48e5ff" font-size="15" font-weight="bold" text-anchor="middle" x="210" y="20">OUTSIDE EDGE</text><text fill="#bac5e8" font-size="13" text-anchor="middle" x="210" y="178">The fence follows the boundary</text></svg></div>
+<div class="question">What does perimeter measure?</div><div class="choices" data-correct="distance around"><button onclick="choice(this,'inside space')">The inside space</button><button onclick="choice(this,'distance around')">The distance around</button><button onclick="choice(this,'the height')">The height only</button></div><div aria-live="polite" class="feedback"></div>
+</div><div class="topic-nav"><button class="btn secondary" onclick="topicStep(-1)">← Back</button><button class="btn gold" onclick="topicStep(1)">Next discovery →</button></div></div><div class="topic-panel" data-topic="2"><div class="topic-progress">DISCOVERY 3 / 5</div><div class="card"><h3>Walk the fence</h3><p>Change the garden. Walk Quill!</p>
+<div class="controls"><label>Length: <b><span id="lenVal">5</span> units</b><input id="len" max="9" min="2" type="range" value="5"/></label><label>Width: <b><span id="widVal">3</span> units</b><input id="wid" max="7" min="2" type="range" value="3"/></label></div>
+<div class="visual"><svg aria-label="Animated robot walking around the perimeter of a rectangle" id="walkSvg" role="img" viewbox="0 0 460 250"></svg></div>
+<div class="actions"><button class="btn small" onclick="stepWalk()">👣 Step</button><button class="btn small secondary" onclick="playWalk()">▶ Walk</button><button class="btn small secondary" onclick="resetWalk()">↺ Reset</button></div>
+<div class="metricrow"><div class="metric"><small>Steps walked</small><b id="walked">0</b></div><div class="metric"><small>Full perimeter</small><b id="perim">16 units</b></div></div><div aria-live="polite" class="feedback" id="walkFeedback">Predict the total before you press Step.</div>
+</div><div class="topic-nav"><button class="btn secondary" onclick="topicStep(-1)">← Back</button><button class="btn gold" onclick="topicStep(1)">Next discovery →</button></div></div><div class="topic-panel" data-topic="3"><div class="topic-progress">DISCOVERY 4 / 5</div><div class="card pink">
+<h3>Same fence. New shape!</h3><p>24 m fence. Change the shape!</p>
+<div class="controls"><label>Garden length: <b><span id="gardenLen">3</span> m</b><input id="garden" max="11" min="1" type="range" value="3"/></label></div>
+<div class="visual"><svg aria-label="Garden rectangle changes shape while its perimeter stays 24 metres" id="gardenSvg" role="img" viewbox="0 0 460 260"></svg></div>
+<div class="metricrow"><div class="metric"><small>Width</small><b id="gardenWid">9 m</b></div><div class="metric"><small>Perimeter</small><b>24 m</b></div><div class="metric"><small>Area</small><b id="gardenArea">27 m²</b></div><div class="metric"><small>Largest possible here</small><b>36 m²</b></div></div>
+<div class="callout goldline" id="gardenMsg">Try a thin garden. Now make a square!</div>
+<details class="mathnote"><summary>Scientist’s note</summary>Only the garden length changes. The total fence stays fixed, so this is a fair test.</details>
+</div><div class="topic-nav"><button class="btn secondary" onclick="topicStep(-1)">← Back</button><button class="btn gold" onclick="topicStep(1)">Next discovery →</button></div></div><div class="topic-panel" data-topic="4"><div class="topic-progress">DISCOVERY 5 / 5</div><div class="card"><h3>Teach Quill</h3><p>Teach Quill the rule!</p>
+<div class="choices" data-correct="Add every outside side"><button onclick="choice(this,'Add every outside side')">Add every outside side</button><button onclick="choice(this,'Multiply the inside by itself')">Multiply the inside by itself</button><button onclick="choice(this,'Count only the longest side')">Count only the longest side</button></div><div aria-live="polite" class="feedback"></div>
+<details class="mathnote"><summary>Why teach Quill?</summary>Explaining an idea helps you check whether you really understand it.</details>
+</div><div class="topic-nav"><button class="btn secondary" onclick="topicStep(-1)">← Back</button><button class="btn gold" onclick="topicStep(1)">Complete discovery →</button></div></div></section>
+<section aria-labelledby="tab-examples" class="section" id="examples" role="tabpanel">
+<div class="sectionhead"><div class="eyebrow">MISSION 02 · SEE IT WORK</div><h2>Watch &amp; learn</h2><p>Watch. Tap for steps.</p></div>
+<div class="example">
+<h4>RECTANGLE</h4><span class="tag">FOUNDATION</span>
+<p><b>Question:</b> A garden is 8 m long and 3 m wide. How much fencing is needed to go all the way around?</p>
+<div class="visual"><svg aria-label="Rectangle labelled length 8 metres and width 3 metres" role="img" viewbox="0 0 420 170"><rect fill="#17423d" height="95" stroke="#48e5ff" stroke-width="5" width="260" x="80" y="35"></rect><text fill="#48e5ff" font-size="16" text-anchor="middle" x="210" y="25">8 m</text><text fill="#48e5ff" font-size="16" x="350" y="88">3 m</text></svg></div>
+<button class="btn small" onclick="reveal('sol1')">Show steps</button>
+<div class="solution" id="sol1"><ol class="steps"><li>Understand: perimeter is the total distance around the four sides.</li><li>List the sides: 8 m + 3 m + 8 m + 3 m.</li><li>Add: 8 + 3 + 8 + 3 = 22.</li><li>Label: 22 m of fencing is needed.</li></ol><div class="formula">P = 8 + 3 + 8 + 3 = 22 m</div><p><b>Why the shortcut works:</b> A rectangle has two equal lengths and two equal widths, so P = 2 × (length + width).</p></div>
+</div>
+<div class="example">
+<h4>SQUARE</h4><span class="tag">APPLY THE PATTERN</span>
+<p><b>Question:</b> A square charging pad has a side length of 6 cm. What is the distance around it?</p>
+<button class="btn small" onclick="reveal('sol2')">Show steps</button>
+<div class="solution" id="sol2"><ol class="steps"><li>Understand: all four sides of a square are equal.</li><li>List the sides: 6 cm + 6 cm + 6 cm + 6 cm.</li><li>Multiply: 4 × 6 = 24.</li><li>Label: the perimeter is 24 cm, not 24 cm².</li></ol><div class="formula">P = 4 × side = 4 × 6 = 24 cm</div><p><b>Check:</b> 24 cm is a length. Square units (cm²) would describe area, not perimeter.</p></div>
+</div>
+<div class="example">
+<h4>EXTRA · SEMICIRCLE</h4><span class="tag">CURVED BOUNDARY</span>
+<p><b>Question:</b> A semicircular window has radius 5 cm. Find its whole perimeter. Remember: a semicircle has a curved half-circle edge <em>and</em> one straight diameter.</p>
+<button class="btn small" onclick="reveal('sol3')">Show steps</button>
+<div class="solution" id="sol3"><ol class="steps"><li>Find the curved half: half the circumference of a full circle is πr, so π × 5 ≈ 15.7 cm.</li><li>Find the straight edge: the diameter is 2 × 5 = 10 cm.</li><li>Add both boundary parts: 15.7 + 10 = 25.7 cm (to 1 decimal place).</li></ol><div class="formula">P of semicircle = πr + 2r ≈ 25.7 cm</div><p><b>Common trap:</b> πr gives only the curved half. Do not forget the diameter. A full circle's perimeter is called its circumference; for a semicircle, include the straight edge too.</p></div>
+</div>
+<div class="card cyan"><h3>🔬 Scientist's check</h3><p>How can you check a perimeter calculation?</p><ul><li>Trace the whole boundary and ensure no side is missed.</li><li>Check that the unit is a length unit (mm, cm, m, km), not a square unit.</li><li>For a rectangle, compare your addition with 2 × (length + width).</li></ul></div>
+<div class="actions"><button class="btn gold" onclick="complete('examples','practice')">Next mission →</button></div>
+</section>
+<section aria-labelledby="tab-practice" class="section" id="practice" role="tabpanel">
+<div class="sectionhead"><div class="eyebrow">MISSION 03 · TRAIN</div><h2>Your turn!</h2><p>Pick a level. Stuck? Hint!</p></div>
+<div aria-label="Practice difficulty" class="tabs" role="group"><button aria-selected="false" class="tab" id="level-young" onclick="setLevel('young')">🟢 Starter Challenge</button><button aria-selected="true" class="tab" id="level-core" onclick="setLevel('core')">🔵 Core Challenge</button><button aria-selected="false" class="tab" id="level-expert" onclick="setLevel('expert')">🟣 Expert Challenge</button></div>
+<div class="card cyan" id="practiceCard"><span class="tag" id="qTag">CORE CHALLENGE · 1 OF 3</span><h3 id="qTitle">Fence the play garden</h3><div class="question" id="qText"></div>
+<div class="answerrow"><label class="sr" for="qAnswer">Your answer</label><input autocomplete="off" id="qAnswer" inputmode="decimal" placeholder="Your answer"/><span id="qUnit">m</span><button class="btn small" onclick="checkPractice()">Check answer</button></div>
+<div class="actions"><button class="btn small secondary" onclick="showHint()">💡 Give me a hint</button><button class="btn small secondary" onclick="nextQuestion()">Next question →</button></div>
+<div class="hint" id="qHint"></div><div aria-live="polite" class="feedback" id="qFeedback"></div>
+</div>
+<div class="mascot"><div aria-hidden="true" class="bot">🤖</div><p id="quillLine"><b>Quill:</b> “Say what each number represents. I want to understand your thinking, not just see a number!”</p></div>
+<details class="card"><summary style="cursor:pointer;font-weight:850;color:var(--cyan)">🧠 Bonus: explain your thinking</summary><p>“I chose to ______ because ______.”</p></details>
+<div class="actions"><button class="btn gold" onclick="complete('practice','mastery')">Ready for the big challenge →</button></div>
+</section>
+<section aria-labelledby="tab-mastery" class="section" id="mastery" role="tabpanel">
+<div class="sectionhead"><div class="eyebrow">MISSION 04 · PROVE IT</div><h2>The Moon Garden</h2><p>Your big challenge!</p></div>
+<div class="card gold">
+<span class="tag">INDEPENDENT QUESTION · 3 MARKS</span>
+<h3>The Moon Garden Fence</h3>
+<p>A rectangular garden is <b>12 m long</b> and <b>7 m wide</b>.</p>
+<ol><li>Calculate the perimeter. (1 mark)</li><li>Fencing costs 4 credits per metre. Calculate the total cost. (1 mark)</li><li>A learner says, “The perimeter is 84 m².” Explain the mistake and give the correct unit. (1 mark)</li></ol>
+<div class="answerrow"><label for="masterPerim">1. Perimeter:</label><input id="masterPerim" inputmode="decimal" placeholder="number"/><span>m</span></div>
+<div class="answerrow" style="margin-top:9px"><label for="masterCost">2. Cost:</label><input id="masterCost" inputmode="decimal" placeholder="number"/><span>credits</span></div>
+<label for="masterExplain" style="display:block;margin-top:12px;font-weight:800">3. Explain the unit mistake:</label><textarea id="masterExplain" placeholder="A perimeter is measured in... because..." rows="3" style="width:100%;margin-top:6px;background:#0b1430;color:white;border:1px solid #61729d;border-radius:10px;padding:10px"></textarea>
+<div class="actions"><button class="btn gold" onclick="checkMastery()">Submit my mission</button><button class="btn secondary" onclick="reveal('masterSolution')">Show solution</button></div>
+<div aria-live="polite" class="feedback" id="masterFeedback"></div>
+<div class="solution" id="masterSolution"><div class="callout goldline"><b>Solution:</b><br/>Perimeter = 12 + 7 + 12 + 7 = 38 m, or 2 × (12 + 7) = 38 m.<br/>Cost = 38 × 4 = 152 credits.<br/>The statement uses the wrong unit. Perimeter is a distance, so it is measured in metres (m). Square metres (m²) measure area.</div></div>
+</div>
+<div class="card"><h3>📷 Want to show your working on paper?</h3><p>You can type your answers above or select a photo of your working. This page previews the image locally; it does not upload it or automatically mark handwriting. A teacher or trusted adult can review it with you.</p><input accept="image/*" aria-label="Choose a photo of your written working" id="workPhoto" type="file"/><div aria-live="polite" class="tiny" id="photoPreview"></div></div>
+<div class="callout">Teacher note: the independent task checks calculation, multiplication in context and the distinction between linear and square units. It is not a full diagnostic test; use the explanation to identify misconceptions.</div>
+<div class="actions"><button class="btn gold" onclick="complete('mastery','achieve')">Finish →</button></div>
+</section>
+<section aria-labelledby="tab-achieve" class="section" id="achieve" role="tabpanel">
+<div class="sectionhead"><div class="eyebrow">Milestone 05 · Mission Accomplished</div><h2>You did it, Inventor!</h2><p>What can you do now?</p></div>
+<div id="celebrate"><div style="font-size:3rem">🏆</div><h2>MISSION COMPLETE!</h2><p>You explored, tested, practised and explained perimeter. Achievement unlocked: <b>Boundary Builder</b>.</p><div style="font-size:2rem">⭐ ⚙️ ⭐</div></div>
+<div class="card cyan"><h3>🧰 Your formula inventory</h3><div class="formula">Rectangle: P = 2(l + w)</div><div class="formula" style="margin-top:10px">Square: P = 4s</div><p class="mathnote">P = perimeter; l = length; w = width; s = side length. All lengths must use the same unit before you add them.</p></div>
+<div class="card"><h3>🪞 Inventor reflection</h3><p>Tick what you can do!</p><div class="checklist"><label><input type="checkbox"/> I can explain perimeter as the total distance around a 2D shape.</label><label><input type="checkbox"/> I can find the perimeter of rectangles and squares.</label><label><input type="checkbox"/> I can choose a sensible unit and distinguish m from m².</label><label><input type="checkbox"/> I can explain why the rectangle formula works.</label><label><input type="checkbox"/> I can check my answer and explain my method.</label></div></div>
+<details class="card"><summary style="cursor:pointer;font-weight:850;color:var(--cyan)">👩‍🏫 Teacher / facilitator view · mathematical and learning-design checks</summary><div style="padding-top:12px"><h3>What this lesson checks</h3><ul><li>Concept: perimeter is the total length of a closed 2D boundary.</li><li>Procedural fluency: add side lengths; use P = 2(l + w) and P = 4s where appropriate.</li><li>Reasoning: explain why opposite rectangle sides are equal and why the shortcut works.</li><li>Measurement: use consistent linear units; distinguish m from m².</li><li>Application: interpret perimeter in fencing and cost contexts.</li><li>Extension: semicircle perimeter includes the curved half-circumference and the diameter.</li></ul><h3>Misconceptions to listen for</h3><ul><li>Adding only two adjacent sides of a rectangle.</li><li>Confusing perimeter with area, or writing square units for a distance.</li><li>Forgetting a straight diameter when finding a semicircle's perimeter.</li><li>Using mixed units without converting first.</li></ul><h3>Suggested teacher moves</h3><ul><li>Ask learners to trace, walk or draw the boundary before introducing a formula.</li><li>Ask “How do you know?” and “What would change if…?” rather than praising speed alone.</li><li>Use learner explanations and errors diagnostically; do not treat one correct answer as proof of mastery.</li><li>For ages 6–8, use concrete counting and whole-number lengths. For 9–12, connect repeated addition to formulas and units. For 13–15, extend to missing dimensions, scale factors and semicircles.</li></ul><p class="mathnote">Curriculum note: this is a flexible teaching sequence, not a claim of alignment to a specific national syllabus. Check local year-level expectations before classroom assessment.</p></div></details>
+<div class="card gold demo-end"><h3>Liked this lesson?</h3><p>This was one demo lesson from the full Maths Mastery course. The first month is free. Ask a parent or guardian to register.</p><a href="../index.html?need=maths#contact">Register: 1 month free</a></div>
+<div class="card"><h3>🌟 What comes next?</h3><p>Next mission: AREA! Perimeter = around. Area = inside.</p><button class="btn secondary" onclick="window.print()">Print my mission summary</button><button class="btn secondary" onclick="resetProgress()">Reset progress on this device</button></div>
+</section>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const ids=['learn','examples','practice','mastery','achieve'];
+let done=new Set(JSON.parse(localStorage.getItem('fil-perimeter-done')||'[]'));
+let stars=Number(localStorage.getItem('fil-perimeter-stars')||0);
+let age='middle', level='core', qIndex=0, attempts=0, walkPos=0, walkTimer=null, bestArea=0;
+function save(){localStorage.setItem('fil-perimeter-done',JSON.stringify([...done]));localStorage.setItem('fil-perimeter-stars',String(stars));}
+function renderProgress(){
+ $('stars').textContent=stars;$('mapStars').textContent=stars;const rankName=stars>=8?'Perimeter Pathfinder':stars>=4?'Curious Inventor':'New Inventor';$('rank').textContent=rankName;$('mapRank').textContent=rankName;$('progressText').textContent=done.size+' / 5 cleared';$('progressFill').style.width=(done.size/5*100)+'%';
+ document.querySelectorAll('[data-mile]').forEach(el=>{let id=el.dataset.mile,idx=ids.indexOf(id),unlocked=idx===0||done.has(ids[idx-1]);el.classList.toggle('done',done.has(id));el.classList.toggle('active',id===current&&!done.has(id));el.classList.toggle('locked',!unlocked&&!done.has(id));el.setAttribute('aria-label',(idx+1)+'. '+el.querySelector('.station-title').textContent+' — '+(done.has(id)?'completed':unlocked?'ready':'locked'));const state=el.querySelector('.station-state');if(state)state.textContent=done.has(id)?'✓ CLEARED':id===current?'READY TO PLAY':unlocked?'PORTAL OPEN':'🔒 LOCKED';});
+}
+let current='learn';
+function showHome(){stopWalk();$('gameStage').classList.remove('visible');$('homeScreen').style.display='block';renderProgress();}
+function goTo(id){const idx=ids.indexOf(id);if(idx<0)return;if(idx>0&&!done.has(ids[idx-1])){const toast=$('mapToast');toast.textContent='🔒 Power up this portal by clearing the mission before it.';toast.classList.add('show');toast.scrollIntoView({block:'center'});return;}current=id;if(id==='learn'){activeTopic=0;document.querySelectorAll('#learn .topic-panel').forEach((p,i)=>p.classList.toggle('active',i===0));}$('homeScreen').style.display='none';$('gameStage').classList.add('visible');document.querySelectorAll('.section').forEach(s=>{s.classList.toggle('active',s.id===id);if(s.id===id)s.scrollTop=0;});const names=['Formula Inventors Lab','Formula in Action','Practice Arena','Mastery Challenge','Mission Accomplished'];$('screenMission').textContent='MISSION '+String(idx+1).padStart(2,'0')+' / 05';$('screenTitle').textContent=names[idx];$('prevMission').disabled=idx===0;$('prevMission').style.opacity=idx===0?'.35':'1';$('nextMission').textContent=idx===4?'Mission map':'Next →';$('nextMission').disabled=idx===4;$('nextMission').style.opacity=idx===4?'.45':'1';renderProgress();if(id==='practice')renderQuestion();if(id==='achieve')$('celebrate').classList.add('show');}
+function goPrevious(){if(current==='learn'){if(activeTopic>0)topicStep(-1);else showHome();return;}const idx=ids.indexOf(current);if(idx>0)goTo(ids[idx-1]);else showHome();}
+let activeTopic=0;
+function topicStep(delta){
+ const panels=[...document.querySelectorAll('#learn .topic-panel')];
+ const next=activeTopic+delta;
+ if(next<0)return;
+ if(next>=panels.length){
+   if(!done.has('learn')){done.add('learn');stars+=2;save();renderProgress();}
+   activeTopic=0;goTo('examples');return;
+ }
+ activeTopic=next;
+ panels.forEach((p,i)=>p.classList.toggle('active',i===activeTopic));
+ $('screenTitle').textContent=['Tap the fence','Spot the boundary','Walk the fence','Same fence. New shape!','Teach Quill'][activeTopic];
+ $('screenMission').textContent='MISSION 01 · DISCOVERY '+(activeTopic+1)+' / 5';
+ $('prevMission').disabled=activeTopic===0;
+ $('nextMission').textContent=activeTopic===4?'Complete →':'Next →';
+ document.querySelector('#learn').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function goNext(){if(current==='learn'){topicStep(1);return;}const idx=ids.indexOf(current);if(idx<4){if(done.has(current))goTo(ids[idx+1]);else{const toast=$('mapToast');toast.textContent='Complete this mission to unlock the next portal.';toast.classList.add('show');}}else showHome();}
+function complete(id,next){if(!done.has(id)){done.add(id);stars+=2;save();}renderProgress();if(next)goTo(next);else goTo('achieve');}
+function setAge(v){age=v;let t={young:'Use smaller numbers, count steps and draw the boundary.',middle:'Connect repeated addition to a formula and explain your method.',senior:'Compare strategies, justify formulas and analyse units.'};$('ageTip').textContent=t[v];}
+function choice(btn,val){let box=btn.closest('.card');let fb=box.querySelector('.feedback');let correct=btn.closest('.choices').dataset.correct;if(val===correct){fb.textContent='✨ Yes! Explain why that choice makes sense.';fb.className='feedback';btn.style.borderColor='var(--green)';}else{fb.textContent='Not quite. Think about the outside edge. Try another answer.';fb.className='feedback warn';}}
+function reveal(id){$(id).classList.toggle('show');}
+function dims(){return{l:+$('len').value,w:+$('wid').value,p:2*(+$('len').value + +$('wid').value)}}
+const tappedEdges=new Set();
+function edgeTap(edge,value){
+ const name=$('edgeName'),val=$('edgeValue'),fb=$('edgeFeedback');
+ if(edge==='inside'){name.textContent='Inside';val.textContent='Area';fb.textContent='That is AREA. Perimeter is the outside fence.';return;}
+ tappedEdges.add(edge);
+ name.textContent=edge[0].toUpperCase()+edge.slice(1);val.textContent=value+' units';
+ const count=tappedEdges.size;
+ $('edgeTotal').textContent=count+'/4 edges';
+ if(count===4){fb.textContent='You found all 4 sides! 5 + 3 + 5 + 3 = 16 units. That is the perimeter.';$('edgeTotal').textContent='16 units ✓';}
+ else{fb.textContent=count+' of 4 sides found. Keep tapping the fence! Perimeter needs EVERY outside side.';}
+}
+function drawWalk(){let {l,w,p}=dims();$('lenVal').textContent=l;$('widVal').textContent=w;$('perim').textContent=p+' units';walkPos=Math.min(walkPos,p);let scale=Math.min(34,340/l,150/w),x=(460-l*scale)/2,y=(250-w*scale)/2+15;let seg=[l,w,l,w],points=[[x,y],[x+l*scale,y],[x+l*scale,y+w*scale],[x,y+w*scale],[x,y]];let rem=walkPos,px=x,py=y;for(let i=0;i<4;i++){let d=Math.min(rem,seg[i]);let a=points[i],b=points[i+1],t=d/seg[i];px=a[0]+(b[0]-a[0])*t;py=a[1]+(b[1]-a[1])*t;rem-=d;if(rem<=0)break;}let s=`<rect x="${x}" y="${y}" width="${l*scale}" height="${w*scale}" rx="7" fill="#123d39" stroke="#48e5ff" stroke-width="4" stroke-dasharray="9 5"/>`;s+=`<path d="M${x} ${y-7}h${l*scale} M${x+l*scale+8} ${y}v${w*scale}" stroke="#ffd66e" stroke-width="2"/>`;s+=`<circle cx="${px}" cy="${py}" r="15" fill="#ff69c9" opacity=".35"/><text x="${px}" y="${py+7}" font-size="22" text-anchor="middle">🤖</text><text x="${x+l*scale/2}" y="${y-13}" fill="#fff" font-size="13" text-anchor="middle">${l} units</text><text x="${x+l*scale-8}" y="${y+w*scale/2}" fill="#fff" font-size="13" text-anchor="end">${w} units</text><text x="230" y="239" fill="#bac5e8" font-size="12" text-anchor="middle">Robot marker moves along the outside boundary</text>`;$('walkSvg').innerHTML=s;$('walked').textContent=walkPos+' / '+p;if(walkPos>=p)$('walkFeedback').textContent='You completed one full loop! '+l+' + '+w+' + '+l+' + '+w+' = '+p+' units.';}
+function stepWalk(){stopWalk();let p=dims().p;walkPos=Math.min(p,walkPos+1);drawWalk();}
+function playWalk(){if(walkTimer){stopWalk();return;}if(walkPos>=dims().p)walkPos=0;walkTimer=setInterval(()=>{walkPos=Math.min(dims().p,walkPos+.25);drawWalk();if(walkPos>=dims().p)stopWalk();},55);}
+function stopWalk(){if(walkTimer){clearInterval(walkTimer);walkTimer=null;}}
+function resetWalk(){stopWalk();walkPos=0;$('walkFeedback').textContent='Predict the total before you press Step.';drawWalk();}
+['len','wid'].forEach(id=>$(id).addEventListener('input',resetWalk));
+function drawGarden(){let l=+$('garden').value,w=12-l,a=l*w;bestArea=Math.max(bestArea,a);$('gardenLen').textContent=l;$('gardenWid').textContent=w+' m';$('gardenArea').textContent=a+' m²';let sc=Math.min(23,330/l,130/w),x=(460-l*sc)/2,y=(190-w*sc)/2+8;$('gardenSvg').innerHTML=`<rect x="${x}" y="${y}" width="${l*sc}" height="${w*sc}" rx="7" fill="#194b3c" stroke="#48e5ff" stroke-width="5" stroke-dasharray="10 5"/><text x="230" y="245" fill="#bac5e8" font-size="12" text-anchor="middle">24 m of fence around every garden</text>`;$('gardenMsg').textContent=l===6?'You found the square: 6 m × 6 m gives 36 m², the largest area among these whole-number choices.':`The fence remains 24 m. This garden has area ${a} m². Try moving the slider to 6 m and compare.`;}
+$('garden').addEventListener('input',drawGarden);drawWalk();drawGarden();
+const qs={
+young:[
+{title:'Count the sides',text:'A square has 4 sides. Each side is 3 cm. What is the distance all the way around?',unit:'cm',a:12,h:'Count four equal sides: 3 + 3 + 3 + 3.'},
+{title:'A little rectangle',text:'A rectangle is 5 cm long and 2 cm wide. Find its perimeter.',unit:'cm',a:14,h:'Add 5 + 2 + 5 + 2. Walk every side.'},
+{title:'Choose the unit',text:'Would you measure the perimeter of a playground in metres or square metres? Type 1 for metres, 2 for square metres.',unit:'',a:1,h:'Perimeter is a distance, so choose a length unit.'}],
+core:[
+{title:'Fence the play garden',text:'A rectangular garden is 9 m long and 4 m wide. How many metres of fence are needed?',unit:'m',a:26,h:'A rectangle has two lengths and two widths: 9 + 4 + 9 + 4.'},
+{title:'Square charging station',text:'A square platform has side length 7 cm. Find its perimeter.',unit:'cm',a:28,h:'A square has four equal sides. Multiply 4 × 7.'},
+{title:'Fence budget',text:'A garden has perimeter 26 m. Fence costs 5 credits per metre. What is the total cost?',unit:'credits',a:130,h:'Cost = metres of fence × cost for each metre.'}],
+expert:[
+{title:'Find the missing side',text:'A rectangle has perimeter 34 cm and length 11 cm. What is its width?',unit:'cm',a:6,h:'Two lengths use 22 cm. The two widths share the remaining 12 cm.'},
+{title:'Compare two designs',text:'A square has perimeter 32 m. What is its side length?',unit:'m',a:8,h:'Divide the perimeter by 4 because all four sides are equal.'},
+{title:'Reason about scaling',text:'A rectangle has length 4 cm and width 3 cm. Both dimensions are doubled. What is the new perimeter?',unit:'cm',a:28,h:'Original perimeter is 14 cm. Doubling every side doubles the perimeter.'},{title:'Semicircle portal (extension)',text:'A semicircle has radius 5 cm. Its whole perimeter is πr + 2r. Using π ≈ 3.14, what is the perimeter to 1 decimal place?',unit:'cm',a:25.7,h:'The curved half is 3.14 × 5 = 15.7 cm. Add the straight diameter: 10 cm.'}]
+};
+function setLevel(v){level=v;qIndex=0;document.querySelectorAll('#level-young,#level-core,#level-expert').forEach(b=>b.setAttribute('aria-selected',String(b.id==='level-'+v)));renderQuestion();}
+function renderQuestion(){let arr=qs[level],q=arr[qIndex];$('qTag').textContent=level.toUpperCase()+' CHALLENGE · '+(qIndex+1)+' OF '+arr.length;$('qTitle').textContent=q.title;$('qText').textContent=q.text;$('qUnit').textContent=q.unit;$('qAnswer').value='';$('qHint').classList.remove('show');$('qHint').textContent='';$('qFeedback').textContent='';$('qFeedback').className='feedback';}
+function showHint(){$('qHint').textContent=qs[level][qIndex].h;$('qHint').classList.add('show');}
+function checkPractice(){let q=qs[level][qIndex],v=Number($('qAnswer').value);if($('qAnswer').value.trim()===''){ $('qFeedback').textContent='Enter an answer or ask Quill for a hint.';$('qFeedback').className='feedback warn';return;}if(Math.abs(v-q.a)<1e-9){$('qFeedback').textContent='Correct! ⭐ Now explain why that operation fits the situation.';$('qFeedback').className='feedback';stars=Math.max(stars,Number(localStorage.getItem('fil-perimeter-stars')||0))+1;save();renderProgress();$('quillLine').innerHTML='<b>Quill:</b> “Great reasoning! Can you explain what each number represents?”';}else{$('qFeedback').textContent='Not yet. Check what the question asks, then use the hint and try again.';$('qFeedback').className='feedback warn';$('quillLine').innerHTML='<b>Quill:</b> “Mistakes are clues. Have another look at the sides and the units.”';}}
+function nextQuestion(){qIndex=(qIndex+1)%qs[level].length;renderQuestion();}
+function checkMastery(){let p=Number($('masterPerim').value),c=Number($('masterCost').value),e=$('masterExplain').value.toLowerCase();let marks=0,msg=[];if(p===38){marks++;msg.push('Perimeter ✓');}else msg.push('Check the four sides: 12 + 7 + 12 + 7.');if(c===152){marks++;msg.push('Cost ✓');}else msg.push('Use your perimeter and multiply by 4 credits per metre.');if(/m²|m2|square|area|length|distance/.test(e)&&(/m\b|metre|meter/.test(e))){marks++;msg.push('Unit explanation ✓');}else msg.push('Explain that perimeter is a distance measured in metres; m² measures area.');$('masterFeedback').textContent='Self-check: '+marks+'/3. '+msg.join(' ');$('masterFeedback').className='feedback'+(marks===3?'':' warn');if(marks===3){stars+=3;save();renderProgress();$('masterFeedback').textContent+=' Excellent independent reasoning!';}}
+$('workPhoto').addEventListener('change',e=>{let f=e.target.files[0];if(!f){$('photoPreview').textContent='';return;}if(!f.type.startsWith('image/')){$('photoPreview').textContent='Please choose an image file.';return;}let u=URL.createObjectURL(f);$('photoPreview').innerHTML='Selected: '+f.name+' — <img alt="Preview of your working" src="'+u+'" style="display:block;max-width:100%;max-height:240px;margin-top:8px;border-radius:12px">';});
+function resetProgress(){if(confirm('Reset this learning progress on this device?')){done=new Set();stars=0;save();renderProgress();goTo('learn');}}
+renderProgress();renderQuestion();showHome();
+</script>
+</body></html>

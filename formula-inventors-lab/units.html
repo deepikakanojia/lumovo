@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Units & Measuring · Formula Inventors Lab</title><meta name="description" content="Before any formula, ask: what am I measuring? Boundary, surface, or space inside?">
+<link rel="stylesheet" href="styles/style.css"></head>
+<body data-module="units">
+<header><div class="wrap"><div class="topline"><a class="home" href="index.html">← Home · Formula Inventors Lab</a></div>
+<h1 class="mh1">📏 Units & Measuring</h1><p class="lead">Before any formula, ask: what am I measuring? Boundary, surface, or space inside?</p></div></header>
+<main>
+<div class="progress-card"><div><strong>🚀 Your discovery progress</strong><div class="small" id="progressText"></div></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="badge" id="starCount"></div></div>
+<nav class="tabs" aria-label="Learning missions"><button class="tab active" data-tab="start">🏁 Start here</button><button class="tab" data-tab="measure">📏 What do we measure?</button></nav>
+<section class="lesson active" id="start">
+<div class="section-head"><div class="eyebrow">Mission 0 · The big idea</div><h2>Why do humans need these measurements?</h2><p class="lead">Mathematics helps us make decisions about real things. Before learning a formula, discover the question it answers.</p></div>
+<div class="grid">
+<div class="card soft-purple"><div class="big-icon">🧵</div><h3>Perimeter = around</h3><p>You are putting a fence around a garden, ribbon around a gift, or a border around a picture. You need the distance around the edge.</p><div class="formula">Perimeter = distance around</div><div class="visual"><svg aria-label="Garden with fence around boundary" viewbox="0 0 300 150"><rect fill="#dff4df" height="94" rx="4" stroke="#39875b" stroke-dasharray="8 4" stroke-width="7" width="184" x="58" y="28"></rect><path d="M90 92Q108 50 126 92T162 92T198 92" fill="none" stroke="#39875b" stroke-width="3"></path><text fill="#39875b" font-size="13" font-weight="bold" text-anchor="middle" x="150" y="18">Fence follows the edge</text></svg></div></div>
+<div class="card soft-teal"><div class="big-icon">🟦</div><h3>Area = surface covered</h3><p>You are buying carpet for a room, painting a wall, covering a table, or laying tiles on a floor. You need to know how much flat surface is covered.</p><div class="formula">Area = space on a surface</div><div class="visual"><svg aria-label="Tiled floor" viewbox="0 0 300 150"><rect fill="#dff5ef" height="94" stroke="#168b83" stroke-width="3" width="184" x="58" y="28"></rect><path d="M104 28V122M150 28V122M196 28V122M58 75H242" stroke="#168b83" stroke-width="2"></path><text fill="#168b83" font-size="13" font-weight="bold" text-anchor="middle" x="150" y="143">Tiles cover the surface</text></svg></div></div>
+<div class="card soft-orange"><div class="big-icon">📦</div><h3>Volume = space inside</h3><p>You are filling a box, packing a suitcase, pouring water into a tank, or choosing a container. You need to know how much three-dimensional space it holds.</p><div class="formula">Volume = space inside a solid</div><div class="visual"><svg aria-label="Three-dimensional box" viewbox="0 0 300 150"><path d="M78 53L151 20L232 53L158 88Z" fill="#ffe5c3" stroke="#c47a2d" stroke-width="2"></path><path d="M78 53V119L158 145V88Z" fill="#ffd49f" stroke="#c47a2d" stroke-width="2"></path><path d="M158 88V145L232 110V53Z" fill="#ffc47e" stroke="#c47a2d" stroke-width="2"></path><text fill="#995d1c" font-size="12" text-anchor="middle" x="150" y="12">A box has depth</text></svg></div></div>
+<div class="card soft-pink"><div class="big-icon">📐</div><h3>Length = one-dimensional distance</h3><p>You are measuring a pencil, a ribbon, the height of a door, or the distance between two places. Length tells you how long something is in one direction.</p><div class="formula">Length = distance in one direction</div><div class="visual"><svg aria-label="Line segment measured with ruler" viewbox="0 0 300 150"><path d="M48 65H252" stroke="#d95d91" stroke-linecap="round" stroke-width="5"></path><path d="M48 48V82M252 48V82" stroke="#a33c6c" stroke-width="3"></path><path d="M68 65V77M88 65V77M108 65V77M128 65V77M148 65V77M168 65V77M188 65V77M208 65V77M228 65V77" stroke="#a33c6c" stroke-width="2"></path><text fill="#a33c6c" font-size="14" font-weight="bold" text-anchor="middle" x="150" y="35">How long?</text></svg></div></div>
+</div>
+<div class="callout"><strong>Think like a mathematician:</strong> Before choosing a formula, ask: Am I measuring a boundary, a flat surface, or the space inside a 3D object?</div>
+<div class="card">
+<h3>🎯 Quick mission: choose the measurement</h3><p>What would you calculate in each situation?</p>
+<div class="question">1. How much fencing is needed around a playground?</div>
+<div class="quiz-options" data-answer="Perimeter"><button>Area</button><button>Perimeter</button><button>Volume</button></div><div class="feedback"></div>
+<div class="question">2. How many tiles will cover a kitchen floor?</div>
+<div class="quiz-options" data-answer="Area"><button>Area</button><button>Perimeter</button><button>Volume</button></div><div class="feedback"></div>
+<div class="question">3. How much water can a tank hold?</div>
+<div class="quiz-options" data-answer="Volume"><button>Area</button><button>Perimeter</button><button>Volume</button></div><div class="feedback"></div>
+<button class="btn" onclick="complete('start')">Mission complete ✓</button>
+</div>
+</section><section class="lesson" id="measure">
+<div class="section-head"><div class="eyebrow">Mission 1 · Choose the right unit</div><h2>Why do the units change?</h2><p class="lead">A unit is not decoration. It tells us what kind of thing we measured.</p></div>
+<div class="grid">
+<div class="card"><h3>📏 One direction: centimetres or metres</h3><p>A line has one measurement: length. We write cm, m or km.</p><div class="formula">cm · m · km</div><p class="small">Example: a pencil might be 15 cm long.</p></div>
+<div class="card"><h3>🟦 Two directions: square units</h3><p>A tile that is 1 cm long and 1 cm wide covers one square centimetre.</p><div class="formula">cm × cm = cm²</div><p class="small">The little ² means the unit is multiplied by itself: centimetre × centimetre.</p></div>
+<div class="card"><h3>🧊 Three directions: cubic units</h3><p>A cube 1 cm long, 1 cm wide and 1 cm high is one cubic centimetre.</p><div class="formula">cm × cm × cm = cm³</div><p class="small">Volume counts how many unit cubes fit inside a solid.</p></div>
+<div class="card soft-purple"><h3>⚠️ Important difference</h3><p>20 metres is a length. 20 square metres is an area. 20 cubic metres is a volume. They describe different kinds of measurement.</p><div class="callout">The number can be the same, but the unit tells us what the number means.</div></div>
+</div>
+<div class="card">
+<h3>🧩 Build the unit</h3><p>Choose what is being measured. Watch the unit appear.</p>
+<div class="controls"><label for="unitChoice">I am measuring:</label><select id="unitChoice"><option value="length">A ribbon's length</option><option value="area">A tabletop's surface</option><option value="volume">The inside of a box</option></select></div>
+<div class="visual" id="unitVisual"><div style="font-size:3rem">📏</div></div><div class="formula" id="unitFormula">metres (m)</div><p class="small" id="unitExplain">One direction: length.</p>
+</div>
+<button class="btn" onclick="complete('measure')">I understand units ✓</button>
+</section>
+<footer>🌟 A formula is a shortcut for a relationship you understand. <a class="home" href="index.html">← Back to all topics</a></footer>
+</main>
+<script src="scripts/common.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+$('unitChoice').addEventListener('change',()=>{let v=$('unitChoice').value,info={length:['metres (m)','📏','One direction: length.'],area:['square metres (m²)','🟦','Two directions multiplied: length × width.'],volume:['cubic metres (m³)','🧊','Three directions multiplied: length × width × height.']}[v];$('unitFormula').textContent=info[0];$('unitVisual').innerHTML='<div style="font-size:3rem">'+info[1]+'</div>';$('unitExplain').textContent=info[2]});
+</script></body></html>
