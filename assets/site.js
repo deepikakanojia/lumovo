@@ -63,14 +63,21 @@ if(reqForm)reqForm.addEventListener('submit',function(e){
   document.addEventListener('click',function(e){if(!n.contains(e.target)&&!b.contains(e.target))set(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});
 })();
-// Free tools page: show the adults' or the children's tools, not both, to keep scrolling short.
+// Free tools page: choose adults or children, then a topic. Only the chosen topic shows. Without JavaScript everything shows.
 (function(){
-  var gs=[].slice.call(document.querySelectorAll('[data-group]'));if(!gs.length)return;
+  var all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))},gs=all('[data-group]');if(!gs.length)return;
+  function mark(links,id){links.forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
   function go(jump){
-    var id=location.hash.slice(1),el=id&&document.getElementById(id),g=el&&el.closest('[data-group]')||gs[0];
+    var id=location.hash.slice(1),el=id&&document.getElementById(id),g=el&&el.closest('[data-group]'),t=el&&el.closest('[data-topic]');
     gs.forEach(function(x){x.hidden=x!==g});
-    document.querySelectorAll('.path').forEach(function(p){if(p.getAttribute('href')==='#'+g.id)p.setAttribute('aria-current','true');else p.removeAttribute('aria-current')});
-    if(jump&&el)el.scrollIntoView();
+    all('[data-topic]').forEach(function(x){x.hidden=x!==t});
+    mark(all('.path'),g?g.id:'');mark(all('.topic'),t?t.id:'');
+    if(jump&&g)(el===t?g.querySelector('.topics'):el).scrollIntoView({behavior:jump});
   }
-  addEventListener('hashchange',function(){go(true)});go(true);addEventListener('load',function(){if(location.hash)go(true)});
+  addEventListener('hashchange',function(){go('smooth')});go('instant');addEventListener('load',function(){if(location.hash)go('instant')});
 })();
+// Christmas page: a card turns over in place when it is clicked.
+document.querySelectorAll('.flip').forEach(function(b){b.addEventListener('click',function(){
+  var on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);
+  b.querySelector('.front').setAttribute('aria-hidden',on);b.querySelector('.back').setAttribute('aria-hidden',!on);
+})});

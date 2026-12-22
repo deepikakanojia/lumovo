@@ -13,20 +13,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>/* old links to sections that now have their own page */
-  (function(){var h=location.hash.slice(1);if(h==='services')location.replace('corporate-services/index.html');else if(/^(free|adults|children|leadership-lab|maths-mastery|kids-[a-z]+)$/.test(h))location.replace('free-tools/index.html#'+h)})();</script>
+  (function(){var h=location.hash.slice(1);if(h==='services')location.replace('corporate-services/index.html');else if(/^(free|adults|children|leadership-lab|maths-mastery|kids-[a-z]+|ai-skills|languages)$/.test(h))location.replace('free-tools/index.html#'+h)})();</script>
   <!--
     UpLeaf landing page. Static files: no build step. Rebuilt from the LUMOVO-EDU page (Dec 2026).
-    Sections: Offer strip, Nav, Hero, #christmas (Free TNA/TNI), #onboarding (main product), #volunteer, #about, #contact, Footer.
-    Other pages: corporate-services/ and free-tools/. Shared style and script: assets/site.css and assets/site.js.
-    The header and footer are repeated in all three pages: change them in each one.
+    Sections: Offer strip, Nav, Hero, #christmas (short offer banner), #onboarding (main product), #volunteer, #about, #contact, Footer.
+    Other pages: corporate-services/, free-tools/, careers/ and christmas-offer/. Shared style and script: assets/site.css and assets/site.js.
+    The header and footer are repeated in all five pages: change them in each one.
     EASY EDITS: business details live in the footer and #contact. The Calendly link appears as CALENDLY below.
   -->
-  <script>(function(){var t=null;try{t=localStorage.getItem('upleaf-theme')}catch(e){}if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
-  <link rel="stylesheet" href="assets/site.css?v=20261223p">
+  <script>(function(){var t=null;try{t=localStorage.getItem('upleaf-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
+  <link rel="stylesheet" href="assets/site.css?v=20261223s">
 </head>
 <body>
   <!-- OFFER STRIP -->
-  <div class="strip">🎁 Our Christmas gift: a <strong>free Training Needs Identification</strong> for you or your team. <a href="#christmas">See the offer →</a></div>
+  <div class="strip">🎁 Our Christmas gift: a <strong>free Training Needs Analysis and Identification</strong> for you and your team. <a href="christmas-offer/index.html">See the offer →</a></div>
 
   <!-- NAV -->
   <header class="top"><div class="wrap nav">
@@ -36,19 +36,28 @@
     </a>
     <button type="button" class="nav-btn" id="nav-btn" aria-expanded="false" aria-controls="nav-links"><span aria-hidden="true"></span>Menu</button>
     <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="#top" aria-current="page">Home</a>
       <a href="#onboarding">Onboarding Tool</a>
       <details class="menu" id="corp-menu">
         <summary>Corporate services</summary>
         <div class="menu-list">
           <a href="corporate-services/index.html"><strong>Our services</strong><span>Training, design and tools</span></a>
-          <a href="#christmas"><strong>Free TNA/TNI</strong><span>Our Christmas gift</span></a>
+          <a href="christmas-offer/index.html"><strong>Free TNA/TNI</strong><span>Our Christmas gift</span></a>
         </div>
       </details>
       <details class="menu" id="tools-menu">
         <summary>Free tools</summary>
-        <div class="menu-list">
-          <a href="free-tools/index.html#adults"><strong>Adults</strong><span>Andragogy</span></a>
-          <a href="free-tools/index.html#children"><strong>Children</strong><span>Pedagogy</span></a>
+        <div class="menu-list menu-wide">
+          <div><p class="menu-group">Adults</p>
+            <a href="free-tools/index.html#leadership-lab"><strong>Leadership Lab</strong></a>
+            <a href="free-tools/index.html#ai-skills"><strong>AI learning game</strong></a>
+            <a href="free-tools/index.html#languages"><strong>Learn a language</strong></a>
+          </div>
+          <div><p class="menu-group">Children</p>
+            <a href="free-tools/index.html#kids-english"><strong>English</strong></a>
+            <a href="free-tools/index.html#kids-maths"><strong>Maths</strong></a>
+            <a href="free-tools/index.html#kids-wellbeing"><strong>Wellbeing and motivation</strong></a>
+          </div>
         </div>
       </details>
       <a href="#about">About</a>
@@ -63,7 +72,7 @@
       <div class="wrap hero-grid">
         <div>
           <div class="eyebrow">Learning &amp; development</div>
-          <h1>Upskilling that helps people and organisations <em>grow faster.</em></h1>
+          <h1>Where Potential<br> Becomes <em>Progress.</em></h1>
           <p class="lead">UpLeaf helps people and organisations grow their skills, with training needs analysis, learning design, AI-powered learning tools and free resources anyone can use.</p>
           <div class="hero-actions">
             <a class="button" href="https://calendly.com/deepika-community/30min" target="_blank" rel="noopener">Book a free consultation <span aria-hidden="true">→</span></a>
@@ -103,56 +112,38 @@
         </div>
     </section>
 
-    <!-- CHRISTMAS: FREE TNI -->
-    <section class="xmas" id="christmas">
-      <div class="lights" aria-hidden="true"><i style="--c:#FF5A5F;--d:0.00s"></i><i style="--c:#FFD166;--d:0.35s"></i><i style="--c:#4ADE80;--d:0.70s"></i><i style="--c:#5CC8FF;--d:1.05s"></i><i style="--c:#FF5A5F;--d:0.00s"></i><i style="--c:#FFD166;--d:0.35s"></i><i style="--c:#4ADE80;--d:0.70s"></i><i style="--c:#5CC8FF;--d:1.05s"></i><i style="--c:#FF5A5F;--d:0.00s"></i><i style="--c:#FFD166;--d:0.35s"></i><i style="--c:#4ADE80;--d:0.70s"></i><i style="--c:#5CC8FF;--d:1.05s"></i><i style="--c:#FF5A5F;--d:0.00s"></i><i style="--c:#FFD166;--d:0.35s"></i><i style="--c:#4ADE80;--d:0.70s"></i><i style="--c:#5CC8FF;--d:1.05s"></i><i style="--c:#FF5A5F;--d:0.00s"></i><i style="--c:#FFD166;--d:0.35s"></i><i style="--c:#4ADE80;--d:0.70s"></i><i style="--c:#5CC8FF;--d:1.05s"></i><i style="--c:#FF5A5F;--d:0.00s"></i><i style="--c:#FFD166;--d:0.35s"></i><i style="--c:#4ADE80;--d:0.70s"></i><i style="--c:#5CC8FF;--d:1.05s"></i></div>
-      <div class="snow" aria-hidden="true"><i style="left:5%;--t:11s;--w:-0.0s;--s:10px">❄</i><i style="left:42%;--t:16s;--w:-3.7s;--s:17px">❄</i><i style="left:79%;--t:12s;--w:-7.4s;--s:11px">❄</i><i style="left:16%;--t:17s;--w:-11.1s;--s:18px">❄</i><i style="left:53%;--t:13s;--w:-14.8s;--s:12px">❄</i><i style="left:90%;--t:18s;--w:-2.5s;--s:19px">❄</i><i style="left:27%;--t:14s;--w:-6.2s;--s:13px">❄</i><i style="left:64%;--t:19s;--w:-9.9s;--s:20px">❄</i><i style="left:1%;--t:15s;--w:-13.6s;--s:14px">❄</i><i style="left:38%;--t:11s;--w:-1.3s;--s:21px">❄</i><i style="left:75%;--t:16s;--w:-5.0s;--s:15px">❄</i><i style="left:12%;--t:12s;--w:-8.7s;--s:22px">❄</i><i style="left:49%;--t:17s;--w:-12.4s;--s:16px">❄</i><i style="left:86%;--t:13s;--w:-0.1s;--s:10px">❄</i><i style="left:23%;--t:18s;--w:-3.8s;--s:17px">❄</i><i style="left:60%;--t:14s;--w:-7.5s;--s:11px">❄</i></div>
+    <!-- CHRISTMAS OFFER: short banner. The details are in christmas-offer/ -->
+    <section class="offer" id="christmas" aria-label="Christmas offer">
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Christmas gift · until 31 January 2027</div>
-            <h2>🎁 A free <em>Training Needs Identification</em> for you or your team.</h2>
+        <div class="offer-box">
+          <div class="offer-gift"><svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c1 7.500 4.500 11 12 12-7.500 1-11 4.500-12 12-1-7.500-4.500-11-12-12C7.500 11 11 7.500 12 0z"/></svg><svg class="gift" viewBox="0 0 120 112" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F04B50"/><stop offset="1" stop-color="#B3161F"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE08A"/><stop offset="1" stop-color="#DDA02F"/></linearGradient></defs><rect x="20" y="50" width="80" height="56" rx="6" fill="url(#gr)"/><rect x="13" y="34" width="94" height="21" rx="5" fill="#F2575B"/><path d="M20 55h80v6H20z" fill="#7F0D15" opacity=".35"/><path d="M52 34h16v72H52z" fill="url(#gg)"/><path d="M60 33C46 34 30 30 30 19c0-9 12-12 19-5 6 6 9 13 11 19zM60 33c14 1 30-3 30-14 0-9-12-12-19-5-6 6-9 13-11 19z" fill="none" stroke="url(#gg)" stroke-width="7" stroke-linejoin="round"/><rect x="51" y="25" width="18" height="14" rx="5" fill="#FFD66B"/></svg><svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c1 7.500 4.500 11 12 12-7.500 1-11 4.500-12 12-1-7.500-4.500-11-12-12C7.500 11 11 7.500 12 0z"/></svg><svg class="spark s3" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c1 7.500 4.500 11 12 12-7.500 1-11 4.500-12 12-1-7.500-4.500-11-12-12C7.500 11 11 7.500 12 0z"/></svg></div>
+          <div class="offer-text">
+            <h2>A free <em>Training Needs Analysis and Identification</em></h2>
+            <p>TNA and TNI for you and your team. This Christmas.</p>
           </div>
-          <div class="xmas-side"><svg class="tree" viewBox="0 0 120 150" aria-hidden="true"><path d="M60 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#FFD166"/><path d="M60 26L88 64H74L98 96H82L108 128H12L38 96H22L46 64H32Z" fill="#2E8B45"/><path d="M60 26L46 64H32L60 26ZM46 64L22 96h16L12 128h30L60 60Z" fill="#3FA956" opacity=".6"/><rect x="51" y="128" width="18" height="18" rx="3" fill="#8A5A33"/><g><circle cx="52" cy="58" r="5" fill="#FF5A5F"/><circle cx="70" cy="76" r="5" fill="#FFD166"/><circle cx="46" cy="90" r="5" fill="#5CC8FF"/><circle cx="76" cy="106" r="5" fill="#FF5A5F"/><circle cx="54" cy="116" r="5" fill="#FFD166"/><circle cx="30" cy="121" r="5" fill="#FF5A5F"/><circle cx="92" cy="121" r="5" fill="#5CC8FF"/></g></svg><p>Before you spend on training, find out which skills will really move you forward. Book a session over the festive season and start the new year with a clear plan.</p></div>
-        </div>
-        <div class="xmas-grid">
-          <div class="x-card">
-            <span class="x-ic" aria-hidden="true">🌟</span><span class="tag">For individuals</span>
-            <h3>Your next career step</h3>
-            <p>A 30-minute one-to-one conversation about your role, goals and the skills that stand between you and your next step.</p>
-            <ul><li>A snapshot of your current strengths and gaps</li><li>The two or three skills to build first</li><li>Your personal Growth Roadmap</li></ul>
-          </div>
-          <div class="x-card">
-            <span class="x-ic" aria-hidden="true">🎄</span><span class="tag">For teams and organisations</span>
-            <h3>Your team's priorities</h3>
-            <p>A 30-minute session with a manager or HR lead about team goals, performance gaps and where training will pay off.</p>
-            <ul><li>Your team's priority skills</li><li>Quick-win training recommendations</li><li>A Team Growth Roadmap</li></ul>
-          </div>
-        </div>
-        <div class="steps">
-          <div class="step"><b>1</b><span>Book a 30-minute slot that suits you</span></div>
-          <div class="step"><b>2</b><span>Talk through goals and gaps with Deepika</span></div>
-          <div class="step"><b>3</b><span>Receive your Growth Roadmap</span></div>
-        </div>
-        <div class="xmas-cta">
-          <a class="button gold" href="https://calendly.com/deepika-community/30min" target="_blank" rel="noopener">🎅 Book my free TNI <span aria-hidden="true">→</span></a>
-          <small>Free until 31 January 2027. Sessions can be held in January. No obligation.</small>
+          <a class="button offer-btn" href="christmas-offer/index.html">See the offer <span aria-hidden="true">→</span></a>
+          <div class="offer-stars" aria-hidden="true"><svg class="spark s4" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c1 7.500 4.500 11 12 12-7.500 1-11 4.500-12 12-1-7.500-4.500-11-12-12C7.500 11 11 7.500 12 0z"/></svg><svg class="spark s5" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c1 7.500 4.500 11 12 12-7.500 1-11 4.500-12 12-1-7.500-4.500-11-12-12C7.500 11 11 7.500 12 0z"/></svg><svg class="spark s6" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c1 7.500 4.500 11 12 12-7.500 1-11 4.500-12 12-1-7.500-4.500-11-12-12C7.500 11 11 7.500 12 0z"/></svg><svg class="spark s7" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c1 7.500 4.500 11 12 12-7.500 1-11 4.500-12 12-1-7.500-4.500-11-12-12C7.500 11 11 7.500 12 0z"/></svg></div>
         </div>
       </div>
+      <div class="lights" aria-hidden="true"><i style="--c:#FF5A5F;--d:0.00s"></i><i style="--c:#FFD166;--d:0.35s"></i><i style="--c:#4ADE80;--d:0.70s"></i><i style="--c:#5CC8FF;--d:1.05s"></i><i style="--c:#FF5A5F;--d:0.00s"></i><i style="--c:#FFD166;--d:0.35s"></i><i style="--c:#4ADE80;--d:0.70s"></i><i style="--c:#5CC8FF;--d:1.05s"></i><i style="--c:#FF5A5F;--d:0.00s"></i><i style="--c:#FFD166;--d:0.35s"></i><i style="--c:#4ADE80;--d:0.70s"></i><i style="--c:#5CC8FF;--d:1.05s"></i><i style="--c:#FF5A5F;--d:0.00s"></i><i style="--c:#FFD166;--d:0.35s"></i><i style="--c:#4ADE80;--d:0.70s"></i><i style="--c:#5CC8FF;--d:1.05s"></i><i style="--c:#FF5A5F;--d:0.00s"></i><i style="--c:#FFD166;--d:0.35s"></i><i style="--c:#4ADE80;--d:0.70s"></i><i style="--c:#5CC8FF;--d:1.05s"></i><i style="--c:#FF5A5F;--d:0.00s"></i><i style="--c:#FFD166;--d:0.35s"></i><i style="--c:#4ADE80;--d:0.70s"></i><i style="--c:#5CC8FF;--d:1.05s"></i></div>
     </section>
 
     <!-- ONBOARDING DASHBOARD: main paid product -->
     <section class="onb" id="onboarding">
       <div class="wrap">
         <div class="onb-head">
-          <div class="eyebrow">Onboarding dashboard for organisations</div>
-          <h2>Day 0 to Day 90, <em>on one screen.</em></h2>
-          <p>Every new joiner, session and missing step, visible to everyone involved. No chasing, no waiting, no lost first weeks.</p>
+          <div class="eyebrow">Onboarding dashboard</div>
+          <h2>One live dashboard for your new hires, <em>from Day 0 to Day 90.</em></h2>
+        </div>
+        <!-- 3-step copy: 1 the recommendation (heading), 2 why choose this, 3 what to expect -->
+        <div class="why">
+          <div class="why-item why-proof"><strong class="why-num">90%</strong><div><h3>Why choose this</h3><p>At a previous company, our founder's live onboarding dashboard cut manual work by about 90%, comparing time before and after automation.</p></div></div>
+          <div class="why-item"><div><h3>What you can expect</h3><p>Less manual work, easier coordination and a better start for new hires.</p></div></div>
         </div>
         <div class="onb-grid">
           <div class="onb-media">
             <a class="onb-shot" id="ob-link" href="onboarding-dashboard/app/Employee_Onboarding_Operations.html" aria-label="Open the live demo"><video id="ob-vid" src="assets/onboarding-flow.mp4" poster="assets/onboarding-overview.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Animation: HR, hiring, learning, IT, calendar and chat information flows into one UpLeaf onboarding dashboard"></video><img id="ob-img" src="assets/onboarding-overview.jpg" width="1280" height="720" alt="" hidden></a>
-            <div class="onb-bar"><p class="onb-cap">Choose a feature to see its screen. The demo uses sample data, not real employees.</p><button type="button" class="ob-play" id="ob-play">Pause video</button></div>
+            <div class="onb-bar"><p class="onb-cap">Sample data</p><button type="button" class="ob-play" id="ob-play">Pause video</button></div>
           </div>
           <div>
             <div class="onb-fs" role="group" aria-label="Dashboard features">
@@ -303,5 +294,5 @@
     </div>
   </footer>
 
-  <script src="assets/site.js?v=20261223e"></script></body>
+  <script src="assets/site.js?v=20261223s"></script></body>
 </html>

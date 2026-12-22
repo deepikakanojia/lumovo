@@ -12,12 +12,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>(function(){var t=null;try{t=localStorage.getItem('upleaf-theme')}catch(e){}if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
-  <link rel="stylesheet" href="../assets/site.css?v=20261223p">
+  <script>(function(){var t=null;try{t=localStorage.getItem('upleaf-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
+  <link rel="stylesheet" href="../assets/site.css?v=20261223s">
 </head>
 <body>
   <!-- OFFER STRIP -->
-  <div class="strip">🎁 Our Christmas gift: a <strong>free Training Needs Identification</strong> for you or your team. <a href="../index.html#christmas">See the offer →</a></div>
+  <div class="strip">🎁 Our Christmas gift: a <strong>free Training Needs Analysis and Identification</strong> for you and your team. <a href="../christmas-offer/index.html">See the offer →</a></div>
 
   <!-- NAV -->
   <header class="top"><div class="wrap nav">
@@ -27,19 +27,28 @@
     </a>
     <button type="button" class="nav-btn" id="nav-btn" aria-expanded="false" aria-controls="nav-links"><span aria-hidden="true"></span>Menu</button>
     <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
       <a href="../index.html#onboarding">Onboarding Tool</a>
       <details class="menu" id="corp-menu">
         <summary>Corporate services</summary>
         <div class="menu-list">
           <a href="../corporate-services/index.html"><strong>Our services</strong><span>Training, design and tools</span></a>
-          <a href="../index.html#christmas"><strong>Free TNA/TNI</strong><span>Our Christmas gift</span></a>
+          <a href="../christmas-offer/index.html"><strong>Free TNA/TNI</strong><span>Our Christmas gift</span></a>
         </div>
       </details>
       <details class="menu" id="tools-menu">
         <summary class="here">Free tools</summary>
-        <div class="menu-list">
-          <a href="../free-tools/index.html#adults"><strong>Adults</strong><span>Andragogy</span></a>
-          <a href="../free-tools/index.html#children"><strong>Children</strong><span>Pedagogy</span></a>
+        <div class="menu-list menu-wide">
+          <div><p class="menu-group">Adults</p>
+            <a href="../free-tools/index.html#leadership-lab"><strong>Leadership Lab</strong></a>
+            <a href="../free-tools/index.html#ai-skills"><strong>AI learning game</strong></a>
+            <a href="../free-tools/index.html#languages"><strong>Learn a language</strong></a>
+          </div>
+          <div><p class="menu-group">Children</p>
+            <a href="../free-tools/index.html#kids-english"><strong>English</strong></a>
+            <a href="../free-tools/index.html#kids-maths"><strong>Maths</strong></a>
+            <a href="../free-tools/index.html#kids-wellbeing"><strong>Wellbeing and motivation</strong></a>
+          </div>
         </div>
       </details>
       <a href="../index.html#about">About</a>
@@ -50,7 +59,7 @@
 
   <main id="top">
     <h1 class="sr">Free learning tools</h1>
-    <!-- FREE TOOLS: choose adults or children -->
+    <!-- STEP 1: adults or children. STEP 2: a topic. Only the chosen topic shows (assets/site.js). -->
     <section id="free">
       <div class="wrap">
         <div class="section-head">
@@ -58,36 +67,34 @@
             <div class="eyebrow">Free tools</div>
             <h2>Who is learning today?</h2>
           </div>
-          <p>Interactive tools and courses built on learning science. No account, no sign-up. Pick a path and start.</p>
+          <p>Free, with no account and no sign-up.</p>
         </div>
         <div class="paths">
           <a class="path" href="#adults">
-            <span class="path-kind">Andragogy</span>
-            <h3>For adults</h3>
+            <h3>Adults</h3>
             <p>Leadership, AI skills and languages.</p>
-            <span class="go">See adult learning ↓</span>
+            <span class="go">Choose a topic →</span>
           </a>
           <a class="path kids" href="#children">
-            <span class="path-kind">Pedagogy</span>
-            <h3>For children</h3>
-            <p>Real hero stories, English adventures and maths that children discover for themselves.</p>
-            <span class="go">See children's learning ↓</span>
+            <h3>Children</h3>
+            <p>English, maths and wellbeing.</p>
+            <span class="go">Choose a subject →</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ANDRAGOGY: ADULTS (tools, then services) -->
+    <!-- ADULTS -->
     <section class="adults" id="adults" data-group>
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Andragogy · Adults</div>
-            <h2><mark>Training and courses</mark> for adults.</h2>
-          </div>
-          <p>Adults learn best by solving real problems. Practise leadership, AI and languages in situations you will actually meet.</p>
-        </div>
-        <div class="lab" id="leadership-lab">
+        <h2>What would you like to learn?</h2>
+        <nav class="topics" aria-label="Topics for adults">
+          <a class="topic" href="#leadership-lab"><span class="topic-ic" aria-hidden="true">🧭</span><span><strong>Leadership Lab</strong> <span class=featured>Featured</span><small>Words and actions for leaders</small></span></a>
+          <a class="topic" href="#ai-skills"><span class="topic-ic" aria-hidden="true">🤖</span><span><strong>AI learning game</strong><small>Practise working with AI</small></span></a>
+          <a class="topic" href="#languages"><span class="topic-ic" aria-hidden="true">🌍</span><span><strong>Learn a language</strong><small>Finnish, English and French</small></span></a>
+        </nav>
+        <div data-topic id="leadership-lab">
+        <div class="lab">
           <div class="lab-head">
             <h3>Leadership Lab</h3>
             <p>First the words, then the actions. Leaders need the language to explain what they are doing and the judgement to do it well.</p>
@@ -111,7 +118,9 @@
           </div>
           <p class="lab-link"><a class="text-link" href="../leadership-lab/index.html">See how the two parts connect →</a></p>
         </div>
-        <div class="cards">
+        </div>
+        <div data-topic id="ai-skills">
+        <div class="cards one">
           <a class="card" href="../ai-upskilling-game/index.html">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M8 12h3M9.5 10.5v3M15 11h.01M17 13h.01"/></svg></span>
             <span class="pill blue">Free · AI skills</span>
@@ -119,57 +128,49 @@
             <p>Build real confidence with AI assistants like Claude through short, meaningful practice challenges.</p>
             <span class="go">Play the game →</span>
           </a>
-          <a class="card" href="../uk-us-pronunciation/index.html">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
-            <span class="pill blue">Free · Language learning tool</span>
-            <h3>UK vs US English Pronunciation</h3>
-            <p>How do you say A, T and R in British English? Hear 13 everyday words in UK and US accents, side by side.</p>
-            <span class="go">Start practising →</span>
-          </a>
-          <a class="card" href="../uk-hard-words/index.html">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-            <span class="pill blue">Free · Language learning tool</span>
-            <h3>UK English: Hard Words</h3>
-            <p>From “colonel” to “Worcestershire”. Listen, slow it down, record yourself and test your ear with a quiz.</p>
-            <span class="go">Try the hard words →</span>
-          </a>
+        </div>
+        </div>
+        <div data-topic id="languages">
+        <div class="cards langs">
           <a class="card" href="../finnish-course/index.html">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-6-4 8H6z"/><path d="M8 10l2-5 3 4"/></svg></span>
-            <span class="pill blue">Free · Finnish</span>
-            <h3>Arrival: your first hour in Finland</h3>
-            <p>A playable course: land in Helsinki, get to the city and buy a water, all in Finnish.</p>
+            <span class="pill blue">Free · Ready now</span>
+            <h3>Finnish</h3>
+            <p>Arrival: your first hour in Finland. Land in Helsinki, get to the city and buy a water, all in Finnish.</p>
             <span class="go">Play the course →</span>
           </a>
+          <div class="card">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
+            <span class="pill blue">Free · Ready now</span>
+            <h3>English</h3>
+            <ul class="lang-links">
+              <li><a href="../uk-us-pronunciation/index.html"><strong>UK vs US pronunciation →</strong><span>13 everyday words, side by side</span></a></li>
+              <li><a href="../uk-hard-words/index.html"><strong>UK English: Hard Words →</strong><span>Listen, record and take a quiz</span></a></li>
+            </ul>
+            <p class="lang-note">More English tools are coming soon.</p>
+          </div>
           <div class="card soon">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
             <span class="pill muted">Coming soon</span>
-            <h3>French for beginners</h3>
-            <p>A free beginner French course with practice built in from the first lesson.</p>
+            <h3>French</h3>
+            <p>A free beginner course with practice from the first lesson.</p>
             <span class="go">Launching in January</span>
           </div>
-          <div class="card soon">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></span>
-            <span class="pill muted">Coming soon</span>
-            <h3>More English tools</h3>
-            <p>New English practice tools for adults are on the way.</p>
-            <span class="go">In development</span>
-          </div>
+        </div>
         </div>
       </div>
     </section>
 
-    <!-- PEDAGOGY: CHILDREN (English, Maths, Wellbeing and motivation) -->
+    <!-- CHILDREN -->
     <section class="kids-section" id="children" data-group>
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Pedagogy · Children</div>
-            <h2><mark>Learning</mark> for children.</h2>
-          </div>
-          <p>Children learn best by exploring, playing and making mistakes. Choose a subject and start.</p>
-        </div>
-        <nav class="subjects" aria-label="Children's subjects"><a href="#kids-english">📚 English</a><a href="#kids-maths">🧮 Maths</a><a href="#kids-wellbeing">💛 Wellbeing and motivation</a></nav>
-        <div class="subject" id="kids-english"><span class="subject-ic" aria-hidden="true">📚</span><div><h3>English</h3><p>Speak, write and pronounce with confidence.</p></div></div>
+        <h2>Choose a subject.</h2>
+        <nav class="topics" aria-label="Subjects for children">
+          <a class="topic" href="#kids-english"><span class="topic-ic" aria-hidden="true">📚</span><span><strong>English</strong><small>Speak, write and pronounce</small></span></a>
+          <a class="topic" href="#kids-maths"><span class="topic-ic" aria-hidden="true">🧮</span><span><strong>Maths</strong><small>Discover formulas and fractions</small></span></a>
+          <a class="topic" href="#kids-wellbeing"><span class="topic-ic" aria-hidden="true">💛</span><span><strong>Wellbeing and motivation</strong><small>Real stories and role models</small></span></a>
+        </nav>
+        <div data-topic id="kids-english">
         <div class="cards">
           <a class="card" href="../english-adventure/index.html">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></span>
@@ -186,11 +187,12 @@
             <span class="go">Start practising →</span>
           </a>
         </div>
-        <div class="subject" id="kids-maths"><span class="subject-ic" aria-hidden="true">🧮</span><div><h3>Maths</h3><p>Discover formulas instead of memorising them.</p></div></div>
+        </div>
+        <div data-topic id="kids-maths">
         <article class="feature neon fit" id="formula-lab">
           <a class="feature-media" href="../formula-inventors-lab/index.html" aria-label="Open Formula Inventors Lab"><img src="../assets/formula-inventors-lab-tall.jpg" width="1000" height="1700" alt="Formula Inventors Lab home screen with topic experiments"></a>
           <div class="feature-body">
-            <span class="pill">Free · Maths · Ages 8–14</span>
+            <span class="featured">Featured</span> <span class="pill">Free · Maths · Ages 8–14</span>
             <h3>Formula Inventors Lab</h3>
             <p class="quote">Don't just learn formulas. Discover how they were invented.</p>
             <p>Most students are told which formula to use. Here they find it themselves. Every topic is an experiment: touch, predict, make mistakes and spot the pattern, until the formula appears because they worked it out. Children learn to think like scientists, not just solve questions.</p>
@@ -230,7 +232,8 @@
             <p class="note">Parents or guardians, please register for your child. <a href="mailto:deepika@upleaf.org?subject=Maths%20Mastery%20course%20-%20pricing">Contact us for pricing</a> after the free month.</p>
           </div>
         </article>
-        <div class="subject" id="kids-wellbeing"><span class="subject-ic" aria-hidden="true">💛</span><div><h3>Wellbeing and motivation</h3><p>Real stories that help children keep going and find a role model.</p></div></div>
+        </div>
+        <div data-topic id="kids-wellbeing">
         <div class="cards one">
           <a class="card" href="../hero-stories/index.html">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg></span>
@@ -239,6 +242,7 @@
             <p>One inspiring life story a day, from APJ Abdul Kalam to Mother Teresa. Read, check the sources and choose your own role model.</p>
             <span class="go">Start with Day 1 →</span>
           </a>
+        </div>
         </div>
       </div>
     </section>
@@ -266,6 +270,6 @@
     </div>
   </footer>
 
-  <script src="../assets/site.js?v=20261223e"></script>
+  <script src="../assets/site.js?v=20261223s"></script>
 </body>
 </html>
