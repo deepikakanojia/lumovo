@@ -243,16 +243,34 @@
     .neon .button{background:#39FF14;border-color:#39FF14;color:#06210A;box-shadow:0 0 18px rgba(57,255,20,.5)}
     .neon .button:hover{background:#7BFF62}
 
-    /* SERVICES */
-    .services{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-    .svc{padding:30px 28px 30px 0;border-bottom:1px solid var(--line)}
-    .svc:nth-child(3n+2),.svc:nth-child(3n){padding-left:28px;border-left:1px solid var(--line)}
-    .svc .n{font-family:var(--serif);color:var(--leaf);font-size:1rem}
-    .svc h3{font-size:1.3rem;margin:8px 0 8px}
-    .svc p{font-size:.93rem;margin:0}
-    .svc.cta{background:var(--soft);border-radius:0}
-    .svc.cta h3{color:var(--link)}
+    /* CORPORATE SERVICES + TOOLS (premium, always dark) */
+    .corp{background:var(--navy);color:#E9EEF7;position:relative;overflow:hidden}
+    :root[data-theme="dark"] .corp{background:#071022}
+    .corp:before{content:"";position:absolute;inset:0;background:radial-gradient(700px 320px at 100% 0%,rgba(201,164,92,.10),transparent 70%);pointer-events:none}
+    .corp .wrap{position:relative}
+    .corp .eyebrow{color:#E8CF94}.corp .eyebrow:before{background:var(--gold)}
+    .corp h2{color:#fff}
+    .corp .section-head p{color:#B8C4D9}
+    .corp-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .corp-panel{border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);background:rgba(255,255,255,.03);padding:30px 32px;display:flex;flex-direction:column}
+    .corp-for{margin-top:auto;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)}
+    .corp-for small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9FAFC8;margin-bottom:10px}
+    .corp-for span{display:inline-block;margin:0 6px 8px 0;padding:6px 12px;border-radius:999px;border:1px solid rgba(201,164,92,.35);color:#E9EEF7;font-size:.82rem}
+    .corp-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#E8CF94;padding-bottom:16px;border-bottom:1px solid rgba(201,164,92,.35)}
+    .corp-label span{color:#9FAFC8;font-weight:600;letter-spacing:.08em}
+    .corp-row{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+    .corp-row:last-of-type{border-bottom:0}
+    .corp-row .n{font-family:var(--serif);color:var(--gold);font-size:1.05rem;padding-top:3px}
+    .corp-row h3{color:#fff;font-size:1.25rem;margin:0 0 6px}
+    .corp-row p{color:#B8C4D9;font-size:.93rem;margin:0}
+    .corp-preview{display:block;margin-top:6px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+    .corp-preview img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top;transition:transform .35s}
+    .corp-preview:hover img{transform:scale(1.02)}
+    .corp-link{display:inline-block;margin-top:14px;color:#F3D79B;font-weight:600;font-size:.93rem}
+    .corp-link:hover{text-decoration:underline}
+    .corp-cta{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 28px;border-radius:var(--radius);border:1px solid rgba(201,164,92,.4);background:rgba(201,164,92,.06)}
+    .corp-cta h3{color:#fff;font-size:1.3rem;margin:0 0 4px}
+    .corp-cta p{margin:0;color:#B8C4D9;font-size:.93rem}
 
     /* WORK */
     .work-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
@@ -327,22 +345,26 @@
     :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 
     /* RESPONSIVE */
+    .nav-links a,.nav-links button,.brand-tag{white-space:nowrap}
+    @media(max-width:1180px){.nav-links{gap:16px;font-size:.88rem}.nav .brand-tag{display:none}}
+    @media(max-width:1040px){.nav-links{gap:11px;font-size:.85rem}.nav-links .button{padding:10px 14px;font-size:.84rem}}
     @media(max-width:960px){
       .nav-links>a:not(.button){display:none}
       .hero-grid,.section-head,.feature,.work-grid,.about-grid,.contact-grid,.xmas-grid,.paths{grid-template-columns:1fr}
       .bulb-visual{display:none}
       .cards{grid-template-columns:1fr 1fr}
-      .svc-grid{grid-template-columns:1fr 1fr}
-      .svc,.svc:nth-child(3n+2),.svc:nth-child(3n){padding:26px 20px 26px 0;border-left:0}
-      .svc:nth-child(2n){padding-left:20px;border-left:1px solid var(--line)}
+      .corp-grid{grid-template-columns:1fr}
       .steps{grid-template-columns:1fr}
       .foot{grid-template-columns:1fr}
       .section-head{gap:10px}
       .about-grid{gap:40px}
     }
     @media(max-width:620px){
-      .cards,.svc-grid,.fgrid{grid-template-columns:1fr}
-      .svc:nth-child(2n){padding-left:0;border-left:0}
+      .cards,.fgrid{grid-template-columns:1fr}
+      .corp-panel{padding:24px 20px}
+      .corp-label{flex-direction:column;align-items:flex-start;gap:4px}
+      .corp-row{grid-template-columns:30px 1fr;gap:10px}
+      .corp-cta{padding:20px}
       .brand-tag{display:none}
       .nav-links{gap:10px}
       .nav-links .button{padding:10px 14px;font-size:.82rem}
@@ -376,7 +398,7 @@
           <a href="#children"><strong>Children</strong><span>Pedagogy</span></a>
         </div>
       </details>
-      <a href="#services">Services</a>
+      <a href="#services">Corporate services</a>
       <a href="#volunteer">Work with us</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -588,22 +610,37 @@
     </section>
 
     <!-- SERVICES -->
-    <section class="services" id="services">
+    <section class="corp" id="services">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Andragogy · Services for adults</div>
-            <h2>For people and organisations ready to grow.</h2>
+            <div class="eyebrow">For organisations</div>
+            <h2>Corporate services, tools and dashboards.</h2>
           </div>
-          <p>From finding the real skill gap to building the course, tool or programme that closes it.</p>
+          <p>From finding the real skill gap to building the programme, tool or dashboard that closes it, designed on how adults really learn.</p>
         </div>
-        <div class="svc-grid">
-          <div class="svc"><span class="n">01</span><h3>Training needs analysis</h3><p>TNA and TNI for individuals, teams and organisations, so training budgets go where they matter.</p></div>
-          <div class="svc"><span class="n">02</span><h3>Course design and redesign</h3><p>New courses, or existing ones made clearer and more engaging with chunking, learning science and gamification.</p></div>
-          <div class="svc"><span class="n">03</span><h3>Leadership and workplace programmes</h3><p>Leadership, sales, key account management, POSH, EHS and DE&amp;I programmes.</p></div>
-          <div class="svc"><span class="n">04</span><h3>Onboarding and L&amp;D dashboards</h3><p>Onboarding trackers, manager and resource dashboards, and learning insights your team can act on.</p></div>
-          <div class="svc"><span class="n">05</span><h3>AI learning tools and automation</h3><p>Assessment tools for knowledge gaps and misconceptions, AI-assisted content, and automated L&amp;D workflows.</p></div>
-          <a class="svc cta" href="https://calendly.com/deepika-community/30min" target="_blank" rel="noopener"><span class="n">→</span><h3>Not sure where to start?</h3><p>Book a free 30-minute consultation and we'll work it out together.</p></a>
+        <div class="corp-grid">
+          <div class="corp-panel">
+            <div class="corp-label">Corporate services <span>L&amp;D consulting</span></div>
+            <div class="corp-row"><span class="n">01</span><div><h3>Training needs analysis (TNA / TNI)</h3><p>For individuals, teams and organisations, so training budgets go where they matter.</p></div></div>
+            <div class="corp-row"><span class="n">02</span><div><h3>Course design and redesign</h3><p>New courses, or existing ones made clearer and more engaging with chunking, learning science and gamification.</p></div></div>
+            <div class="corp-row"><span class="n">03</span><div><h3>Leadership and workplace programmes</h3><p>Leadership, corporate communication, sales, key account management, POSH, EHS and DE&amp;I.</p></div></div>
+            <div class="corp-for"><small>Who we work with</small><span>HR leaders</span><span>L&amp;D teams</span><span>People managers</span><span>Founders &amp; SMEs</span></div>
+          </div>
+          <div class="corp-panel">
+            <div class="corp-label">Tools &amp; dashboards <span>Built for HR &amp; L&amp;D</span></div>
+            <div class="corp-row"><span class="n">04</span><div><h3>Onboarding and L&amp;D dashboards</h3><p>Onboarding trackers, manager and resource dashboards, and learning insights your team can act on.</p></div></div>
+            <div class="corp-row"><span class="n">05</span><div><h3>AI learning tools and automation</h3><p>Assessment tools for knowledge gaps and misconceptions, AI-assisted content and automated L&amp;D workflows.</p></div></div>
+            <a class="corp-preview" href="onboarding-dashboard/app/Employee_Onboarding_Operations.html" aria-label="Open the live onboarding dashboard"><img src="assets/learning-insights-dashboard.png" alt="Onboarding operations dashboard with progress and readiness charts" loading="lazy"></a>
+            <a class="corp-link" href="onboarding-dashboard/app/Employee_Onboarding_Operations.html">View a live dashboard →</a>
+          </div>
+        </div>
+        <div class="corp-cta">
+          <div>
+            <h3>Not sure where to start?</h3>
+            <p>Book a free 30-minute consultation and we'll work it out together.</p>
+          </div>
+          <a class="button gold" href="https://calendly.com/deepika-community/30min" target="_blank" rel="noopener">Book a free consultation <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -613,7 +650,7 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Andragogy · Selected work</div>
+            <div class="eyebrow">Corporate · Selected work</div>
             <h2>Built to be used, not just admired.</h2>
           </div>
           <p>A look at recent tools and projects.</p>
