@@ -5,6 +5,7 @@ Skill Up. Grow Fast. Static site: plain HTML, CSS and JavaScript, no build step.
 | Page | File |
 |---|---|
 | Home (TNI, volunteering, free tools: adults / children, services, work, about, contact) | `index.html` |
+| Irreplaceable: AI upskilling game | `ai-upskilling-game/index.html` |
 | Formula Inventors Lab (free maths, ages 8–14) | `formula-inventors-lab/index.html` |
 | Maths Mastery demo lesson (paid course) | `maths-mastery-demo/index.html` |
 | Leadership Lab (overview of both parts) | `leadership-lab/index.html` |
