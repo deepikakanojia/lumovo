@@ -401,3 +401,9 @@ html{scroll-padding-top:92px}
 [data-group][hidden]{display:none}
 @media(max-width:1180px){.onb-facts{grid-template-columns:1fr 1fr;grid-template-rows:none}.onb-gap{grid-row:auto;grid-column:1/-1}.onb-gap img{height:auto}}
 @media(max-width:760px){.onb-facts{grid-template-columns:1fr}}
+
+/* Picture always as tall as the text beside it: a tall screenshot, cropped only at the bottom */
+.fit .feature-media{position:relative;padding:0;min-height:0}
+.fit .feature-media img{position:absolute;inset:28px;width:calc(100% - 56px);height:calc(100% - 56px);object-fit:cover;object-position:center top}
+@media(max-width:1080px){.feature.fit{grid-template-columns:1fr}.fit .feature-media{aspect-ratio:16/10}}
+@media(max-width:600px){.fit .feature-media{aspect-ratio:1/1}.fit .feature-media img{inset:18px;width:calc(100% - 36px);height:calc(100% - 36px)}}
