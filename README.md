@@ -13,7 +13,6 @@ Skill Up. Grow Fast. Static site: plain HTML, CSS and JavaScript, no build step.
 | Arrival: first hour in Finland | `finnish-course/index.html` |
 | UK vs US English Pronunciation (language learning tool) | `uk-us-pronunciation/index.html` |
 | English Adventure (children, English and Hinglish) | `english-adventure/index.html` |
-| 8-Hour English Course (children) | `english-course/index.html` |
 | 15 Real Heroes (children, one story per day) | `hero-stories/index.html` |
 | UK English: Hard Words (adults) | `uk-hard-words/index.html` |
 | Onboarding dashboard (synthetic data) | `onboarding-dashboard/app/Employee_Onboarding_Operations.html` |
