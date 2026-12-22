@@ -93,12 +93,30 @@ button,select,input{max-width:100%;touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 <link rel="icon" href="../assets/upleaf-mark.svg" type="image/svg+xml">
-<style>.to-upleaf{position:relative;z-index:1;display:block;padding:9px 18px;background:#0E2340;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none}.to-upleaf:hover{text-decoration:underline}</style>
+<style>
+/* Fixed header, page numbers */
+html{overflow-x:clip}body{overflow-x:clip}
+.top{position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:14px}.to-upleaf{color:#fff;font-weight:650;font-size:14px;text-decoration:none;padding:8px 0}.to-upleaf:hover{text-decoration:underline}
+.page:focus{outline:none}
+.page.active{min-height:calc(100vh - var(--head,70px) - 170px)}
+.pager{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px;margin-top:18px}
+@media(max-width:1080px){.pager{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.pager button{min-width:0;min-height:44px;padding:4px 0;font-size:14px;border:1px solid #cbd9e7;border-radius:12px;background:#fff;color:#244766;font-weight:750}
+.pager button:hover{border-color:var(--blue)}.pager button.done{background:var(--mint);border-color:#a9dcc0;color:#1d6a4c}
+.pager button[aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media(min-width:801px){.side{position:sticky;top:calc(var(--head,70px) + 14px);max-height:calc(100vh - var(--head,70px) - 28px);overflow-y:auto}}
+@media(max-width:600px){
+ .top{padding:8px 10px}.topinner{gap:8px}.brand{justify-content:space-between;font-size:14px}.to-upleaf{padding:4px 0}
+ .controls{grid-template-columns:auto auto 1fr auto;gap:6px}.controls label{display:none}
+ .controls .control,.controls .levelSwitch{min-height:42px;font-size:13px;padding:5px 8px}.controls .levelSwitch{padding:3px}.levelswitch button{padding:5px 8px}
+ .pager{gap:5px}.pager button{font-size:13px}
+}
+</style>
 </head>
 <body>
-<a class="to-upleaf" href="../free-tools/index.html#kids-maths">← UpLeaf</a>
 <header class="top"><div class="topinner">
- <div class="brand">🧭 FRACTION EXPLORERS</div>
+ <div class="brand"><a class="to-upleaf" href="../free-tools/index.html#kids-maths">← UpLeaf</a> <span>🧭 FRACTION EXPLORERS</span></div>
  <div class="controls">
   <button class="control" type="button" onclick="readPage()" aria-label="Read this page aloud">🔊 Listen</button><button class="control" type="button" onclick="stopReading()" aria-label="Stop reading">■ Stop</button>
   <label class="small" for="lang" style="color:#eaf4ff">Read in</label>
@@ -110,7 +128,7 @@ button,select,input{max-width:100%;touch-action:manipulation}
 <aside class="side">
  <strong>My learning path</strong>
  <div class="progressline"><span id="progress"></span></div>
- <div class="small" id="progressText">0 of 10 topics explored</div>
+ <div class="small" id="progressText">0 of 15 topics explored</div>
  <nav class="nav" id="nav">
   <button class="active" data-page="welcome">Start here</button>
   <button data-page="whole">1 · The whole</button>
@@ -155,7 +173,7 @@ button,select,input{max-width:100%;touch-action:manipulation}
   <div class="tile"><h3>🎚️ Choose your challenge</h3><p data-en="Easy builds the idea step by step. Hard asks you to use the idea in new ways." data-hi="Easy mein idea step-by-step seekho. Hard mein us idea ko naye questions mein use karo.">Easy builds the idea step by step. Hard asks you to use the idea in new ways.</p></div>
  </div>
  <div class="callout yellow"><b>Scientist rule:</b> Mistakes are clues. Try, notice, change your thinking and try again.</div><div class="callout green"><b>Help your brain remember:</b> After finishing, revisit a few questions tomorrow, again in 3 days, and once more in a week. Try without looking at the examples first.</div>
- <div class="lessonfoot"><span class="small">Topic 0 of 10</span><button class="btn primary" onclick="go('whole')">Start exploring →</button></div>
+ <div class="lessonfoot"><span class="small">Topic 0 of 15</span><button class="btn primary" onclick="go('whole')">Start exploring →</button></div>
 </section>
 
 <section class="page" id="whole">
@@ -293,13 +311,14 @@ button,select,input{max-width:100%;touch-action:manipulation}
  <div class="callout yellow"><b>Explain-it challenge:</b> In your own words, explain why 1/2 + 1/4 is 3/4. Then draw a different model for 3/4 and invent a word problem whose answer is 3/4.<label for="explainAnswer"><b>Your explanation</b></label><textarea id="explainAnswer" rows="4" style="width:100%;max-width:100%;padding:10px;border:1px solid #bdccdc;border-radius:10px" placeholder="I know this because..."></textarea><label for="confidence"><b>How confident do you feel?</b></label><select id="confidence" class="btn"><option>Still learning</option><option>I can do it with a hint</option><option>I can explain it myself</option><option>I can solve a new problem</option></select><p class="small">Discuss this reflection with a supporting adult. It is not automatically marked.</p></div><div class="callout green"><b>Mastery means:</b> I can represent a fraction, explain what the numbers mean, choose a useful strategy, check whether my answer makes sense and use the idea in a new problem.</div>
  <div class="lessonfoot"><button class="btn" onclick="go('misconceptions')">← Back</button><button class="btn primary" onclick="go('welcome')">Explore again ↺</button></div>
 </section>
+<nav class="pager" id="pager" aria-label="Lesson pages"></nav>
 <footer>Fraction Explorers · Built for curious learners · Keep asking “why?”</footer>
 </main>
 </div>
 <script>
 const pages=['welcome','whole','fraction','types','numberline','groups','equivalent','compare','operations','multiply','simplify','mixed','fractionops','wordproblems','misconceptions','mission'];
 let current=0,level='easy',lang='en',done=new Set(),qIndex=0,answered=false,stars=0,attempts=0;
-function go(id){stopReading();current=pages.indexOf(id);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(current>0)done.add(pages[current]);updateProgress();window.scrollTo({top:0,behavior:'smooth'});if(id==='mission')renderQuestion();}
+function go(id){stopReading();current=pages.indexOf(id);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(current>0)done.add(pages[current]);updateProgress();if(id==='mission')renderQuestion();showLesson(id);}
 function updateProgress(){let count=done.size;document.getElementById('progress').style.width=(count/(pages.length-1)*100)+'%';document.getElementById('progressText').textContent=count+' of '+(pages.length-1)+' topics explored';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('done',done.has(b.dataset.page)));}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 document.querySelectorAll('[data-level]').forEach(b=>b.addEventListener('click',()=>{level=b.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('active',x===b));if(document.getElementById('mission').classList.contains('active'))renderQuestion();}));
@@ -342,7 +361,21 @@ function showHint(){let item=(level==='easy'?easy:hard)[qIndex%(level==='easy'?e
 function nextQuestion(){qIndex++;renderQuestion();}
 function stopReading(){if('speechSynthesis' in window)window.speechSynthesis.cancel();}
 function readPage(){if(!('speechSynthesis' in window)){alert('Read aloud is not supported in this browser.');return;}stopReading();let active=document.querySelector('main .page.active');if(!active)return;let copy=active.cloneNode(true);copy.querySelectorAll('button,select,input,svg').forEach(x=>x.remove());let utterance=new SpeechSynthesisUtterance(copy.innerText.replace(/\s+/g,' ').trim());utterance.lang=lang==='en'?'en-GB':'en-IN';utterance.rate=.88;let voices=window.speechSynthesis.getVoices();let preferred=voices.find(v=>v.lang.toLowerCase().startsWith(lang==='en'?'en-gb':'en-in'));if(preferred)utterance.voice=preferred;window.speechSynthesis.speak(utterance);}
-renderQuestion();updateProgress();
+// Page numbers under every lesson.
+const pager=document.getElementById('pager');
+pages.forEach((id,i)=>{let b=document.createElement('button');b.type='button';b.textContent=i||'Start';b.dataset.go=id;b.setAttribute('aria-label',document.querySelector('.nav [data-page='+id+']').textContent);b.onclick=()=>go(id);pager.appendChild(b);});
+function markPager(){pager.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('done',done.has(b.dataset.go));if(i===current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
+// The new lesson opens directly under the fixed header, with no scrolling up and down.
+function showLesson(id){
+ markPager();let page=document.getElementById(id),nav=document.getElementById('nav'),side=document.querySelector('.side'),b=nav.querySelector('.active');
+ nav.scrollLeft=b.offsetLeft-nav.offsetLeft-20;
+ if(getComputedStyle(side).position==='sticky')side.scrollTop=b.offsetTop-side.clientHeight/2;
+ page.tabIndex=-1;page.focus({preventScroll:true});
+ window.scrollTo({top:id==='welcome'?0:page.getBoundingClientRect().top+window.scrollY-document.querySelector('.top').offsetHeight-12,behavior:'instant'});
+}
+function headerSize(){document.documentElement.style.setProperty('--head',document.querySelector('.top').offsetHeight+'px');}
+headerSize();window.addEventListener('resize',headerSize);
+renderQuestion();updateProgress();markPager();
 </script>
 </body>
 </html>
