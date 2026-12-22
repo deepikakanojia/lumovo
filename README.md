@@ -4,7 +4,9 @@ Skill Up. Grow Fast. Static site: plain HTML, CSS and JavaScript, no build step.
 
 | Page | File |
 |---|---|
-| Home (TNI, volunteering, free tools: adults / children, services, work, about, contact) | `index.html` |
+| Home (free TNA/TNI, onboarding tool, volunteer, about, contact) | `index.html` |
+| Corporate services | `corporate-services/index.html` |
+| Free tools (adults / children) | `free-tools/index.html` |
 | Irreplaceable: AI upskilling game | `ai-upskilling-game/index.html` |
 | Formula Inventors Lab (free maths, ages 8–14) | `formula-inventors-lab/index.html` |
 | Maths Mastery demo lesson (paid course) | `maths-mastery-demo/index.html` |
@@ -19,6 +21,7 @@ Skill Up. Grow Fast. Static site: plain HTML, CSS and JavaScript, no build step.
 | Onboarding dashboard (synthetic data) | `onboarding-dashboard/app/Employee_Onboarding_Operations.html` |
 | Privacy notice | `privacy.html` |
 
+Shared style and script for these three pages: `assets/site.css`, `assets/site.js`. The header and footer are repeated in each page.
 Logo mark: `assets/upleaf-mark.svg`.
 Business details (address, UEN, email, Calendly) appear in `index.html` (contact + footer), `privacy.html` and `leadership-lab/lead-with-confidence.html`.
 
