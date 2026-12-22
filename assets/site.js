@@ -5,13 +5,11 @@ document.getElementById('year').textContent=new Date().getFullYear();
   label();
   btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('upleaf-theme',n)}catch(e){}label()});
 })();
-// Header menus: close after a choice, an outside click, opening the other menu, or Escape.
-(function(){
-  document.querySelectorAll('details.menu').forEach(function(m){
+// Header menus: close after a choice, an outside click or Escape.
+document.querySelectorAll('.menu').forEach(function(m){
   document.addEventListener('click',function(e){if(!m.contains(e.target)||e.target.closest('.menu-list a'))m.open=false});
   m.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
-  });
-})();
+});
 // Onboarding dashboard: the video loops while it is on screen. A feature button shows that page instead.
 (function(){
   if(!document.getElementById('ob-vid'))return;

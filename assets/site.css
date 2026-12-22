@@ -59,7 +59,7 @@ section{padding:clamp(70px,9vw,110px) 0}
 .menu summary::-webkit-details-marker{display:none}
 .menu summary:after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
 .menu summary:hover,.menu[open] summary{color:var(--ink)}
-.menu-list{position:absolute;top:calc(100% + 8px);left:-14px;z-index:20;width:210px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.menu-list{position:absolute;top:calc(100% + 8px);left:-14px;z-index:20;width:230px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
 .menu-list a{display:block;padding:10px 14px;border-radius:10px}
 .menu-list a:hover{background:var(--soft)}
 .menu-list strong{display:block;color:var(--ink)}
