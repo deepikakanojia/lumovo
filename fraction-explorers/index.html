@@ -108,8 +108,7 @@ html{overflow-x:clip}body{overflow-x:clip}
 @media(min-width:801px){.side{position:sticky;top:calc(var(--head,70px) + 14px);max-height:calc(100vh - var(--head,70px) - 28px);overflow-y:auto}}
 @media(max-width:600px){
  .top{padding:8px 10px}.topinner{gap:8px}.brand{justify-content:space-between;font-size:14px}.to-upleaf{padding:4px 0}
- .controls{grid-template-columns:auto auto 1fr auto;gap:6px}.controls label{display:none}
- .controls .control,.controls .levelSwitch{min-height:42px;font-size:13px;padding:5px 8px}.controls .levelSwitch{padding:3px}.levelswitch button{padding:5px 8px}
+ .controls{grid-template-columns:1fr 1fr;gap:6px}.controls .control{min-height:42px;font-size:14px;padding:5px 8px}
  .pager{gap:5px}.pager button{font-size:13px}
 }
 </style>
@@ -119,9 +118,6 @@ html{overflow-x:clip}body{overflow-x:clip}
  <div class="brand"><a class="to-upleaf" href="../free-tools/index.html#kids-maths">← UpLeaf</a> <span>🧭 FRACTION EXPLORERS</span></div>
  <div class="controls">
   <button class="control" type="button" onclick="readPage()" aria-label="Read this page aloud">🔊 Listen</button><button class="control" type="button" onclick="stopReading()" aria-label="Stop reading">■ Stop</button>
-  <label class="small" for="lang" style="color:#eaf4ff">Read in</label>
-  <select id="lang" class="control" aria-label="Choose language"><option value="en">English</option><option value="hi">Hinglish</option></select>
-  <div class="levelSwitch levelswitch" aria-label="Choose difficulty"><button class="active" data-level="easy">Easy</button><button data-level="hard">Hard</button></div>
  </div>
 </div></header>
 <div class="shell">
@@ -152,14 +148,13 @@ html{overflow-x:clip}body{overflow-x:clip}
 <main>
 <section class="hero">
  <div><div class="eyebrow">Ages 8–12 · Discover, don't memorise</div><h1>Fractions are pieces of a story.</h1>
- <p data-en="Explore equal parts, discover why fractions can be bigger than one, and invent your own ways to solve problems." data-hi="Equal parts ko explore karo, samjho fraction 1 se bada kyun ho sakta hai, aur questions solve karne ke apne tareeke banao.">Explore equal parts, discover why fractions can be bigger than one, and invent your own ways to solve problems.</p>
+ <p>Explore equal parts, discover why fractions can be bigger than one, and invent your own ways to solve problems.</p>
  <div class="pills"><span class="pill">👀 See it</span><span class="pill">🧠 Understand it</span><span class="pill">✍️ Try it</span><span class="pill">⭐ Explain it</span></div></div>
- <svg class="heroart" viewBox="0 0 420 230" role="img" aria-label="Friendly illustrated fraction circles and bars">
-  <circle cx="115" cy="112" r="78" fill="#fff" stroke="#2d668f" stroke-width="5"/>
-  <path d="M115 112 L115 34 A78 78 0 0 1 193 112 Z" fill="#68c99e"/><path d="M115 112 L193 112 A78 78 0 0 1 115 190 Z" fill="#ffd36c"/><path d="M115 112 L115 190 A78 78 0 0 1 37 112 Z" fill="#f4a6a6"/>
-  <path d="M115 34 V190 M37 112 H193" stroke="#2d668f" stroke-width="4" fill="none"/>
-  <rect x="230" y="65" width="160" height="36" rx="9" fill="#fff" stroke="#2d668f" stroke-width="3"/><path d="M270 65V101 M310 65V101 M350 65V101" stroke="#2d668f" stroke-width="3"/><rect x="232" y="67" width="76" height="32" rx="6" fill="#68c99e"/>
-  <text x="310" y="132" font-size="18" font-weight="800" fill="#173f6b">3 out of 4</text><text x="310" y="158" font-size="25" font-weight="900" fill="#173f6b" text-anchor="middle">¾</text>
+ <svg class="heroart" viewBox="0 0 420 230" role="img" aria-label="A circle and a bar, each with 3 of 4 equal parts coloured green">
+  <circle cx="115" cy="112" r="78" fill="#fff"/><path d="M115 112 L115 34 A78 78 0 1 1 37 112 Z" fill="#68c99e"/>
+  <path d="M115 34 V190 M37 112 H193" stroke="#2d668f" stroke-width="4" fill="none"/><circle cx="115" cy="112" r="78" fill="none" stroke="#2d668f" stroke-width="5"/>
+  <rect x="230" y="65" width="160" height="36" rx="9" fill="#fff"/><path d="M239 65H350V101H239A9 9 0 0 1 230 92V74A9 9 0 0 1 239 65Z" fill="#68c99e"/><path d="M270 65V101 M310 65V101 M350 65V101" stroke="#2d668f" stroke-width="3"/><rect x="230" y="65" width="160" height="36" rx="9" fill="none" stroke="#2d668f" stroke-width="3"/>
+  <text x="310" y="130" font-size="18" font-weight="800" fill="#173f6b" text-anchor="middle">3 out of 4</text><text x="310" y="160" font-size="25" font-weight="900" fill="#173f6b" text-anchor="middle">3/4</text>
   <circle cx="350" cy="28" r="9" fill="#ffd36c"/><circle cx="220" cy="185" r="7" fill="#f4a6a6"/>
  </svg>
 </section>
@@ -167,10 +162,10 @@ html{overflow-x:clip}body{overflow-x:clip}
 <section class="page active" id="welcome">
  <div class="pagehead"><span class="tag">WELCOME, EXPLORER</span><span class="small">About 45–60 minutes · take breaks</span></div>
  <h2>Ready to investigate?</h2>
- <p data-en="You are not here to memorise rules. You are here to notice patterns, ask why, test an idea and explain what you discover." data-hi="Yahan rules ratne nahi hain. Patterns notice karo, 'kyun?' poochho, idea test karo aur jo discover kiya woh explain karo.">You are not here to memorise rules. You are here to notice patterns, ask why, test an idea and explain what you discover.</p>
+ <p>You are not here to memorise rules. You are here to notice patterns, ask why, test an idea and explain what you discover.</p>
  <div class="grid2">
-  <div class="tile"><h3>🔎 Your mission</h3><p data-en="Understand what a fraction means, how it differs from whole and prime numbers, and how to solve fraction puzzles." data-hi="Fraction ka meaning samajhna, whole aur prime numbers se difference samajhna, aur fraction puzzles solve karna.">Understand what a fraction means, how it differs from whole and prime numbers, and how to solve fraction puzzles.</p></div>
-  <div class="tile"><h3>🎚️ Choose your challenge</h3><p data-en="Easy builds the idea step by step. Hard asks you to use the idea in new ways." data-hi="Easy mein idea step-by-step seekho. Hard mein us idea ko naye questions mein use karo.">Easy builds the idea step by step. Hard asks you to use the idea in new ways.</p></div>
+  <div class="tile"><h3>🔎 Your mission</h3><p>Understand what a fraction means, how it differs from whole and prime numbers, and how to solve fraction puzzles.</p></div>
+  <div class="tile"><h3>🎯 How it works</h3><p>Each lesson builds one idea. In the last mission you use all the ideas to answer 22 questions.</p></div>
  </div>
  <div class="callout yellow"><b>Scientist rule:</b> Mistakes are clues. Try, notice, change your thinking and try again.</div><div class="callout green"><b>Help your brain remember:</b> After finishing, revisit a few questions tomorrow, again in 3 days, and once more in a week. Try without looking at the examples first.</div>
  <div class="lessonfoot"><span class="small">Topic 0 of 15</span><button class="btn primary" onclick="go('whole')">Start exploring →</button></div>
@@ -179,10 +174,10 @@ html{overflow-x:clip}body{overflow-x:clip}
 <section class="page" id="whole">
  <div class="pagehead"><span class="tag">TOPIC 1 · THE WHOLE</span><span class="small">Start with one complete thing</span></div>
  <h2>Before a part, find the whole.</h2>
- <p data-en="A whole is one complete object or amount. It could be one pizza, one chocolate bar, one metre, or all 12 counters in a group." data-hi="Whole matlab ek poori cheez ya poori quantity. Jaise ek pizza, ek chocolate bar, ek metre, ya group ke saare 12 counters.">A whole is one complete object or amount. It could be one pizza, one chocolate bar, one metre, or all 12 counters in a group.</p>
+ <p>A whole is one complete object or amount. It could be one pizza, one chocolate bar, one metre, or all 12 counters in a group.</p>
  <div class="grid2">
   <div class="tile"><h3>🍕 One whole pizza</h3><svg class="art" viewBox="0 0 260 180" role="img" aria-label="One complete pizza"><circle cx="130" cy="88" r="72" fill="#e6a54d" stroke="#9b5c25" stroke-width="5"/><circle cx="130" cy="88" r="62" fill="#f8d879"/><circle cx="102" cy="58" r="7" fill="#d85e4c"/><circle cx="151" cy="54" r="7" fill="#d85e4c"/><circle cx="150" cy="112" r="7" fill="#d85e4c"/><circle cx="91" cy="111" r="7" fill="#d85e4c"/></svg><b>1 whole</b></div>
-  <div class="tile"><h3>🍫 One full chocolate bar</h3><svg class="art" viewBox="0 0 260 180" role="img" aria-label="A complete chocolate bar"><rect x="30" y="42" width="200" height="96" rx="13" fill="#84513e"/><path d="M80 42V138 M130 42V138 M180 42V138 M30 90H230" stroke="#d9a18b" stroke-width="4"/><path d="M36 48H74V84H36Z M86 48H124V84H86Z M136 48H174V84H136Z M186 48H224V84H186Z" fill="#a86d55"/></svg><b>1 whole</b></div>
+  <div class="tile"><h3>🍫 One full chocolate bar</h3><svg class="art" viewBox="0 0 260 180" role="img" aria-label="A complete chocolate bar"><rect x="30" y="42" width="200" height="96" rx="13" fill="#84513e"/><path d="M80 42V138 M130 42V138 M180 42V138 M30 90H230" stroke="#d9a18b" stroke-width="4"/><path d="M36 48H74V84H36Z M86 48H124V84H86Z M136 48H174V84H136Z M186 48H224V84H186Z M36 96H74V132H36Z M86 96H124V132H86Z M136 96H174V132H136Z M186 96H224V132H186Z" fill="#a86d55"/></svg><b>1 whole</b></div>
  </div>
  <div class="callout green"><b>Important:</b> The whole must be clear. Half of a small pizza and half of a giant pizza are both ½, but they are not the same physical size.</div>
  <div class="lessonfoot"><button class="btn" onclick="go('welcome')">← Back</button><button class="btn primary" onclick="go('fraction')">Next: Meet fractions →</button></div>
@@ -191,7 +186,7 @@ html{overflow-x:clip}body{overflow-x:clip}
 <section class="page" id="fraction">
  <div class="pagehead"><span class="tag">TOPIC 2 · MEET FRACTIONS</span><span class="small">Equal parts make the idea work</span></div>
  <h2>A fraction describes equal-sized parts.</h2>
- <p data-en="Imagine sharing one pizza fairly between 4 friends. Each friend gets one of 4 equal parts. That share is one-quarter." data-hi="Socho ek pizza 4 friends mein fairly share karna hai. Har friend ko 4 barabar parts mein se ek part milega. Woh one-quarter hai.">Imagine sharing one pizza fairly between 4 friends. Each friend gets one of 4 equal parts. That share is one-quarter.</p>
+ <p>Imagine sharing one pizza fairly between 4 friends. Each friend gets one of 4 equal parts. That share is one-quarter.</p>
  <div class="tile">
   <h3>Build a fraction</h3>
   <div class="controlsrow"><label>Equal parts: <select id="den" class="btn"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label><label>Parts chosen: <select id="num" class="btn"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label></div>
@@ -199,8 +194,8 @@ html{overflow-x:clip}body{overflow-x:clip}
   <p id="fractionCaption"><b>3/4</b> means 3 of 4 equal parts.</p>
  </div>
  <div class="grid2">
-  <div class="tile"><h3>Numerator = how many?</h3><p data-en="The top number counts how many equal parts we are talking about." data-hi="Upar wala number batata hai ki hum kitne equal parts ki baat kar rahe hain.">The top number counts how many equal parts we are talking about.</p><div class="callout green">Top = parts chosen</div></div>
-  <div class="tile"><h3>Denominator = what size?</h3><p data-en="The bottom number tells how many equal parts make one whole. It names the size of each part." data-hi="Neeche wala number batata hai ek whole banane ke liye kitne equal parts hain. Ye har part ka size batata hai.">The bottom number tells how many equal parts make one whole. It names the size of each part.</p><div class="callout">Bottom = total equal parts in one whole</div></div>
+  <div class="tile"><h3>Numerator = how many?</h3><p>The top number counts how many equal parts we are talking about.</p><div class="callout green">Top = parts chosen</div></div>
+  <div class="tile"><h3>Denominator = what size?</h3><p>The bottom number tells how many equal parts make one whole. It names the size of each part.</p><div class="callout">Bottom = total equal parts in one whole</div></div>
  </div>
  <div class="callout yellow"><b>Think like a scientist:</b> If the parts are not equal, can we honestly call each one ¼? No. A quarter means one of four equal shares.</div>
  <div class="lessonfoot"><button class="btn" onclick="go('whole')">← Back</button><button class="btn primary" onclick="go('types')">Next: Different types →</button></div>
@@ -210,10 +205,10 @@ html{overflow-x:clip}body{overflow-x:clip}
  <div class="pagehead"><span class="tag">TOPIC 3 · DIFFERENT TYPES</span><span class="small">A fraction is not always less than one</span></div>
  <h2>Meet unit, proper and improper fractions.</h2>
  <div class="grid2">
-  <div class="tile"><h3>Unit fraction</h3><p data-en="The numerator is 1. It names one equal part: 1/2, 1/5, 1/9." data-hi="Jis fraction ka numerator 1 ho, woh unit fraction hai. Ye ek equal part batata hai: 1/2, 1/5, 1/9.">The numerator is 1. It names one equal part: 1/2, 1/5, 1/9.</p><div class="bar"><span class="fill">1</span><span></span><span></span><span></span><span></span></div></div>
-  <div class="tile"><h3>Proper fraction</h3><p data-en="The numerator is smaller than the denominator. Its value is less than one whole: 3/5." data-hi="Numerator denominator se chhota hota hai. Iski value 1 whole se kam hoti hai: 3/5.">The numerator is smaller than the denominator. Its value is less than one whole: 3/5.</p><div class="bar"><span class="fill">1</span><span class="fill">2</span><span class="fill">3</span><span></span><span></span></div></div>
-  <div class="tile"><h3>Improper fraction</h3><p data-en="The numerator is equal to or bigger than the denominator. Its value is one whole or more: 5/4." data-hi="Numerator denominator ke barabar ya usse bada hota hai. Value 1 whole ya usse zyada hoti hai: 5/4.">The numerator is equal to or bigger than the denominator. Its value is one whole or more: 5/4.</p><div class="bar"><span class="fill">1</span><span class="fill">2</span><span class="fill">3</span><span class="fill">4</span></div><div class="bar"><span class="fill alt">5th part</span><span></span><span></span><span></span></div></div>
-  <div class="tile"><h3>Mixed number</h3><p data-en="A whole number and a proper fraction together: 1 1/4. It is another way to show 5/4." data-hi="Ek whole number aur ek proper fraction saath: 1 1/4. Ye 5/4 ko dikhane ka doosra tareeka hai.">A whole number and a proper fraction together: 1 1/4. It is another way to show 5/4.</p><div class="callout green"><b>1 whole + ¼ = 1¼</b></div></div>
+  <div class="tile"><h3>Unit fraction</h3><p>The numerator is 1. It names one equal part: 1/2, 1/5, 1/9.</p><div class="bar"><span class="fill">1</span><span></span><span></span><span></span><span></span></div></div>
+  <div class="tile"><h3>Proper fraction</h3><p>The numerator is smaller than the denominator. Its value is less than one whole: 3/5.</p><div class="bar"><span class="fill">1</span><span class="fill">2</span><span class="fill">3</span><span></span><span></span></div></div>
+  <div class="tile"><h3>Improper fraction</h3><p>The numerator is equal to or bigger than the denominator. Its value is one whole or more: 5/4.</p><div class="bar"><span class="fill">1</span><span class="fill">2</span><span class="fill">3</span><span class="fill">4</span></div><div class="bar"><span class="fill alt">5</span><span></span><span></span><span></span></div></div>
+  <div class="tile"><h3>Mixed number</h3><p>A whole number and a proper fraction together: 1 1/4. It is another way to show 5/4.</p><div class="callout green"><b>1 whole + ¼ = 1¼</b></div></div>
  </div>
  <div class="callout pink"><b>Misconception alert:</b> The numerator is NOT always smaller. 7/4 is a valid fraction. It means seven quarter-pieces: one whole and three quarters.</div>
  <h3>Whole numbers, prime numbers and fractions: are they the same?</h3>
@@ -229,7 +224,7 @@ html{overflow-x:clip}body{overflow-x:clip}
 <section class="page" id="numberline">
  <div class="pagehead"><span class="tag">TOPIC 4 · NUMBER LINE</span><span class="small">Fractions are numbers</span></div>
  <h2>Fractions have a place on the number line.</h2>
- <p data-en="Between 0 and 1, split the distance into equal jumps. If there are 4 equal jumps, each jump is 1/4. The third mark is 3/4." data-hi="0 aur 1 ke beech ki distance ko equal jumps mein baanto. Agar 4 equal jumps hain, har jump 1/4 hai. Teesra mark 3/4 hoga.">Between 0 and 1, split the distance into equal jumps. If there are 4 equal jumps, each jump is 1/4. The third mark is 3/4.</p>
+ <p>Between 0 and 1, split the distance into equal jumps. If there are 4 equal jumps, each jump is 1/4. Count from 0: after 3 jumps you land on 3/4.</p>
  <div class="tile"><h3>Explore the jumps</h3><div class="controlsrow"><label>Split into <select id="lineDen" class="btn"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select> equal jumps</label></div><div class="numberline" id="line"></div><p id="lineCaption" class="small"></p></div>
  <div class="callout green"><b>Discover:</b> The denominator tells how many equal jumps from 0 to 1. The numerator tells how many jumps you move.</div>
  <div class="lessonfoot"><button class="btn" onclick="go('types')">← Back</button><button class="btn primary" onclick="go('groups')">Next: Groups & sharing →</button></div>
@@ -238,10 +233,10 @@ html{overflow-x:clip}body{overflow-x:clip}
 <section class="page" id="groups">
  <div class="pagehead"><span class="tag">TOPIC 5 · FRACTIONS OF GROUPS</span><span class="small">A fraction can describe a collection</span></div>
  <h2>Fractions are not only for pizza.</h2>
- <p data-en="If 3 out of 8 marbles are blue, 3/8 of the marbles are blue. The whole is the group of 8 marbles." data-hi="Agar 8 marbles mein se 3 blue hain, toh marbles ka 3/8 blue hai. Yahan whole matlab poora group of 8 marbles hai.">If 3 out of 8 marbles are blue, 3/8 of the marbles are blue. The whole is the group of 8 marbles.</p>
- <div class="tile"><h3>🍬 Count the collection</h3><div style="display:flex;gap:10px;flex-wrap:wrap;font-size:28px" aria-label="Twelve sweets, four highlighted"> <span>🟢</span><span>🟢</span><span>🟢</span><span>🟢</span><span>🟡</span><span>🟡</span><span>🟡</span><span>🟡</span><span>🟡</span><span>🟡</span><span>🟡</span><span>🟡</span></div><p><b>4 out of 12 = 4/12 = 1/3</b> are green.</p></div>
+ <p>If 3 out of 8 marbles are blue, 3/8 of the marbles are blue. The whole is the group of 8 marbles.</p>
+ <div class="tile"><h3>🍬 Now count these 12 sweets</h3><div style="display:flex;gap:10px;flex-wrap:wrap;font-size:28px" aria-label="Twelve sweets, four highlighted"> <span>🟢</span><span>🟢</span><span>🟢</span><span>🟢</span><span>🟡</span><span>🟡</span><span>🟡</span><span>🟡</span><span>🟡</span><span>🟡</span><span>🟡</span><span>🟡</span></div><p>4 out of 12 sweets are green. <b>4/12 = 1/3</b></p></div>
  <h3>Invent the method: What is 3/4 of 20?</h3>
- <p data-en="First find 1/4. Share 20 equally into 4 groups: 20 ÷ 4 = 5 in each group. Then take 3 groups: 5 × 3 = 15." data-hi="Pehle 1/4 nikalo. 20 ko 4 equal groups mein baanto: 20 ÷ 4 = har group mein 5. Ab 3 groups lo: 5 × 3 = 15.">First find 1/4. Share 20 equally into 4 groups: 20 ÷ 4 = 5 in each group. Then take 3 groups: 5 × 3 = 15.</p>
+ <p>First find 1/4. Share 20 equally into 4 groups: 20 ÷ 4 = 5 in each group. Then take 3 groups: 5 × 3 = 15.</p>
  <div class="mathsteps"><b>Build it from the meaning:</b><br>20 ÷ 4 = 5 (one quarter)<br>5 × 3 = 15 (three quarters)<br><b>So ¾ of 20 = 15.</b></div>
  <div class="lessonfoot"><button class="btn" onclick="go('numberline')">← Back</button><button class="btn primary" onclick="go('equivalent')">Next: Same value →</button></div>
 </section>
@@ -249,7 +244,7 @@ html{overflow-x:clip}body{overflow-x:clip}
 <section class="page" id="equivalent">
  <div class="pagehead"><span class="tag">TOPIC 6 · EQUIVALENT FRACTIONS</span><span class="small">Different names, same amount</span></div>
  <h2>Can two fractions look different but mean the same?</h2>
- <p data-en="Yes! If you split every part into 2 equal smaller parts, the number of shaded parts and the total parts both double. The amount does not change." data-hi="Bilkul! Agar har part ko 2 equal chhote parts mein baanto, shaded parts aur total parts dono double honge. Amount same rahega.">Yes! If you split every part into 2 equal smaller parts, the number of shaded parts and the total parts both double. The amount does not change.</p>
+ <p>Yes! If you split every part into 2 equal smaller parts, the number of shaded parts and the total parts both double. The amount does not change.</p>
  <div class="tile"><h3>Watch the same amount</h3><div class="grid2"><div><b>1/2</b><div class="bar"><span class="fill"></span><span></span></div></div><div><b>2/4</b><div class="bar"><span class="fill"></span><span class="fill"></span><span></span><span></span></div></div></div>
  <div class="callout green"><b>1/2 = 2/4 = 3/6</b><br>We have changed the size of the pieces, not the amount of the whole.</div>
  <h3>Try your own equivalent fraction</h3><div class="controlsrow"><label>Start: <input class="answer" id="eqN" type="number" min="1" max="12" value="2"> / <input class="answer" id="eqD" type="number" min="1" max="12" value="3"></label><label>Multiply both by <select id="eqM" class="btn"><option>2</option><option>3</option><option>4</option><option>5</option></select></label><button class="btn soft" onclick="buildEq()">Show it</button></div><p id="eqResult" class="callout" aria-live="polite">2/3 = 4/6</p>
@@ -273,10 +268,10 @@ html{overflow-x:clip}body{overflow-x:clip}
 <section class="page" id="operations">
  <div class="pagehead"><span class="tag">TOPIC 8 · ADD & SUBTRACT</span><span class="small">Join or remove equal-sized parts</span></div>
  <h2>Why do denominators sometimes stay the same?</h2>
- <p data-en="If the pieces are the same size, just count how many pieces you have. Two thirds plus one third makes three thirds: one whole." data-hi="Agar pieces same size ke hain, bas count karo kitne pieces hain. Two thirds plus one third = three thirds, yani one whole.">If the pieces are the same size, just count how many pieces you have. Two thirds plus one third makes three thirds: one whole.</p>
- <div class="tile"><h3>Same-sized parts</h3><div class="bar"><span class="fill">1/3</span><span class="fill">1/3</span><span></span></div><div class="bar"><span class="fill">1/3</span><span class="fill">1/3</span><span class="fill">1/3</span></div><b>2/3 + 1/3 = 3/3 = 1</b></div>
+ <p>If the pieces are the same size, just count how many pieces you have. Two thirds plus one third makes three thirds: one whole.</p>
+ <div class="tile"><h3>Same-sized parts</h3><b>2/3</b><div class="bar"><span class="fill">1/3</span><span class="fill">1/3</span><span></span></div><b>+ 1/3</b><div class="bar"><span class="fill alt">1/3</span><span></span><span></span></div><b>= 3/3 = 1 whole</b><div class="bar"><span class="fill">1/3</span><span class="fill">1/3</span><span class="fill alt">1/3</span></div></div>
  <h3>What if the parts are different sizes?</h3>
- <p data-en="You cannot count one half and one quarter as if they were the same-sized pieces. Rename them in smaller equal units: 1/2 is 2/4. Now 2/4 + 1/4 = 3/4." data-hi="Half aur quarter ko same size ke pieces ki tarah seedha count nahi kar sakte. Pehle same unit banao: 1/2 = 2/4. Ab 2/4 + 1/4 = 3/4.">You cannot count one half and one quarter as if they were the same-sized pieces. Rename them in smaller equal units: 1/2 is 2/4. Now 2/4 + 1/4 = 3/4.</p>
+ <p>You cannot count one half and one quarter as if they were the same-sized pieces. Rename them in smaller equal units: 1/2 is 2/4. Now 2/4 + 1/4 = 3/4.</p>
  <div class="mathsteps"><b>Invent the rule:</b><br>1/2 + 1/4<br>= 2/4 + 1/4<br>= 3/4<br>The denominator names the piece size, so we only add the number of pieces after the sizes match.</div>
  <div class="callout pink"><b>Not this:</b> 1/2 + 1/4 is NOT 2/6. That would combine halves and quarters as if they were identical pieces.</div>
  <h3>Subtraction: take away equal-sized parts</h3><p>If you have 3/4 of a chocolate bar and eat 1/4, one quarter remains. The pieces are already the same size, so count the quarters left.</p><div class="mathsteps">3/4 − 1/4 = 2/4 = 1/2.</div><p>For different denominators, rename first: 3/4 − 1/2 = 3/4 − 2/4 = 1/4.</p><div class="callout yellow"><b>Estimate first:</b> 3/4 − 1/2 should be a small positive amount. The answer 1/4 makes sense.</div>
@@ -296,7 +291,7 @@ html{overflow-x:clip}body{overflow-x:clip}
 
 <section class="page" id="simplify">
  <div class="pagehead"><span class="tag">TOPIC 10 · SIMPLIFY</span><span class="small">Same value, simpler name</span></div><h2>Can we name the same amount with fewer pieces?</h2><p>Simplifying does not change the amount. It gives an equivalent fraction with smaller whole-number parts.</p>
- <div class="grid2"><div class="tile"><h3>Look at the model</h3><div class="bar"><span class="fill"></span><span class="fill"></span><span class="fill"></span><span></span><span></span><span></span></div><b>3/6</b><p>Three of six equal pieces.</p></div><div class="tile"><h3>Group the pieces</h3><div class="bar"><span class="fill"></span><span class="fill"></span><span></span><span></span></div><b>1/2</b><p>The amount is unchanged: 3/6 = 1/2.</p></div></div>
+ <div class="grid2"><div class="tile"><h3>Look at the model</h3><div class="bar"><span class="fill"></span><span class="fill"></span><span class="fill"></span><span></span><span></span><span></span></div><b>3/6</b><p>Three of six equal pieces.</p></div><div class="tile"><h3>Group the pieces</h3><div class="bar"><span class="fill"></span><span></span></div><b>1/2</b><p>Join every 3 small pieces into 1 big piece. The amount is unchanged: 3/6 = 1/2.</p></div></div>
  <div class="mathsteps"><b>Divide numerator and denominator by the same number:</b><br>6/8 = (6 ÷ 2)/(8 ÷ 2) = 3/4.</div><div class="callout yellow"><b>Why both?</b> Dividing only one number changes the value. Divide both by the same common factor.</div><div class="tile"><h3>Try it: simplify 8/12</h3><button class="btn soft" onclick="document.getElementById('simplifyFeedback').textContent='8 ÷ 4 = 2 and 12 ÷ 4 = 3, so 8/12 = 2/3. Both numbers were divided by 4.'">Show a worked explanation</button><p id="simplifyFeedback" class="feedback" aria-live="polite"></p></div>
  <div class="lessonfoot"><button class="btn" onclick="go('multiply')">← Back</button><button class="btn primary" onclick="go('mixed')">Next: Mixed numbers →</button></div></section>
 <section class="page" id="mixed"><div class="pagehead"><span class="tag">TOPIC 11 · MIXED NUMBERS</span><span class="small">Join wholes and parts</span></div><h2>Improper fractions can be renamed as mixed numbers.</h2><p>Think of 7/4 as seven quarter-sized pieces. Four quarters make one whole, with three quarters left.</p><div class="tile"><b>Seven quarter-pieces</b><div class="bar"><span class="fill">1</span><span class="fill">2</span><span class="fill">3</span><span class="fill">4</span></div><div class="bar"><span class="fill alt">5</span><span class="fill alt">6</span><span class="fill alt">7</span><span></span></div><div class="callout green"><b>7/4 = 1¾</b> · 1 whole and 3 quarters</div></div><div class="mathsteps">7 ÷ 4 = 1 remainder 3, so 7/4 = 1 3/4.</div><h3>Mixed number to improper fraction</h3><p>For 2 1/3: two wholes contain 6 thirds. Add one more third: 6/3 + 1/3 = 7/3.</p><div class="callout yellow"><b>Check:</b> 7/3 is more than 2, just as 2 1/3 is.</div><div class="lessonfoot"><button class="btn" onclick="go('simplify')">← Back</button><button class="btn primary" onclick="go('fractionops')">Next: Operations →</button></div></section>
@@ -306,8 +301,8 @@ html{overflow-x:clip}body{overflow-x:clip}
 <section class="page" id="mission">
  <div class="pagehead"><span class="tag">TOPIC 15 · MASTERY MISSION</span><span class="small">Show what you understand</span></div>
  <h2>Can you explain your discovery?</h2>
- <p data-en="Choose your level, solve the questions, use hints when needed, and explain your reasoning. Stars celebrate effort; they are not a certificate of mastery." data-hi="Apna level choose karo, questions solve karo aur zaroorat par hint lo. Apni reasoning bhi explain karo. Stars effort celebrate karte hain; ye mastery ka certificate nahi hain.">Choose your level, solve the questions, use hints when needed, and explain your reasoning. Stars celebrate effort; they are not a certificate of mastery.</p>
- <div class="tile"><div class="pagehead"><h3 style="margin:0">Practice lab</h3><span class="tag" id="levelLabel">EASY LEVEL</span></div><div id="quizQuestion" style="font-size:19px;font-weight:800"></div><div class="choice" id="quizChoices"></div><div class="feedback" id="quizFeedback" aria-live="polite"></div><div class="controlsrow"><button class="btn soft" id="hintBtn" onclick="showHint()">💡 Hint</button><button class="btn" onclick="nextQuestion()">Next question →</button></div><div class="small" id="quizCount">Question 1</div></div>
+ <p>Solve the questions, use hints when needed, and explain your reasoning. Stars celebrate effort; they are not a certificate of mastery.</p>
+ <div class="tile"><div class="pagehead"><h3 style="margin:0">Practice lab</h3><span class="tag" id="levelLabel">22 QUESTIONS</span></div><div id="quizQuestion" style="font-size:19px;font-weight:800"></div><div class="choice" id="quizChoices"></div><div class="feedback" id="quizFeedback" aria-live="polite"></div><div class="controlsrow"><button class="btn soft" id="hintBtn" onclick="showHint()">💡 Hint</button><button class="btn" id="nextBtn" onclick="nextQuestion()">Next question →</button></div><div class="small" id="quizCount">Question 1</div></div>
  <div class="callout yellow"><b>Explain-it challenge:</b> In your own words, explain why 1/2 + 1/4 is 3/4. Then draw a different model for 3/4 and invent a word problem whose answer is 3/4.<label for="explainAnswer"><b>Your explanation</b></label><textarea id="explainAnswer" rows="4" style="width:100%;max-width:100%;padding:10px;border:1px solid #bdccdc;border-radius:10px" placeholder="I know this because..."></textarea><label for="confidence"><b>How confident do you feel?</b></label><select id="confidence" class="btn"><option>Still learning</option><option>I can do it with a hint</option><option>I can explain it myself</option><option>I can solve a new problem</option></select><p class="small">Discuss this reflection with a supporting adult. It is not automatically marked.</p></div><div class="callout green"><b>Mastery means:</b> I can represent a fraction, explain what the numbers mean, choose a useful strategy, check whether my answer makes sense and use the idea in a new problem.</div>
  <div class="lessonfoot"><button class="btn" onclick="go('misconceptions')">← Back</button><button class="btn primary" onclick="go('welcome')">Explore again ↺</button></div>
 </section>
@@ -317,19 +312,17 @@ html{overflow-x:clip}body{overflow-x:clip}
 </div>
 <script>
 const pages=['welcome','whole','fraction','types','numberline','groups','equivalent','compare','operations','multiply','simplify','mixed','fractionops','wordproblems','misconceptions','mission'];
-let current=0,level='easy',lang='en',done=new Set(),qIndex=0,answered=false,stars=0,attempts=0;
+let current=0,done=new Set(),qIndex=0,answered=false,stars=0,attempts=0;
 function go(id){stopReading();current=pages.indexOf(id);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(current>0)done.add(pages[current]);updateProgress();if(id==='mission')renderQuestion();showLesson(id);}
 function updateProgress(){let count=done.size;document.getElementById('progress').style.width=(count/(pages.length-1)*100)+'%';document.getElementById('progressText').textContent=count+' of '+(pages.length-1)+' topics explored';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('done',done.has(b.dataset.page)));}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-document.querySelectorAll('[data-level]').forEach(b=>b.addEventListener('click',()=>{level=b.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('active',x===b));if(document.getElementById('mission').classList.contains('active'))renderQuestion();}));
-document.getElementById('lang').addEventListener('change',e=>{stopReading();lang=e.target.value;document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);});
 function drawFraction(){let d=+document.getElementById('den').value,n=+document.getElementById('num').value;document.getElementById('num').innerHTML=Array.from({length:d},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('');document.getElementById('num').value=Math.min(n,d);n=+document.getElementById('num').value;document.getElementById('fractionBar').innerHTML=Array.from({length:d},(_,i)=>'<span class="'+(i<n?'fill':'')+'">'+(i<n?i+1:'')+'</span>').join('');document.getElementById('fractionCaption').innerHTML='<b>'+n+'/'+d+'</b> means '+n+' of '+d+' equal parts.';}
 document.getElementById('den').addEventListener('change',drawFraction);document.getElementById('num').addEventListener('change',drawFraction);drawFraction();
 function drawLine(){let d=+document.getElementById('lineDen').value,el=document.getElementById('line');el.innerHTML='';for(let i=0;i<=d;i++){let t=document.createElement('span');t.className='tick';t.style.left=(i/d*100)+'%';let l=document.createElement('b');l.textContent=i===0?'0':i===d?'1':i+'/'+d;t.appendChild(l);el.appendChild(t);}document.getElementById('lineCaption').textContent='There are '+d+' equal jumps. Each jump is 1/'+d+'.';}
 document.getElementById('lineDen').addEventListener('change',drawLine);drawLine();
 function buildEq(){let n=+document.getElementById('eqN').value,d=+document.getElementById('eqD').value,m=+document.getElementById('eqM').value;let out=document.getElementById('eqResult');if(!Number.isInteger(n)||!Number.isInteger(d)||n<1||d<1||n>d){out.textContent='Enter a proper fraction with positive whole numbers.';return;}out.textContent=n+'/'+d+' = '+(n*m)+'/'+(d*m)+'. Both numbers were multiplied by '+m+', so the amount stays the same.';}
 function compareAnswer(ok){document.getElementById('compareFeedback').textContent=ok?'Correct! 2/3 = 10/15 and 3/5 = 9/15.':'Not quite. Make fifteenths: 2/3 = 10/15 and 3/5 = 9/15.';document.getElementById('compareFeedback').className='feedback '+(ok?'ok':'no');}
-const easy=[
+const questions=[
  {q:'A whole is split into 5 equal parts. What is one part?',a:['1/5','5/1','1/4'],c:0,h:'One part out of five equal parts.'},
  {q:'Which is a unit fraction?',a:['3/5','1/8','4/7'],c:1,h:'A unit fraction has 1 on top.'},
  {q:'Is 7/4 a valid fraction?',a:['Yes','No','Only if top is smaller'],c:0,h:'The top number can be bigger. It means more than one whole.'},
@@ -340,9 +333,7 @@ const easy=[
  {q:'What is 1/2 + 1/4?',a:['2/6','3/4','2/4'],c:1,h:'Rename one half as two quarters.'},
  {q:'What is 1/4 of 12?',a:['3','4','6'],c:0,h:'Share 12 into four equal groups.'},
  {q:'Which fraction is equivalent to 2/3?',a:['4/6','2/6','3/6'],c:0,h:'Multiply both numerator and denominator by 2.'},
- {q:'A group has 10 counters. 2 are red. What fraction is red?',a:['2/10','10/2','2/8'],c:0,h:'The whole group has 10 counters.'}
-];
-const hard=[
+ {q:'A group has 10 counters. 2 are red. What fraction is red?',a:['2/10','10/2','2/8'],c:0,h:'The whole group has 10 counters.'},
  {q:'Which is equal to 3/4?',a:['6/8','3/8','4/6'],c:0,h:'Multiply top and bottom by 2.'},
  {q:'Which is greater: 5/4 or 4/5?',a:['5/4','4/5','Equal'],c:0,h:'5/4 is more than one whole. 4/5 is less than one.'},
  {q:'What is 2/3 + 1/6?',a:['3/9','5/6','1/2'],c:1,h:'Rename 2/3 as 4/6, then count sixths.'},
@@ -355,12 +346,13 @@ const hard=[
  {q:'A 3/4-metre ribbon is cut into 3 equal lengths. Each is…',a:['1/4 m','1/3 m','3/7 m'],c:0,h:'Share three quarter-sized pieces equally into three groups.'},
  {q:'Which is the best reason 1/8 is less than 1/4?',a:['8 is bigger than 4','An eighth is a smaller equal share of one whole','8 pieces are always less'],c:1,h:'Imagine splitting the same whole into 4 parts, then into 8 parts.'}
 ];
-function renderQuestion(){let bank=level==='easy'?easy:hard;let item=bank[qIndex%bank.length];answered=false;document.getElementById('levelLabel').textContent=level.toUpperCase()+' LEVEL';document.getElementById('quizQuestion').textContent=item.q;document.getElementById('quizChoices').innerHTML='';item.a.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>chooseAnswer(i);document.getElementById('quizChoices').appendChild(b)});document.getElementById('quizFeedback').textContent='';document.getElementById('quizFeedback').className='feedback';document.getElementById('quizCount').textContent='Question '+(qIndex+1)+' · Correct: '+stars+' · Attempts: '+attempts;}
-function chooseAnswer(i){if(answered)return;answered=true;let item=(level==='easy'?easy:hard)[qIndex%(level==='easy'?easy:hard).length];let f=document.getElementById('quizFeedback');attempts++;if(i===item.c){stars++;f.textContent='⭐ Correct. Now ask yourself: can I explain why this answer works?';f.className='feedback ok';}else{f.textContent='Good try. Read the hint, look for a model, and explain what you would change.';f.className='feedback no';}document.getElementById('quizCount').textContent='Question '+(qIndex+1)+' · Correct: '+stars+' · Attempts: '+attempts;}
-function showHint(){let item=(level==='easy'?easy:hard)[qIndex%(level==='easy'?easy:hard).length];document.getElementById('quizFeedback').textContent='Hint: '+item.h;document.getElementById('quizFeedback').className='feedback';}
-function nextQuestion(){qIndex++;renderQuestion();}
+function quizStatus(){document.getElementById('quizCount').textContent='Question '+(qIndex+1)+' of '+questions.length+' · Correct: '+stars+' · Attempts: '+attempts;}
+function renderQuestion(){let item=questions[qIndex];answered=false;document.getElementById('quizQuestion').textContent=item.q;document.getElementById('quizChoices').innerHTML='';item.a.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>chooseAnswer(i);document.getElementById('quizChoices').appendChild(b)});document.getElementById('quizFeedback').textContent='';document.getElementById('quizFeedback').className='feedback';document.getElementById('nextBtn').textContent=qIndex===questions.length-1?'Start again ↺':'Next question →';quizStatus();}
+function chooseAnswer(i){if(answered)return;answered=true;let item=questions[qIndex],f=document.getElementById('quizFeedback');attempts++;if(i===item.c){stars++;f.textContent='⭐ Correct. Now ask yourself: can I explain why this answer works?';f.className='feedback ok';}else{f.textContent='Good try. Read the hint, look for a model, and explain what you would change.';f.className='feedback no';}quizStatus();}
+function showHint(){document.getElementById('quizFeedback').textContent='Hint: '+questions[qIndex].h;document.getElementById('quizFeedback').className='feedback';}
+function nextQuestion(){qIndex++;if(qIndex===questions.length){qIndex=0;stars=0;attempts=0;}renderQuestion();}
 function stopReading(){if('speechSynthesis' in window)window.speechSynthesis.cancel();}
-function readPage(){if(!('speechSynthesis' in window)){alert('Read aloud is not supported in this browser.');return;}stopReading();let active=document.querySelector('main .page.active');if(!active)return;let copy=active.cloneNode(true);copy.querySelectorAll('button,select,input,svg').forEach(x=>x.remove());let utterance=new SpeechSynthesisUtterance(copy.innerText.replace(/\s+/g,' ').trim());utterance.lang=lang==='en'?'en-GB':'en-IN';utterance.rate=.88;let voices=window.speechSynthesis.getVoices();let preferred=voices.find(v=>v.lang.toLowerCase().startsWith(lang==='en'?'en-gb':'en-in'));if(preferred)utterance.voice=preferred;window.speechSynthesis.speak(utterance);}
+function readPage(){if(!('speechSynthesis' in window)){alert('Read aloud is not supported in this browser.');return;}stopReading();let active=document.querySelector('main .page.active');if(!active)return;let copy=active.cloneNode(true);copy.querySelectorAll('button,select,input,svg').forEach(x=>x.remove());let utterance=new SpeechSynthesisUtterance(copy.innerText.replace(/\s+/g,' ').trim());utterance.lang='en-GB';utterance.rate=.88;let voices=window.speechSynthesis.getVoices();let preferred=voices.find(v=>v.lang.toLowerCase().startsWith('en-gb'));if(preferred)utterance.voice=preferred;window.speechSynthesis.speak(utterance);}
 // Page numbers under every lesson.
 const pager=document.getElementById('pager');
 pages.forEach((id,i)=>{let b=document.createElement('button');b.type='button';b.textContent=i||'Start';b.dataset.go=id;b.setAttribute('aria-label',document.querySelector('.nav [data-page='+id+']').textContent);b.onclick=()=>go(id);pager.appendChild(b);});
