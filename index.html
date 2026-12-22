@@ -14,8 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!--
     UpLeaf landing page. Single static file: no build step. Rebuilt from the LUMOVO-EDU page (Dec 2026).
-    Sections: Offer strip, Nav, Hero, #christmas (Free TNI), #volunteer, #free (choose adults or children),
-    #adults (andragogy tools), #services, #work, #children (pedagogy tools), #about, #contact, Footer.
+    Sections: Offer strip, Nav, Hero, #christmas (Free TNI), #onboarding (main product), #volunteer, #free (choose adults or children),
+    #adults (andragogy tools), #services, #children (pedagogy tools), #about, #contact, Footer.
     EASY EDITS: business details live in the footer and #contact. The Calendly link appears as CALENDLY below.
   -->
   <script>(function(){var t=null;try{t=localStorage.getItem('upleaf-theme')}catch(e){}if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
@@ -274,17 +274,27 @@
     .corp-cta p{margin:0;color:#B8C4D9;font-size:.93rem}
 
     /* WORK */
-    .work-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
-    .work{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-    .work .thumb{aspect-ratio:16/9;background:var(--soft);overflow:hidden}
-    .work .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
-    a.work:hover .thumb img{transform:scale(1.03)}
-    .work .body{display:flex;flex-direction:column;padding:24px 26px 28px}
-    .work h3{margin:10px 0 8px}
-    .work p{font-size:.94rem}
-    .work.text{background:linear-gradient(160deg,var(--soft),var(--surface))}
-    .work.text .body{padding:34px 30px;display:flex;flex-direction:column;height:100%}
-    .work.text blockquote{margin:auto 0 0;padding:18px 0 0;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+    .onb{background:var(--hero-bg);border-top:1px solid var(--line)}
+    .onb-head{max-width:800px;margin-bottom:34px}.onb-head h2{font-size:clamp(2.1rem,5vw,3.7rem);max-width:none}
+    .onb em{font-style:italic;color:var(--link)}
+    .onb-head p{font-size:clamp(1.05rem,1.5vw,1.2rem);color:var(--muted);max-width:640px;margin:0}
+    .onb-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:32px;align-items:center}
+    .onb-shot{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 70px rgba(32,86,217,.22);background:#0B1730}
+    .onb-shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center top}
+    .onb-cap{font-size:.88rem;color:var(--muted);margin:14px 0 0}
+    .onb-fs{display:grid;gap:10px}
+    .ob-f{font:inherit;color:var(--ink);text-align:left;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:14px;padding:14px 18px;transition:border-color .2s,box-shadow .2s}
+    .ob-f b{display:block;font-size:1.05rem}.ob-f span{color:var(--muted);font-size:.94rem;line-height:1.5}
+    .ob-f:hover{border-color:var(--link)}.ob-f[aria-pressed="true"]{border-color:var(--link);box-shadow:0 10px 28px rgba(32,86,217,.16)}.ob-f[aria-pressed="true"] b{color:var(--link)}
+    .onb-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+    .onb .button.alt{background:transparent;color:var(--link);border:1.5px solid var(--link);box-shadow:none}
+    .onb-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+    .onb-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+    .onb-box h3{font-size:1.2rem;margin:0 0 10px}.onb-box p{font-size:.94rem;color:var(--muted);margin:0}.onb-box small{display:block;margin-top:12px;color:var(--muted)}
+    .onb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.onb-chips span{font-size:.84rem;font-weight:600;color:var(--ink);background:var(--soft);border-radius:99px;padding:6px 12px}
+    .onb-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.onb-stats strong{display:block;font-family:var(--serif);font-size:1.75rem;line-height:1.15;color:var(--link);margin-bottom:4px}
+    .onb-end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin-top:32px}.onb-end p{font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.7rem);line-height:1.3;margin:0;color:var(--ink)}
+    .corp-row .corp-ask{margin-top:8px}.corp-ask a{color:#F3D79B;font-weight:600}.corp-ask a:hover{text-decoration:underline}
 
     /* TEACH STRIP */
     .teach{padding-bottom:0}
@@ -354,11 +364,11 @@
 
     /* RESPONSIVE */
     .nav-links a,.nav-links button,.brand-tag{white-space:nowrap}
-    @media(max-width:1180px){.nav-links{gap:16px;font-size:.88rem}.nav .brand-tag{display:none}}
+    @media(max-width:1250px){.nav-links{gap:16px;font-size:.88rem}.nav .brand-tag{display:none}}
     @media(max-width:1040px){.nav-links{gap:11px;font-size:.85rem}.nav-links .button{padding:10px 14px;font-size:.84rem}}
     @media(max-width:960px){
       .nav-links>a:not(.button){display:none}
-      .hero-grid,.section-head,.feature,.work-grid,.about-grid,.contact-grid,.xmas-grid,.paths{grid-template-columns:1fr}
+      .hero-grid,.section-head,.feature,.onb-grid,.onb-facts,.about-grid,.contact-grid,.xmas-grid,.paths{grid-template-columns:1fr}
       .bulb-visual{display:none}
       .cards{grid-template-columns:1fr 1fr}
       .corp-grid{grid-template-columns:1fr}
@@ -406,6 +416,7 @@
           <a href="#children"><strong>Children</strong><span>Pedagogy</span></a>
         </div>
       </details>
+      <a href="#onboarding">Onboarding</a>
       <a href="#services">Corporate services</a>
       <a href="#volunteer">Volunteer</a>
       <a href="#about">About</a>
@@ -495,6 +506,44 @@
       </div>
     </section>
 
+    <!-- ONBOARDING DASHBOARD: main paid product -->
+    <section class="onb" id="onboarding">
+      <div class="wrap">
+        <div class="onb-head">
+          <div class="eyebrow">Onboarding dashboard for organisations</div>
+          <h2>Day 0 to Day 90, <em>on one screen.</em></h2>
+          <p>Every new joiner, session and missing step, visible to everyone involved. No chasing, no waiting, no lost first weeks.</p>
+        </div>
+        <div class="onb-grid">
+          <div class="onb-media">
+            <a class="onb-shot" id="ob-link" href="onboarding-dashboard/app/Employee_Onboarding_Operations.html" aria-label="Open the live demo"><img id="ob-img" src="assets/onboarding-overview.jpg" width="1280" height="800" alt="Onboarding dashboard with progress and readiness charts"></a>
+            <p class="onb-cap">Choose a feature to see its screen. The demo uses sample data, not real employees.</p>
+          </div>
+          <div>
+            <div class="onb-fs" role="group" aria-label="Dashboard features">
+              <button type="button" class="ob-f" aria-pressed="false" data-img="assets/onboarding-cohorts.jpg" data-alt="Cohorts page: new joiners this month and the steps still pending" data-href="onboarding-dashboard/app/Employee_Onboarding_Operations.html#/cohorts"><b>Cohorts</b><span>Who's joining and what's still missing, flagged before Day 1</span></button>
+              <button type="button" class="ob-f" aria-pressed="false" data-img="assets/onboarding-analytics.jpg" data-alt="Analytics page: employees by month with team and manager totals" data-href="onboarding-dashboard/app/Employee_Onboarding_Operations.html#/analytics"><b>Analytics</b><span>Hiring trends by team, region, recruiter and manager</span></button>
+              <button type="button" class="ob-f" aria-pressed="false" data-img="assets/onboarding-sessions.jpg" data-alt="Training sessions page: dates, facilitators, registrations and attendance" data-href="onboarding-dashboard/app/Employee_Onboarding_Operations.html#/sessions"><b>Training Calendar</b><span>Mandatory sessions, facilitators and attendance</span></button>
+              <button type="button" class="ob-f" aria-pressed="false" data-img="assets/onboarding-fast-track.jpg" data-alt="Special programme page: members by track, coach and team" data-href="onboarding-dashboard/app/Employee_Onboarding_Operations.html#/fast-track"><b>Special Programmes</b><span>Fast-track, leadership, sales, on-the-job and AI upskilling tracks</span></button>
+            </div>
+            <div class="onb-cta">
+              <a class="button" href="onboarding-dashboard/app/Employee_Onboarding_Operations.html">View live demo <span aria-hidden="true">→</span></a>
+              <a class="button alt" href="#req" data-need="demo">Ask for a demo</a>
+            </div>
+          </div>
+        </div>
+        <div class="onb-facts">
+          <div class="onb-box"><h3>Made to fit your organisation</h3><p>Customised to your process, so everything your team tracks for onboarding comes together in one place.</p><div class="onb-chips"><span>HR reports, such as Workday</span><span>Hiring reports</span><span>LMS</span><span>L&amp;D courses</span><span>Training sessions</span></div></div>
+          <div class="onb-box"><h3>Why it matters</h3><div class="onb-stats"><p><strong>Only 12%</strong>of employees strongly agree their company does a great job of onboarding</p><p><strong>Only 29%</strong>of new hires feel fully prepared for their role afterwards</p></div><small>Source: <a class="text-link" href="https://www.gallup.com/file/workplace/247076/Gallup_Perspective_on_Creating_an_Exceptional_Onboarding_Journey_for_Your_New_Employees.pdf" target="_blank" rel="noopener">Gallup</a></small></div>
+          <div class="onb-box"><h3>Built for everyone in onboarding</h3><p>One shared view for each person who helps a new joiner settle in.</p><div class="onb-chips"><span>HR</span><span>IT</span><span>Talent Acquisition</span><span>L&amp;D</span><span>Hiring Managers</span><span>Facilitators</span></div></div>
+        </div>
+        <div class="onb-end">
+          <p>Less waiting. Faster readiness. <em>One source of truth.</em></p>
+          <a class="button" href="#req" data-need="pricing">Contact us for pricing <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- TEACH WITH UPLEAF -->
     <section class="teach" id="volunteer">
       <div class="wrap">
@@ -536,7 +585,7 @@
       </div>
     </section>
 
-    <!-- ANDRAGOGY: ADULTS (tools, then services, then selected work) -->
+    <!-- ANDRAGOGY: ADULTS (tools, then services) -->
     <section class="adults" id="adults">
       <div class="wrap">
         <div class="section-head">
@@ -631,14 +680,15 @@
           <div class="corp-panel">
             <div class="corp-label">Corporate services <span>L&amp;D consulting</span></div>
             <div class="corp-row"><span class="n">01</span><div><h3>Training needs analysis (TNA / TNI)</h3><p>For individuals, teams and organisations, so training budgets go where they matter.</p></div></div>
-            <div class="corp-row"><span class="n">02</span><div><h3>Course design and redesign</h3><p>New courses, or existing ones made clearer and more engaging with chunking, learning science and gamification.</p></div></div>
+            <div class="corp-row"><span class="n">02</span><div><h3>Course design</h3><p>New courses for digital, live and blended learning, made engaging with learning science and gamification.</p></div></div>
             <div class="corp-row"><span class="n">03</span><div><h3>Leadership and workplace programmes</h3><p>Leadership, corporate communication, sales, key account management, POSH, EHS and DE&amp;I.</p></div></div>
+            <div class="corp-row"><span class="n">04</span><div><h3>Course presentation redesign</h3><p>An existing course restructured with chunking and learning-science principles, so learners follow it more easily and remember more.</p><p class="corp-ask">Have a course that isn't landing? <a href="#req" data-need="redesign">Ask about a redesign →</a></p></div></div>
             <div class="corp-for"><small>Who we work with</small><span>HR leaders</span><span>L&amp;D teams</span><span>People managers</span><span>Founders &amp; SMEs</span></div>
           </div>
           <div class="corp-panel">
             <div class="corp-label">Tools &amp; dashboards <span>Built for HR &amp; L&amp;D</span></div>
-            <div class="corp-row"><span class="n">04</span><div><h3>Onboarding and L&amp;D dashboards</h3><p>Onboarding trackers, manager and resource dashboards, and learning insights your team can act on.</p></div></div>
-            <div class="corp-row"><span class="n">05</span><div><h3>AI learning tools and automation</h3><p>Assessment tools for knowledge gaps and misconceptions, AI-assisted content and automated L&amp;D workflows.</p></div></div>
+            <div class="corp-row"><span class="n">05</span><div><h3>Onboarding and L&amp;D dashboards</h3><p>Onboarding trackers, manager and resource dashboards, and learning insights your team can act on.</p></div></div>
+            <div class="corp-row"><span class="n">06</span><div><h3>AI learning tools and automation</h3><p>Assessment tools for knowledge gaps and misconceptions, AI-assisted content and automated L&amp;D workflows.</p></div></div>
             <a class="corp-preview" href="ai-upskilling-game/index.html" aria-label="Play Irreplaceable, the AI upskilling game"><img src="assets/ai-upskilling-game.jpg" width="1200" height="800" alt="AI Upskilling Learning Game: a friendly robot beside a quiz on a laptop" loading="lazy"></a>
             <h3 class="corp-tool">Irreplaceable: AI upskilling game</h3>
             <p class="corp-tool-p">A space quest that teaches people to give AI clear instructions. No tech background needed.</p>
@@ -651,33 +701,6 @@
             <p>Book a free 30-minute consultation and we'll work it out together.</p>
           </div>
           <a class="button gold" href="https://calendly.com/deepika-community/30min" target="_blank" rel="noopener">Book a free consultation <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORK -->
-    <section id="work">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Corporate · Selected work</div>
-            <h2>Built to be used, not just admired.</h2>
-          </div>
-          <p>A look at recent tools and projects.</p>
-        </div>
-        <div class="work-grid">
-          <a class="work" href="onboarding-dashboard/app/Employee_Onboarding_Operations.html">
-            <span class="thumb"><img src="assets/learning-insights-dashboard.png" alt="Onboarding operations dashboard with progress and readiness charts"></span>
-            <span class="body"><span class="pill blue">Tool · Synthetic data</span><h3>Onboarding operations dashboard</h3><p>New-hire progress, manager ownership, device and account readiness, and blockers in one view.</p><span class="text-link">View live dashboard →</span></span>
-          </a>
-          <div class="work text">
-            <div class="body">
-              <span class="pill">Course design</span>
-              <h3>Course presentation redesign</h3>
-              <p>An existing course restructured with chunking and learning-science principles, so learners follow it more easily and remember more.</p>
-              <blockquote>Have a course that isn't landing? <a class="text-link" href="#contact">Ask about a redesign →</a></blockquote>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -806,9 +829,11 @@
                 <option>Free TNI (Christmas offer): for me</option>
                 <option>Free TNI (Christmas offer): for my team</option>
                 <option data-key="maths">Maths Mastery course for my child (1 month free)</option>
-                <option>Course design or redesign</option>
+                <option data-key="demo">Onboarding dashboard: ask for a demo</option>
+                <option data-key="pricing">Onboarding dashboard: pricing</option>
+                <option data-key="redesign">Course design or redesign</option>
                 <option>Leadership or workplace programme</option>
-                <option>Onboarding or L&amp;D dashboard</option>
+                <option>Another L&amp;D dashboard</option>
                 <option>AI learning tool or automation</option>
                 <option>Something else</option>
               </select>
@@ -858,6 +883,15 @@
       var m=document.getElementById('tools-menu');
       document.addEventListener('click',function(e){if(!m.contains(e.target)||e.target.closest('.menu-list a'))m.open=false});
       m.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
+    })();
+    // Onboarding dashboard: a feature button changes the picture and opens that page of the demo.
+    (function(){
+      var im=document.getElementById('ob-img'),ln=document.getElementById('ob-link'),fs=document.querySelectorAll('.ob-f');
+      fs.forEach(function(b){b.addEventListener('click',function(){
+        fs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+        im.src=b.dataset.img;im.alt=b.dataset.alt;ln.href=b.dataset.href;ln.setAttribute('aria-label','Open the live demo: '+b.querySelector('b').textContent);
+        if(ln.getBoundingClientRect().top<70)ln.scrollIntoView({block:'center'});
+      })});
     })();
     // Request form: composes an email in the visitor's own email app (no data is stored on this site).
     // "Register" links open the request form with the right option already chosen.
