@@ -81,17 +81,21 @@ document.querySelectorAll('.flip').forEach(function(b){b.addEventListener('click
   var on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);
   b.querySelector('.front').setAttribute('aria-hidden',on);b.querySelector('.back').setAttribute('aria-hidden',!on);
 })});
-// Maths book: turns the page by itself every 8 seconds while it is on screen. It waits while someone points at it or uses it, and stops once they turn a page.
+// Maths book: turns the page by itself every 8 seconds while it is on screen. It waits while someone points at it or uses it, and stops once they turn a page. Every turn goes forward.
 (function(){
   var b=document.querySelector('.book');if(!b)return;
   var pages=b.querySelector('.book-pages'),sp=[].slice.call(b.querySelectorAll('.spread')),tabs=[].slice.call(b.querySelectorAll('.book-tabs button')),pause=b.querySelector('.book-pause');
-  var phone=matchMedia('(max-width: 760px)'),at=0,seen=false,over=false,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
+  var phone=matchMedia('(max-width: 760px)'),at=0,seen=false,over=false,calm=matchMedia('(prefers-reduced-motion: reduce)').matches,auto=!calm,timer,turning;
   b.classList.add('on');
+  function settle(){clearTimeout(turning);b.classList.remove('go');sp.forEach(function(s,i){s.classList.toggle('now',i===at)})}
   function show(n,quick){
+    var from=at;settle();
     at=(n+sp.length)%sp.length;b.classList.toggle('turned',at===1);
+    if(quick||calm||phone.matches||at===from)settle();
+    else{void b.offsetWidth;b.classList.add('go');turning=setTimeout(settle,1150)}
     tabs.forEach(function(t,i){t.setAttribute('aria-pressed',i===at)});
     sp.forEach(function(s,i){[].forEach.call(s.children,function(p){p.inert=!phone.matches&&i!==at})});
-    if(phone.matches&&quick!=='keep')pages.scrollTo({left:at*pages.clientWidth,behavior:quick?'instant':'smooth'});
+    if(phone.matches&&quick!=='keep')pages.scrollTo({left:at*pages.clientWidth,behavior:quick||n>=sp.length||n<0?'instant':'smooth'});
   }
   function plan(){clearTimeout(timer);pause.textContent=auto?'Pause':'Play';if(auto&&seen&&!over&&!phone.matches)timer=setTimeout(function(){show(at+1);plan()},8000)}
   function pick(n){auto=false;show(n);plan()}
