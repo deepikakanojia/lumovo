@@ -120,3 +120,47 @@ document.querySelectorAll('.flip').forEach(function(b){b.addEventListener('click
   g.classList.add('wait');
   var o=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){g.classList.remove('wait');o.disconnect()}},{threshold:.6});o.observe(g);
 })();
+// Visit counting with Google Analytics. Nothing loads from Google unless the visitor chooses Allow.
+// Only the pages that use this file are counted: the children's learning tools never are.
+(function(){
+  var ID='G-NC0YJP7L3X',KEY='upleaf-analytics',on=false;
+  var live=/(^|\.)upleaf\.org$/.test(location.hostname);
+  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function put(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  function gtag(){window.dataLayer.push(arguments)}
+  function start(){
+    if(on)return;on=true;if(!live)return;
+    window['ga-disable-'+ID]=false;window.dataLayer=window.dataLayer||[];
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('js',new Date());gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
+  }
+  function stop(){
+    on=false;window['ga-disable-'+ID]=true;
+    document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga/.test(n))['',';domain=.upleaf.org'].forEach(function(d){document.cookie=n+'=;max-age=0;path=/'+d})});
+  }
+  function send(name){if(!on)return;if(live)gtag('event',name);else console.log('Analytics test:',name)}
+  // Each important click gets its own plain name, so it can be read directly in the Events report.
+  function nameOf(a){
+    var h=a.getAttribute('href')||'',need=a.getAttribute('data-need')||(h.match(/[?&]need=(\w+)/)||[])[1],m;
+    if(need)return{demo:'click_book_a_demo',maths:'click_register_maths',pricing:'click_ask_pricing',redesign:'click_course_redesign'}[need]||'click_request';
+    if(/calendly\.com/.test(h))return'click_book_free_session';
+    if(/^mailto:/.test(h))return/Maths/.test(h)?'click_ask_maths_pricing':'click_email';
+    if(/linkedin\.com/.test(h))return'click_linkedin';
+    if(/onboarding-dashboard\//.test(h))return'open_onboarding_demo';
+    if(/christmas-offer\//.test(h))return'click_christmas_offer';
+    if(m=h.match(/leadership-lab\/([\w-]+)\.html/))return'open_leadership_'+(m[1]==='index'?'lab':m[1].replace(/-/g,'_'));
+    if(m=h.match(/(ai-upskilling-game|english-adventure|finnish-course|formula-inventors-lab|fraction-explorers|hero-stories|maths-mastery-demo|uk-us-pronunciation|uk-hard-words)\//))return'open_'+m[1].replace(/-/g,'_');
+  }
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),n=a&&nameOf(a);if(n)send(n)},true);
+  if(reqForm)reqForm.addEventListener('submit',function(){send('request_form_sent')});
+  function ask(){
+    if(document.querySelector('.consent'))return;
+    var up=document.querySelector('.brand[href^="../"],a[href^="../index.html"]')?'../':'',d=document.createElement('div');
+    d.className='consent';d.setAttribute('role','region');d.setAttribute('aria-label','Visit counting');
+    d.innerHTML='<p>May we count your visit? It shows us which pages help people. No names, no adverts. <a href="'+up+'privacy.html">Privacy notice</a></p><div><button type="button" class="button" data-v="no">No thanks</button><button type="button" class="button" data-v="yes">Allow</button></div>';
+    d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-v');put(v);d.remove();if(v==='yes')start();else stop()});
+    document.body.appendChild(d);
+  }
+  var saved=get();if(saved==='yes')start();else if(saved!=='no')ask();
+})();

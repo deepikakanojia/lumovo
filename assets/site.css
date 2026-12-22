@@ -642,3 +642,9 @@ html{scroll-padding-top:92px}
 @media(forced-colors:active){.values b{color:CanvasText}}
 @media(max-width:1000px){.values ul{grid-template-columns:1fr 1fr;gap:30px 0}.values li:nth-child(3){border-left:0}}
 @media(max-width:560px){.values{margin-top:44px}.values ul{grid-template-columns:1fr;gap:0}.values li{padding:18px 4px}.values li+li{border-left:0;border-top:1px solid var(--line)}}
+/* Visit counting question */
+.consent{position:fixed;left:20px;bottom:20px;z-index:60;width:min(400px,calc(100vw - 32px));padding:18px 20px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.consent p{margin:0 0 12px;font-size:.9rem;line-height:1.55}.consent p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.consent div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.consent .button{min-height:44px;padding:8px 14px}
+@media(max-width:600px){.consent{left:16px;bottom:16px;padding:14px 16px}}
+@media print{.consent{display:none}}

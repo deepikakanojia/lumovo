@@ -14,7 +14,7 @@
     p,li{color:#4A5468}
     .back{font-weight:600;text-decoration:none}
     .muted{font-size:.9rem;color:#5B6578}
-  </style>
+  button{font:600 1rem Inter,Arial,sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid #2056D9;background:#fff;color:#2056D9;cursor:pointer}</style>
 </head>
 <body>
   <div class="wrap">
@@ -29,6 +29,7 @@
     <ul>
       <li>Details you send us by email or through our request forms: your name, email address, organisation, role and message.</li>
       <li>Details you give when booking a session through Calendly.</li>
+      <li>If you choose Allow: how our main pages are used, such as pages seen, time spent, buttons clicked, type of device, and country or city.</li>
     </ul>
     <p>Our free learning labs do not ask for your name or email. Progress in the labs is saved only in your own browser. If you record your voice in our pronunciation tool, the recording stays in your browser, is never sent to us, and disappears when you close the page.</p>
 
@@ -37,12 +38,21 @@
 
     <h2>Third-party services</h2>
     <p>Bookings are handled by Calendly, which processes your booking details under its own privacy policy.</p>
+    <p>If you choose Allow, Google Analytics counts visits to our main pages. It uses cookies and may process this information outside Singapore. We use it to improve the website, not for adverts, and it does not tell us your name. If you choose No thanks, it does not load. We do not use it inside our children's learning tools.</p>
 
     <h2>How long we keep it</h2>
     <p>We keep your details only as long as needed for the purpose above, then delete them.</p>
 
     <h2>Your choices</h2>
     <p>You can ask to see, correct or delete your details, or withdraw your consent, at any time by emailing <a href="mailto:deepika@upleaf.org">deepika@upleaf.org</a>.</p>
+    <p><button type="button" id="ga-reset">Change my visit counting choice</button> <span id="ga-done" role="status"></span></p>
+    <script>
+      document.getElementById('ga-reset').addEventListener('click',function(){
+        try{localStorage.removeItem('upleaf-analytics')}catch(e){}
+        document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga/.test(n))['',';domain=.upleaf.org'].forEach(function(d){document.cookie=n+'=;max-age=0;path=/'+d})});
+        document.getElementById('ga-done').textContent='Counting is off. We will ask you again on the next page.';
+      });
+    </script>
   </div>
 </body>
 </html>
