@@ -672,6 +672,11 @@ input::placeholder{color:var(--ink-3);opacity:1}
 }
 @media (max-width:1080px){.cal-wrap{grid-template-columns:1fr}.cal-panel{margin-top:0}}
 @media (max-width:640px){
+  /* Phones: each fast-track member stacks, so nothing sits off the screen. */
+  .ft thead{display:none}.ft,.ft tbody{display:block}
+  .ft tr{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:12px 0;border-bottom:1px solid var(--hairline)}.ft tr:last-child{border-bottom:none}
+  .ft td{display:block;padding:0;border:none}.ft td:nth-child(1){order:1}.ft td:nth-child(6){order:2;text-align:right}.ft td:nth-child(2){order:3}.ft td:nth-child(5){order:4;text-align:right}.ft td:nth-child(3){order:5}.ft td:nth-child(4){order:6;text-align:right}
+  .ft td:nth-child(5)::before{content:'Started ';color:var(--ink-3)}
   /* Phones: the status matters more than the address, so the address steps aside. */
   .dtable.who th:nth-child(2):not(:last-child),.dtable.who td:nth-child(2):not(:last-child){display:none}
   /* Phones: the day shows its number and coloured dots; the panel below has the words. */
@@ -749,6 +754,6 @@ input::placeholder{color:var(--ink-3);opacity:1}
 </div>
 <div id="tip" role="status" aria-live="polite"></div>
 <script src="operations_data.js?v=20261224b"></script>
-<script src="operations_dashboard.js?v=20261224k"></script>
+<script src="operations_dashboard.js?v=20261224l"></script>
 </body>
 </html>

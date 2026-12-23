@@ -2030,7 +2030,7 @@ function renderFastTrack(view) {
   ]));
   view.appendChild(h('section', { class: 'card' }, [
     h('div', { class: 'card-b' }, [h('div', { class: 'mgr-wrap' }, [
-      h('table', { class: 'mgr-table' }, [
+      h('table', { class: 'mgr-table ft' }, [
         h('thead', {}, [h('tr', {}, [h('th', { text: 'Member' }), h('th', { text: 'Role' }),
                                      h('th', { text: 'Track' }), h('th', { text: 'Coach' }),
                                      h('th', { text: 'Started' }), h('th', { text: 'Status' })])]),

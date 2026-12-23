@@ -9,7 +9,7 @@
  *   2. Rewrites the tracker tab: preamble rows 1-6, header row 7, data rows 8+.
  *   3. Rebuilds the "List " lookup tab with fictional recruiters / HRBPs.
  *   4. Clears the "Errors" log.
- *   5. Scrubs betterup.co addresses out of "Onboarding Process".
+ *   5. Scrubs old company addresses (OLD_EMAIL_DOMAIN) out of "Onboarding Process".
  *   6. DELETES the per-cohort Ashby snapshot tabs (all-digit names) — these hold
  *      raw candidate PII and nothing in NHO_beta.gs reads them.
  *
@@ -31,6 +31,8 @@
 //   DUMMY_SPREADSHEET_ID  (required) — the workbook to seed.
 //   REAL_TRACKER_ID       (optional) — the production tracker, so the rail
 //                                      below can refuse to run against it.
+//   OLD_EMAIL_DOMAIN      (required) — the email domain to remove, such as
+//                                      company.example.
 // Set them under Project Settings → Script Properties.
 function prop_(key) {
   return String(PropertiesService.getScriptProperties().getProperty(key) || "").trim();
@@ -55,7 +57,15 @@ var DUMMY = {
 };
 
 // Safety rail: this script must never touch the production tracker.
+// Stops when the domain is not set, so the final check can never pass by mistake.
+function oldDomain_() {
+  var d = prop_("OLD_EMAIL_DOMAIN").replace(/^@/, "");
+  if (!d) throw new Error("Set OLD_EMAIL_DOMAIN in Script Properties first.");
+  return d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function assertNotRealTracker_() {
+  oldDomain_();
   var real = prop_("REAL_TRACKER_ID");   // optional; blank disables the rail
   if (!real) {
     Logger.log("NOTE: script property REAL_TRACKER_ID is unset, so the " +
@@ -243,13 +253,13 @@ function clearErrorsTab_(ss) {
   sheet.getRange(1, 1, 1, 5).setValues([["Timestamp","Error Type","First Name","Last Name","Message"]]);
 }
 
-// Replaces any betterup.co address with a demo equivalent, in place.
+// Replaces any old company address with a demo equivalent, in place.
 function scrubOnboardingProcess_(ss) {
   var sheet = ss.getSheetByName("Onboarding Process");
   if (!sheet) return 0;
   var range = sheet.getDataRange();
   var vals  = range.getValues();
-  var re    = /[A-Za-z0-9._%+-]+@betterup\.co\b/g;
+  var re    = new RegExp("[A-Za-z0-9._%+-]+@" + oldDomain_() + "\\b", "g");
   var hits  = 0, dirty = false;
   for (var r = 0; r < vals.length; r++) {
     for (var c = 0; c < vals[r].length; c++) {
@@ -276,16 +286,16 @@ function deleteSnapshotTabs_(ss) {
 }
 
 // ─── VERIFY ──────────────────────────────────────────────────────────────────
-// Run after seeding: fails loudly if any betterup.co string survives anywhere.
+// Run after seeding: fails loudly if any old company domain survives anywhere.
 function verifyNoRealDataRemains() {
   assertNotRealTracker_();
   var ss = SpreadsheetApp.openById(DUMMY.SPREADSHEET_ID);
-  var sheets = ss.getSheets(), found = [];
+  var sheets = ss.getSheets(), found = [], old = new RegExp(oldDomain_(), "i");
   for (var i = 0; i < sheets.length; i++) {
     var vals = sheets[i].getDataRange().getValues();
     for (var r = 0; r < vals.length; r++) {
       for (var c = 0; c < vals[r].length; c++) {
-        if (typeof vals[r][c] === "string" && /betterup\.co/i.test(vals[r][c])) {
+        if (typeof vals[r][c] === "string" && old.test(vals[r][c])) {
           found.push(sheets[i].getName() + "!" + (r + 1) + "," + (c + 1));
         }
       }
@@ -293,6 +303,6 @@ function verifyNoRealDataRemains() {
   }
   Logger.log("Tabs remaining: " + sheets.map(function (s) { return s.getName(); }).join(", "));
   Logger.log(found.length
-    ? "FAIL — betterup.co still present at: " + found.slice(0, 40).join(" | ")
-    : "PASS — no betterup.co references anywhere in the workbook.");
+    ? "FAIL — old company domain still present at: " + found.slice(0, 40).join(" | ")
+    : "PASS — no old company references anywhere in the workbook.");
 }
