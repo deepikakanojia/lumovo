@@ -97,5 +97,13 @@ is(r.total < M.STEPS.length, true, 'untracked step drops out of the denominator'
 is(r.done, r.total, 'all tracked steps complete = 100%');
 is(M.groupReadiness([]), 0, 'empty group does not divide by zero');
 
+// --- calendar -------------------------------------------------------------
+const g = M.monthGrid('2026-09');
+is([g[0], g[g.length - 1], g.length], ['2026-08-31', '2026-10-04', 35], 'September 2026 fills five Monday-first weeks');
+is(M.monthGrid('2027-02').length, 28, 'a month that starts on Monday needs no extra week');
+is(M.monthGrid('2026-03').length, 42, 'a month that starts on Sunday needs six weeks');
+is([M.addMonths('2026-12', 1), M.addMonths('2026-01', -1)], ['2027-01', '2025-12'], 'month arrows cross the year');
+is([M.fmtTime('09:00'), M.fmtTime('14:30'), M.fmtTime('')], ['9 AM', '2:30 PM', ''], 'session times read as clock times');
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

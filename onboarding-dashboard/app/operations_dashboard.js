@@ -273,6 +273,9 @@ var state = {
   month: null,            // 'YYYY-MM', or null for "all months"
   cohort: null,           // selected cohort/off-cycle date
   cohortKind: 'main',
+  layout: 'list',         // cohort page layout: 'list' or 'calendar'
+  calDay: null,           // selected day in the calendar
+  calKind: '',            // calendar colour chip: '', 'main', 'offcycle' or 'session'
   query: '',              // global search
   cohortQuery: '',        // search inside a cohort
   role: null,             // role chip inside a cohort
@@ -281,6 +284,9 @@ var state = {
   sessionReq: '',
   attentionRule: null,
   sessionQuery: '',
+  sessionLayout: 'list',  // sessions page layout, month and selected day
+  sessionMonth: null,
+  sessionDay: null,
   mgrSort: 'hires',
   mgrSortDir: 'desc',
   mgrQuery: '',
@@ -657,7 +663,8 @@ function monthBar() {
       class: 'chip-btn' + (isAll ? ' on' : ''),
       onclick: function () { state.month = isAll ? currentMonthKey() : null; render(); },
       text: 'All months'
-    })
+    }),
+    layoutToggle()
   ]);
   return bar;
 }
@@ -791,27 +798,219 @@ function cohortRow(entry, kind) {
   return item;
 }
 
-function renderCohortsPage(view) {
-  if (state.month === null && !ALL_MONTHS.length) state.month = ym(TODAY);
-  var scoped = applyFilters(HIRES);
-  var monthHires = state.month === null ? scoped : hiresInMonth(state.month, scoped);
-  var mains = mainCohortsIn(monthHires);
-  var offs  = offCycleIn(monthHires);
-  var att   = attentionFor(monthHires);
-  var attTotal = att.reduce(function (a, r) { return a + r.count; }, 0);
+/* ---------------------------------------------------------- calendar view */
+// The same cohorts and off-cycle starts as the list, plus the training
+// sessions, laid out by day. Nothing here is stored: it is all read from HIRES
+// and DATA.sessions on every render, so list and calendar cannot disagree.
 
-  view.appendChild(monthBar());
-  view.appendChild(h('div', { class: 'kpi-row' }, [
-    kpi(monthHires.length, 'New employees', state.month === null ? 'Across all months' : fmtMonth(state.month)),
-    kpi(mains.length, 'Main cohorts', mains.length ? fmtDay(mains[0].date) + ' – ' + fmtDay(mains[mains.length - 1].date) : 'None scheduled'),
-    kpi(offs.reduce(function (a, o) { return a + o.hires.length; }, 0), 'Off-cycle employees',
-        offs.length ? plural(offs.length, 'separate date') : 'None'),
-    kpi(attTotal, 'Actions pending', attTotal ? 'Across ' + plural(att.length, 'category', 'categories') : 'Nothing outstanding',
-        attTotal ? 'attention' : null)
-  ]));
+var CAL_KINDS = {
+  main:     { label: 'Main cohorts',      one: 'Main cohort' },
+  offcycle: { label: 'Off-cycle starts',  one: 'Off-cycle start' },
+  session:  { label: 'Training sessions', one: 'Training session' },
+  Mandatory:   { label: 'Mandatory' },
+  Recommended: { label: 'Recommended' }
+};
+// Two pages share this calendar. Each entry names the state fields it uses.
+var CALENDARS = {
+  cohorts:  { layout: 'layout',        month: 'month',        day: 'calDay',     kind: 'calKind',
+              kinds: ['main', 'offcycle', 'session'] },
+  sessions: { layout: 'sessionLayout', month: 'sessionMonth', day: 'sessionDay', kind: 'sessionReq',
+              kinds: ['Mandatory', 'Recommended'] }
+};
+function calendar() { return CALENDARS[state.page]; }
+function fmtTime(t) {                 // "14:00" -> "2 PM"
+  var p = String(t || '').split(':'), hr = +p[0];
+  if (!p[0] || isNaN(hr)) return '';
+  return (hr % 12 || 12) + (+p[1] ? ':' + p[1] : '') + (hr < 12 ? ' AM' : ' PM');
+}
+function calendarEvents(scoped) {
+  var out = [];
+  mainCohortsIn(scoped).forEach(function (c) { out.push({ kind: 'main', date: c.date, hires: c.hires }); });
+  offCycleIn(scoped).forEach(function (c) { if (c.date) out.push({ kind: 'offcycle', date: c.date, hires: c.hires }); });
+  // Sessions belong to a cohort, not a person: with a filter on, keep only the
+  // sessions of cohorts that still have someone in view.
+  var inView = activeFilterCount() ? uniq(scoped.map(function (x) { return x.cohortDate; })) : null;
+  (DATA.sessions || []).forEach(function (s) {
+    if (!s.Date || (inView && inView.indexOf(String(s.Cohort)) === -1)) return;
+    out.push({ kind: 'session', date: String(s.Date).slice(0, 10), session: s });
+  });
+  var order = { main: 0, offcycle: 1, session: 2 };
+  return out.sort(function (a, b) { return a.date.localeCompare(b.date) || order[a.kind] - order[b.kind]; });
+}
+function sessionMatches(s) {
+  var q = state.sessionQuery.toLowerCase();
+  return !q || (String(s['Session Name']) + ' ' + String(s.Cohort) + ' ' + String(s.Facilitator)).toLowerCase().indexOf(q) !== -1;
+}
+function sessionEvents() {
+  return (DATA.sessions || []).filter(function (s) { return s.Date && sessionMatches(s); })
+    .map(function (s) { return { kind: String(s.Requirement), date: String(s.Date).slice(0, 10), session: s }; })
+    .sort(function (a, b) { return a.date.localeCompare(b.date); });
+}
+function addMonths(key, n) {
+  var m = +key.slice(0, 4) * 12 + (+key.slice(5, 7) - 1) + n;
+  return Math.floor(m / 12) + '-' + pad(m % 12 + 1);
+}
+// Whole weeks, Monday first, covering the month.
+function monthGrid(key) {
+  var first = key + '-01', lead = (d(first).getDay() + 6) % 7;
+  var days = new Date(+key.slice(0, 4), +key.slice(5, 7), 0).getDate(), out = [];
+  for (var i = 0; i < Math.ceil((lead + days) / 7) * 7; i++) out.push(addDays(first, i - lead));
+  return out;
+}
+// Unlike the list's month arrows, the calendar also reaches months that hold
+// only training sessions.
+function calendarRange() {
+  var all = (state.page === 'cohorts' ? ALL_MONTHS : []).concat((DATA.sessions || []).map(function (s) { return ym(String(s.Date || '')); }), [ym(TODAY)])
+                      .filter(Boolean).sort();
+  return [all[0], all[all.length - 1]];
+}
+function layoutToggle() {
+  var C = calendar();
+  function b(id, label) {
+    var on = state[C.layout] === id;
+    return h('button', {
+      type: 'button', id: 'layout-' + id, class: on ? 'on' : '', 'aria-pressed': on ? 'true' : 'false', text: label,
+      onclick: function () {
+        if (state[C.layout] === id) return;
+        state[C.layout] = id; state[C.day] = null;
+        if (id === 'list' && state.page === 'cohorts' && ALL_MONTHS.indexOf(state.month) === -1) state.month = currentMonthKey();
+        syncHash(); render();
+      }
+    });
+  }
+  return h('div', { class: 'seg', role: 'group', 'aria-label': 'Choose a view' }, [b('list', 'List'), b('calendar', 'Calendar')]);
+}
+function calendarBar() {
+  var C = calendar();
+  var range = calendarRange();
+  function to(key) { state[C.month] = key; state[C.day] = null; render(); }
+  function arrow(n, id, label, glyph) {
+    var key = addMonths(state[C.month], n);
+    return h('button', { type: 'button', class: 'mo-btn cal-arrow', id: id, 'aria-label': label, title: fmtMonth(key),
+      disabled: key < range[0] || key > range[1], onclick: function () { to(key); }, text: glyph });
+  }
+  return h('div', { class: 'month-bar cal-bar' }, [
+    h('h3', { class: 'cal-month', 'aria-live': 'polite' }, [
+      MONTHS_LONG[+state[C.month].slice(5) - 1] + ' ', h('span', { class: 'yr', text: state[C.month].slice(0, 4) })]),
+    arrow(-1, 'cal-prev', 'Previous month', '‹'),
+    arrow(1, 'cal-next', 'Next month', '›'),
+    h('button', { type: 'button', class: 'chip-btn', id: 'cal-today', text: 'Today',
+      onclick: function () { state[C.month] = ym(TODAY); state[C.day] = TODAY; render(); } }),
+    h('div', { class: 'mo-spacer' }),
+    layoutToggle()
+  ]);
+}
+function eventMeta(e) {
+  return e.session ? fmtTime(e.session.Time) : plural(e.hires.length, 'employee');
+}
+function eventTitle(e) {
+  return e.session ? String(e.session['Session Name']) : CAL_KINDS[e.kind].one;
+}
+function renderCalendar(view, everything) {
+  var C = calendar();
+  var events = everything.filter(function (e) { return !state[C.kind] || e.kind === state[C.kind]; });
+  var month = events.filter(function (e) { return ym(e.date) === state[C.month]; });
+  var on = function (iso) { return events.filter(function (e) { return e.date === iso; }); };
 
-  view.appendChild(filterRow(monthHires.length + ' of ' + HIRES.length + ' employees in view'));
+  // Open on the next thing due this month; failing that, the month's first.
+  if (!state[C.day] || ym(state[C.day]) !== state[C.month]) {
+    var pick = month.filter(function (e) { return e.date >= TODAY; })[0] || month[0];
+    state[C.day] = pick ? pick.date : null;
+  }
 
+  view.appendChild(h('div', { class: 'cal-chips', role: 'group', 'aria-label': 'Show on the calendar' },
+    [''].concat(C.kinds).map(function (k) {
+      var n = everything.filter(function (e) { return ym(e.date) === state[C.month] && (!k || e.kind === k); }).length;
+      return h('button', { type: 'button', id: 'cal-kind-' + (k || 'all'), class: 'cal-chip' + (state[C.kind] === k ? ' on' : ''),
+        'aria-pressed': state[C.kind] === k ? 'true' : 'false',
+        onclick: function () { state[C.kind] = k; state[C.day] = null; render(); } },
+        [k ? h('i', { class: 'k-' + k, 'aria-hidden': 'true' }) : null, k ? CAL_KINDS[k].label : 'All', h('b', { text: String(n) })]);
+    })));
+
+  var grid = h('div', { class: 'cal-grid' });
+  ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach(function (w) {
+    grid.appendChild(h('div', { class: 'cal-dow', 'aria-hidden': 'true', text: w }));
+  });
+  monthGrid(state[C.month]).forEach(function (iso) {
+    var num = h('span', { class: 'cal-num', text: String(+iso.slice(8)) });
+    if (ym(iso) !== state[C.month]) { grid.appendChild(h('div', { class: 'cal-day out', 'aria-hidden': 'true' }, [num])); return; }
+    var list = on(iso), sel = iso === state[C.day];
+    var cls = 'cal-day' + (iso === TODAY ? ' today' : '') + (sel ? ' sel' : '') + (iso < TODAY ? ' past' : '');
+    if (!list.length) { grid.appendChild(h('div', { class: cls }, [num])); return; }
+    grid.appendChild(h('button', {
+      type: 'button', class: cls + ' has', id: 'cal-' + iso, 'aria-pressed': sel ? 'true' : 'false',
+      'aria-label': fmtLong(iso) + ': ' + list.map(function (e) { return eventTitle(e) + ', ' + eventMeta(e); }).join('; '),
+      onclick: function () { state[C.day] = iso; render(); }
+    }, [num].concat(list.slice(0, 2).map(function (e) {
+      return h('span', { class: 'cal-ev k-' + e.kind }, [
+        h('span', { class: 'm', text: eventMeta(e) }), h('span', { class: 't', text: eventTitle(e) })]);
+    }), list.length > 2 ? [h('span', { class: 'cal-more', text: '+' + (list.length - 2) + ' more' })] : [])));
+  });
+
+  view.appendChild(h('div', { class: 'cal-wrap' }, [grid, calendarPanel(state[C.day] ? on(state[C.day]) : [], events)]));
+}
+function calendarPanel(today, events) {
+  var C = calendar();
+  var kids = [];
+  if (state[C.day] && today.length) {
+    kids.push(h('h4', { text: fmtShort(state[C.day]) }));
+    today.forEach(function (e) { kids.push(e.session ? sessionPanel(e) : cohortPanel(e)); });
+  } else {
+    kids.push(h('h4', { text: state[C.day] ? fmtShort(state[C.day]) : fmtMonth(state[C.month]) }));
+    kids.push(h('p', { class: 'cal-none', text: state[C.day] ? 'Nothing is planned on this day.' : 'Nothing is planned this month.' }));
+  }
+  var next = events.filter(function (e) { return e.date >= TODAY && e.date !== state[C.day]; }).slice(0, 4);
+  if (next.length) {
+    kids.push(h('h5', { text: 'Coming up' }));
+    kids.push(h('div', { class: 'cal-next' }, next.map(function (e, i) {
+      return h('button', { type: 'button', id: 'cal-up-' + i,
+        onclick: function () { state[C.month] = ym(e.date); state[C.day] = e.date; render(); } }, [
+        h('i', { class: 'k-' + e.kind, 'aria-hidden': 'true' }), h('b', { text: fmtDay(e.date) }),
+        h('span', {}, [eventTitle(e), h('small', { text: eventMeta(e) })])]);
+    })));
+  }
+  return h('aside', { class: 'cal-panel', 'aria-label': 'Day details' }, kids);
+}
+function cohortPanel(e) {
+  var pct = groupReadiness(e.hires);
+  var flagged = e.hires.filter(function (x) { return hireFlags(x).length; }).length;
+  return h('div', { class: 'cal-card' }, [
+    h('div', { class: 'top k-' + e.kind }, [h('b', { text: String(e.hires.length) }),
+      h('span', { text: (e.hires.length === 1 ? 'employee' : 'employees') + ' joining' })]),
+    h('div', { class: 'in' }, [
+      h('div', { class: 'ti' }, [eventTitle(e), statusBadge(e.kind === 'offcycle' ? 'offcycle' : cohortStatus(e.date, NEXT_COHORT))]),
+      e.kind === 'offcycle' && e.hires[0].cohortDate
+        ? h('p', { text: 'Joins the ' + fmtDay(e.hires[0].cohortDate) + ' cohort for training.' }) : null,
+      h('div', { class: 'meter' }, [
+        h('div', { class: 'meter-track' }, [h('div', { class: 'meter-fill' + (pct === 100 ? ' done' : pct < 34 ? ' low' : ''), style: 'width:' + pct + '%' })]),
+        h('span', { class: 'meter-val', text: pct + '% ready' })]),
+      h('ul', {}, e.hires.slice(0, 4).map(function (x) {
+        return h('li', {}, [h('b', { text: x.name }), h('span', { text: x.jobTitle || x.fn || '' })]); })),
+      e.hires.length > 4 ? h('p', { text: '+' + (e.hires.length - 4) + ' more' }) : null,
+      flagged ? h('p', { class: 'flag', text: plural(flagged, 'person needs', 'people need') + ' attention' }) : null,
+      h('button', { type: 'button', class: 'cal-open', text: e.kind === 'offcycle' ? 'Open this start date' : 'Open this cohort',
+        onclick: function () { state.cohort = e.date; state.cohortKind = e.kind; state.cohortQuery = ''; state.role = null; go('cohorts', { reset: false }); } })
+    ])
+  ]);
+}
+function sessionPanel(e) {
+  var s = e.session, past = e.date < TODAY;
+  var seats = (DATA.attendance || []).filter(function (a) { return a['Session ID'] === s['Session ID']; });
+  var taken = seats.filter(function (a) { return a.Attendance === (past ? 'Attended' : 'Registered'); }).length;
+  return h('div', { class: 'cal-card' }, [
+    h('div', { class: 'top k-' + e.kind }, [h('b', { text: fmtTime(s.Time) || 'Session' }),
+      s['Duration (min)'] ? h('span', { text: s['Duration (min)'] + ' minutes' }) : null]),
+    h('div', { class: 'in' }, [
+      h('div', { class: 'ti' }, [eventTitle(e), statusBadge(past ? 'completed' : 'upcoming')]),
+      h('p', { text: [s.Requirement, s.Facilitator, 'Cohort ' + fmtDay(String(s.Cohort))].filter(Boolean).join(' · ') }),
+      seats.length ? h('p', { class: 'seats', text: taken + ' of ' + seats.length + (past ? ' attended' : ' registered') }) : null,
+      h('button', { type: 'button', class: 'cal-open', text: 'Open this session',
+        onclick: function () { state.cohort = null; state.sessionId = s['Session ID']; go('sessions', { reset: false }); } })
+    ])
+  ]);
+}
+
+function renderCohortLists(view, mains, offs) {
   // Main cohorts
   view.appendChild(h('div', { class: 'sec-title' }, [
     'Main cohorts', h('span', { class: 'rule' }), h('span', { class: 'n', text: String(mains.length) })
@@ -854,6 +1053,33 @@ function renderCohortsPage(view) {
   } else {
     view.appendChild(h('div', { class: 'card' }, [h('div', { class: 'empty', text: 'No off-cycle starts in this period.' })]));
   }
+}
+
+function renderCohortsPage(view) {
+  if (state.month === null && (!ALL_MONTHS.length || state.layout === 'calendar')) state.month = currentMonthKey();
+  var scoped = applyFilters(HIRES);
+  var monthHires = state.month === null ? scoped : hiresInMonth(state.month, scoped);
+  var mains = mainCohortsIn(monthHires);
+  var offs  = offCycleIn(monthHires);
+  var att   = attentionFor(monthHires);
+  var attTotal = att.reduce(function (a, r) { return a + r.count; }, 0);
+
+  var cal = state.layout === 'calendar';
+  view.appendChild(cal ? calendarBar() : monthBar());
+  view.appendChild(h('div', { class: 'kpi-row' }, [
+    kpi(monthHires.length, 'New employees', state.month === null ? 'Across all months' : fmtMonth(state.month)),
+    kpi(mains.length, 'Main cohorts', mains.length ? fmtDay(mains[0].date) + ' – ' + fmtDay(mains[mains.length - 1].date) : 'None scheduled'),
+    kpi(offs.reduce(function (a, o) { return a + o.hires.length; }, 0), 'Off-cycle employees',
+        offs.length ? plural(offs.length, 'separate date') : 'None'),
+    kpi(attTotal, 'Actions pending', attTotal ? 'Across ' + plural(att.length, 'category', 'categories') : 'Nothing outstanding',
+        attTotal ? 'attention' : null)
+  ]));
+
+  view.appendChild(filterRow(monthHires.length + ' of ' + HIRES.length + ' employees in view'));
+
+  // The calendar and the two lists below show the same dates, so only one is drawn.
+  if (cal) renderCalendar(view, calendarEvents(scoped));
+  else renderCohortLists(view, mains, offs);
 
   // Hires with no date at all belong to no month, so they would never appear
   // on this page. They are shown regardless of the month selection.
@@ -1487,6 +1713,16 @@ function renderSessions(view) {
         pastSeats ? attended + ' of ' + pastSeats + ' seats' : 'No past sessions')
   ]));
 
+  if (state.sessionLayout === 'calendar') {
+    if (!state.sessionMonth) state.sessionMonth = ym(TODAY);
+    var bar = calendarBar();
+    bar.classList.add('below');
+    view.appendChild(bar);
+    view.appendChild(h('div', { class: 'filters' }, [sessionSearch()]));
+    renderCalendar(view, sessionEvents());
+    return;
+  }
+
   var tabs = h('div', { class: 'month-bar', style: 'margin-top:18px' }, [
     h('button', {
       class: 'chip-btn' + (state.sessionTab === 'upcoming' ? ' on' : ''), text: 'Upcoming (' + upcoming.length + ')',
@@ -1499,7 +1735,9 @@ function renderSessions(view) {
     h('button', {
       class: 'chip-btn' + (state.sessionTab === 'all' ? ' on' : ''), text: 'All',
       onclick: function () { state.sessionTab = 'all'; render(); }
-    })
+    }),
+    h('div', { class: 'mo-spacer' }),
+    layoutToggle()
   ]);
   view.appendChild(tabs);
 
@@ -1515,21 +1753,13 @@ function renderSessions(view) {
       h('option', { value: 'Mandatory',   selected: state.sessionReq === 'Mandatory' ? true : null,   text: 'Mandatory only' }),
       h('option', { value: 'Recommended', selected: state.sessionReq === 'Recommended' ? true : null, text: 'Recommended only' })
     ]),
-    h('input', {
-      type: 'text', id: 'session-search', value: state.sessionQuery,
-      style: 'flex:1;min-width:190px;max-width:320px;padding:6px 10px;border:1px solid var(--border);border-radius:var(--r-sm)',
-      placeholder: 'Search session or cohort…', 'aria-label': 'Search sessions',
-      oninput: function (e) { state.sessionQuery = e.target.value; render(); }
-    })
+    sessionSearch()
   ]));
 
   var list = state.sessionTab === 'upcoming' ? upcoming : state.sessionTab === 'past' ? past : sessions;
   list = list.filter(function (s) {
     if (state.sessionReq && s.Requirement !== state.sessionReq) return false;
-    if (!state.sessionQuery) return true;
-    var q = state.sessionQuery.toLowerCase();
-    return (String(s['Session Name']) + ' ' + String(s.Cohort) + ' ' + String(s.Facilitator))
-             .toLowerCase().indexOf(q) !== -1;
+    return sessionMatches(s);
   });
   list = list.slice().sort(function (a, b) {
     return state.sessionTab === 'past' ? String(b.Date).localeCompare(String(a.Date))
@@ -1566,6 +1796,15 @@ function renderSessions(view) {
   if (!list.length) body.appendChild(h('div', { class: 'empty', text: 'No sessions in this tab.' }));
   card.appendChild(body);
   view.appendChild(card);
+}
+
+function sessionSearch() {
+  return h('input', {
+    type: 'text', id: 'session-search', value: state.sessionQuery,
+    style: 'flex:1;min-width:190px;max-width:320px;padding:6px 10px;border:1px solid var(--border);border-radius:var(--r-sm)',
+    placeholder: 'Search session or cohort…', 'aria-label': 'Search sessions',
+    oninput: function (e) { state.sessionQuery = e.target.value; state.sessionDay = null; render(); }
+  });
 }
 
 function renderSessionDetail(view, sessions, attendance) {
@@ -1770,7 +2009,9 @@ function syncHash() {
   if (muteHash) return;
   var parts = ['#', state.page];
   if (state.page === 'cohorts' && state.cohort) parts.push(state.cohortKind, state.cohort);
+  else if (state.page === 'cohorts' && state.layout === 'calendar') parts.push('calendar');
   if (state.page === 'sessions' && state.sessionId) parts.push(state.sessionId);
+  else if (state.page === 'sessions' && state.sessionLayout === 'calendar') parts.push('calendar');
   var next = parts.join('/').replace('#/', '#');
   if (location.hash !== next) {
     muteHash = true;
@@ -1786,12 +2027,14 @@ function readHash() {
   if (['cohorts', 'analytics', 'sessions', 'fast-track'].indexOf(page) === -1) return false;
   state.page = page;
   state.cohort = null; state.sessionId = null;
+  if (page === 'cohorts' && !p[2]) state.layout = p[1] === 'calendar' ? 'calendar' : 'list';
   if (page === 'cohorts' && p[2]) {
     state.cohortKind = p[1] === 'offcycle' ? 'offcycle' : 'main';
     state.cohort = p[2];
     state.month = ym(p[2]);
   }
-  if (page === 'sessions' && p[1]) state.sessionId = p[1];
+  if (page === 'sessions' && (!p[1] || p[1] === 'calendar')) state.sessionLayout = p[1] ? 'calendar' : 'list';
+  else if (page === 'sessions') state.sessionId = p[1];
   return true;
 }
 
@@ -1932,6 +2175,7 @@ document.addEventListener('DOMContentLoaded', init);
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { addDays, ym, fmtDay, fmtMonthShort, cohortStatus, searchMatch,
                      tally, byCountDesc, readiness, groupReadiness, opDate,
-                     trackedFor, hireFlags, attentionFor, ATTENTION_RULES, STEPS };
+                     trackedFor, hireFlags, attentionFor, ATTENTION_RULES, STEPS,
+                     monthGrid, addMonths, fmtTime };
 }
 })();

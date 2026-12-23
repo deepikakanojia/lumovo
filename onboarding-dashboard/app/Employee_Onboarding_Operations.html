@@ -270,6 +270,63 @@ a:hover{text-decoration:underline}
 .chip-btn:hover{background:var(--surface-2)}
 .chip-btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
 
+/* List / Calendar switch */
+.seg{display:inline-flex;padding:3px;border-radius:22px;background:var(--surface-2);border:1px solid var(--hairline)}
+.seg button{padding:7px 16px;border-radius:20px;font-size:13px;font-weight:600;color:var(--ink-3);min-height:34px}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--surface);color:var(--accent-600);box-shadow:var(--shadow-lift)}
+
+/* Calendar view. One colour per kind; the words always say it too. */
+.k-main{--k1:#1D4ED8;--k2:#3B82F6}
+.k-session,.k-Mandatory{--k1:#0E7490;--k2:#0891B2}
+.k-Recommended{--k1:#475569;--k2:#7C8CA3}
+.k-offcycle{--k1:#A5511F;--k2:#C2703D}
+.cal-month{font-size:26px;font-weight:680;letter-spacing:-.8px;line-height:1.1;margin-right:6px}
+.cal-month .yr{color:var(--ink-3);font-weight:550}
+.cal-bar.below{margin-top:22px}
+.cal-card p.seats{color:var(--ink);font-weight:600}
+.cal-arrow{width:36px;height:36px;padding:0;font-size:18px;line-height:1}
+.cal-bar .chip-btn{min-height:36px;padding-inline:14px}
+.cal-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}
+.cal-chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 14px;border-radius:20px;border:1px solid var(--hairline);background:var(--surface);font-size:13px;font-weight:560;color:var(--ink-2)}
+.cal-chip b{font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.cal-chip:hover{border-color:var(--accent-100);background:var(--accent-050)}
+.cal-chip.on{background:var(--ink);border-color:var(--ink);color:#fff}.cal-chip.on b{color:#CBD5E1}
+.cal-chip i,.cal-next i{width:9px;height:9px;border-radius:50%;background:var(--k2);flex:none}
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.cal-dow{font-size:12px;font-weight:560;color:var(--ink-3);padding:0 4px}
+.cal-day{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-height:112px;padding:8px;border-radius:12px;background:var(--surface);border:1px solid var(--hairline);text-align:left}
+.cal-day.out{background:none;border-style:dashed}.cal-day.out .cal-num{color:#94A3B8;font-weight:500}
+.cal-num{font-size:13px;font-weight:650;min-width:24px;height:24px;display:inline-grid;place-items:center;align-self:flex-start;font-variant-numeric:tabular-nums}
+.cal-day.today .cal-num{background:var(--accent);color:#fff;border-radius:12px}
+.cal-day.has{cursor:pointer;transition:border-color .12s,box-shadow .12s}
+.cal-day.has:hover{border-color:var(--accent);box-shadow:var(--shadow-lift)}
+.cal-day.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.cal-ev{display:block;border-radius:8px;background:var(--surface-2);overflow:hidden;padding:0 7px 6px;color:var(--ink)}
+.cal-ev::before{content:"";display:block;height:9px;margin:0 -7px 5px;background:linear-gradient(95deg,var(--k1),var(--k2))}
+.cal-ev .m{display:block;font-size:11px;color:var(--ink-3)}
+.cal-ev .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;font-weight:600;line-height:1.3}
+.cal-day.past .cal-ev::before{opacity:.5}
+.cal-more{font-size:11px;color:var(--ink-3);padding-left:4px}
+.cal-panel{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:18px;margin-top:22px}
+.cal-panel h4{font-size:17px;font-weight:660;letter-spacing:-.3px;margin-bottom:12px}
+.cal-panel h5{font-size:13px;font-weight:650;margin:20px 0 6px}
+.cal-none{font-size:13px;color:var(--ink-3)}
+.cal-card{border:1px solid var(--hairline);border-radius:12px;overflow:hidden}.cal-card+.cal-card{margin-top:12px}
+.cal-card .top{display:flex;align-items:baseline;gap:8px;padding:14px;color:#fff;background:linear-gradient(95deg,var(--k1) 40%,var(--k2))}
+.cal-card .top b{font-size:24px;font-weight:680;letter-spacing:-.6px;line-height:1}.cal-card .top span{font-size:13px;font-weight:560}
+.cal-card .in{padding:14px;display:grid;gap:10px}
+.cal-card .ti{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:14px;font-weight:640}
+.cal-card p{font-size:12.5px;color:var(--ink-3);margin:0}.cal-card p.flag{color:#96241f;font-weight:600}
+.cal-card ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.cal-card li b{display:block;font-size:13px;font-weight:600}.cal-card li span{font-size:12px;color:var(--ink-3)}
+.cal-open{min-height:40px;border-radius:20px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;text-align:center}
+.cal-open:hover{background:var(--accent-600)}
+.cal-next button{display:grid;grid-template-columns:9px 48px 1fr;gap:9px;align-items:baseline;width:100%;text-align:left;padding:9px 6px;border-top:1px solid var(--hairline);font-size:13px}
+.cal-next button:first-child{border-top:0}.cal-next button:hover{background:var(--accent-050)}
+.cal-next b{font-weight:600;white-space:nowrap}.cal-next small{display:block;font-size:12px;color:var(--ink-3)}
+
 /* Filter row — one row, above the content it scopes */
 .filters{
   display:flex;gap:8px;flex-wrap:wrap;align-items:center;
@@ -551,6 +608,15 @@ a:hover{text-decoration:underline}
   .sess-row{grid-template-columns:88px minmax(150px,1fr) 100px 104px 86px;gap:12px}
   .sess-row .s-cohort{display:none}
 }
+@media (max-width:1080px){.cal-wrap{grid-template-columns:1fr}.cal-panel{margin-top:0}}
+@media (max-width:640px){
+  /* Phones: the day shows its number and coloured dots; the panel below has the words. */
+  .cal-grid{gap:4px}.cal-dow{text-align:center;padding:0}
+  .cal-day{min-height:52px;padding:4px 2px;align-items:center;gap:3px;border-radius:10px;flex-flow:row wrap;justify-content:center;align-content:flex-start}
+  .cal-num{flex:0 0 100%;min-width:0;align-self:auto}.cal-day.today .cal-num{flex-basis:26px;margin-inline:8px}
+  .cal-ev{width:8px;height:8px;padding:0;border-radius:50%;background:var(--k2)}.cal-ev *,.cal-ev::before,.cal-more{display:none}
+  .cal-month{flex:1 0 100%}.seg button,.cal-chip{min-height:40px}.cal-arrow{width:44px;height:44px}.cal-bar .chip-btn{min-height:44px}
+}
 @media (max-width:860px){
   .sidebar{width:86vw;max-width:300px}
   .content{padding:18px 16px 56px}
@@ -614,6 +680,6 @@ a:hover{text-decoration:underline}
 </div>
 <div id="tip" role="status" aria-live="polite"></div>
 <script src="operations_data.js"></script>
-<script src="operations_dashboard.js"></script>
+<script src="operations_dashboard.js?v=20261224b"></script>
 </body>
 </html>
