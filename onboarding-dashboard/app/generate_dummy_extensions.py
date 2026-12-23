@@ -144,14 +144,19 @@ for cohort, n in ARCHIVE_PLAN:
 def as_date(v):
     return dt.date.fromisoformat(v[:10]) if v else None
 
-everyone = [{"first": r[4], "last": r[5], "email": r[9],
+everyone = [{"first": r[4], "last": r[5], "email": r[9], "title": r[10],
              "start": r[6].date(), "cohort": r[7].date()} for r in archive_rows]
+no_email = []      # joining, but IT has not created their work address yet
 for x in tracker:
     start  = as_date(x["startDate"])
     cohort = as_date(x["cohortDate"]) or start
     if x["workEmail"] and start and cohort:
         everyone.append({"first": x["first"], "last": x["last"],
-                         "email": x["workEmail"], "start": start, "cohort": cohort})
+                         "email": x["workEmail"], "title": x["jobTitle"] or "",
+                         "start": start, "cohort": cohort})
+    elif start and cohort:
+        no_email.append({"first": x["first"], "last": x["last"], "email": "",
+                         "title": x["jobTitle"] or "", "start": start, "cohort": cohort})
 
 # ------------------------------------------------------------ Pilot pilot rows
 # Mirrors the live getPilotNames_(), which is a flat name list the dashboard
@@ -174,13 +179,26 @@ for i, p in enumerate(pilot_members):
 # ------------------------------------------------------ mandatory session rows
 # offset = days after the cohort start date.
 CATALOGUE = [
-    ("ONB-D1",  "Day 1 — Virtual Orientation",  0,  90, "Mandatory",   "Facilitator A"),
-    ("ONB-D2",  "Day 2 — How We Work",          1,  60, "Mandatory",   "Facilitator B"),
-    ("ONB-BEN", "Benefits & Total Rewards",          2,  45, "Mandatory",   "Facilitator C"),
-    ("ONB-SEC", "Security & Data Essentials",        3,  45, "Mandatory",   "Facilitator D"),
-    ("ONB-PRD", "Product Foundations",               7,  60, "Recommended", "Facilitator E"),
-    ("ONB-MGR", "Manager Essentials",               10,  90, "Recommended", "Facilitator B"),
+    ("ONB-D1",  "Day 1 — Virtual Orientation",  0,  90, "Mandatory",   "Helena Marsh"),
+    ("ONB-D2",  "Day 2 — How We Work",          1,  60, "Mandatory",   "Tobias Reyes"),
+    ("ONB-BEN", "Benefits & Total Rewards",          2,  45, "Mandatory",   "Nadia Okoro"),
+    ("ONB-SEC", "Security & Data Essentials",        3,  45, "Mandatory",   "Samuel Whitcombe"),
+    ("ONB-PRD", "Product Foundations",               7,  60, "Recommended", "Grace Lindholm"),
+    ("ONB-MGR", "Manager Essentials",               10,  90, "Recommended", "Tobias Reyes"),
 ]
+
+# Not everyone needs every session. (session code, words in the job title, reason)
+NOT_REQUIRED = [
+    ("ONB-BEN", ("Intern",), "Interns have their own benefits session"),
+    ("ONB-MGR", ("Intern",), "Interns do not manage a team"),
+    ("ONB-SEC", ("Security",), "Takes the advanced security course instead"),
+    ("ONB-PRD", ("Product Manager", "Product Designer"), "Learns this inside the product team"),
+]
+def not_required(code, title):
+    for c, words, reason in NOT_REQUIRED:
+        if c == code and any(w in title for w in words):
+            return reason
+    return ""
 
 cohorts = {}
 for p in everyone:
@@ -196,7 +214,7 @@ for cdate in sorted(cohorts):
         session_rows.append([
             sid, name, cdate.strftime("%Y-%m-%d"), sdate.strftime("%Y-%m-%d"),
             "09:00" if offset % 2 == 0 else "14:00", mins, requirement, fac,
-            len(members), "Past" if past else "Upcoming",
+            sum(1 for p in members if not not_required(code, p["title"])), "Past" if past else "Upcoming",
             "https://meet.example.com/session-" + sid.lower(),
         ])
         for p in members:
@@ -205,8 +223,16 @@ for cdate in sorted(cohorts):
                 status = "Attended" if r < 0.84 else ("Excused" if r < 0.93 else "Absent")
             else:
                 status = "Registered" if random.random() < 0.8 else "Not registered"
+            reason = not_required(code, p["title"])
             attendance_rows.append([sid, name, cdate.strftime("%Y-%m-%d"), p["email"],
-                                    "%s %s" % (p["first"], p["last"]), status])
+                                    "%s %s" % (p["first"], p["last"]),
+                                    "Not required" if reason else status, reason])
+        # Nobody can be invited without an address, so say so instead of leaving them out.
+        for p in (x for x in no_email if x["cohort"] == cdate):
+            reason = not_required(code, p["title"])
+            attendance_rows.append([sid, name, cdate.strftime("%Y-%m-%d"), "",
+                                    "%s %s" % (p["first"], p["last"]),
+                                    "Not required" if reason else "Waiting for work email", reason])
 
 # ------------------------------------------------------------------ write out
 wb = Workbook()
@@ -237,8 +263,8 @@ sheet("Mandatory Sessions",
        "Requirement","Facilitator","Invited","Status","Join Link"],
       session_rows, [22,32,14,12,8,14,14,16,10,11,44])
 sheet("Session Attendance",
-      ["Session ID","Session Name","Cohort","Work Email","Attendee","Attendance"],
-      attendance_rows, [22,32,14,34,24,16])
+      ["Session ID","Session Name","Cohort","Work Email","Attendee","Attendance","Reason"],
+      attendance_rows, [22,32,14,34,24,22,42])
 
 wb.save(OUT)
 print("vocabulary from tracker: %d depts, %d managers, %d recruiters, %d HRBPs, %d locations"

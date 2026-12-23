@@ -273,9 +273,10 @@ var state = {
   month: null,            // 'YYYY-MM', or null for "all months"
   cohort: null,           // selected cohort/off-cycle date
   cohortKind: 'main',
-  layout: 'list',         // cohort page layout: 'list' or 'calendar'
+  layout: 'calendar',     // cohort page layout: 'calendar' (the default) or 'list'
   calDay: null,           // selected day in the calendar
-  calKind: '',            // calendar colour chip: '', 'main', 'offcycle' or 'session'
+  calKind: '',            // calendar colour chip: '', 'main' or 'offcycle'
+  calPerson: null,        // person opened in the side panel; null = the first, '' = none
   query: '',              // global search
   cohortQuery: '',        // search inside a cohort
   role: null,             // role chip inside a cohort
@@ -284,7 +285,7 @@ var state = {
   sessionReq: '',
   attentionRule: null,
   sessionQuery: '',
-  sessionLayout: 'list',  // sessions page layout, month and selected day
+  sessionLayout: 'calendar',  // sessions page layout, then its month and selected day
   sessionMonth: null,
   sessionDay: null,
   sessionCohort: '',      // cohort date the sessions page is narrowed to, or '' for all
@@ -800,21 +801,20 @@ function cohortRow(entry, kind) {
 }
 
 /* ---------------------------------------------------------- calendar view */
-// The same cohorts and off-cycle starts as the list, plus the training
-// sessions, laid out by day. Nothing here is stored: it is all read from HIRES
-// and DATA.sessions on every render, so list and calendar cannot disagree.
+// Cohorts page: who joins on which day. Sessions page: which training runs, when,
+// with which trainer and for which cohort. Nothing here is stored: it is read from
+// HIRES and DATA.sessions on every render, so list and calendar cannot disagree.
 
 var CAL_KINDS = {
   main:     { label: 'Main cohorts',      one: 'Main cohort' },
   offcycle: { label: 'Off-cycle starts',  one: 'Off-cycle start' },
-  session:  { label: 'Training sessions', one: 'Training session' },
   Mandatory:   { label: 'Mandatory' },
   Recommended: { label: 'Recommended' }
 };
 // Two pages share this calendar. Each entry names the state fields it uses.
 var CALENDARS = {
   cohorts:  { layout: 'layout',        month: 'month',        day: 'calDay',     kind: 'calKind',
-              kinds: ['main', 'offcycle', 'session'] },
+              kinds: ['main', 'offcycle'] },
   sessions: { layout: 'sessionLayout', month: 'sessionMonth', day: 'sessionDay', kind: 'sessionReq',
               kinds: ['main', 'offcycle', 'Mandatory', 'Recommended'] }
 };
@@ -829,18 +829,6 @@ function calendarJoins(scoped) {
   mainCohortsIn(scoped).forEach(function (c) { out.push({ kind: 'main', date: c.date, hires: c.hires }); });
   offCycleIn(scoped).forEach(function (c) { if (c.date) out.push({ kind: 'offcycle', date: c.date, hires: c.hires }); });
   return out;
-}
-function calendarEvents(scoped) {
-  var out = calendarJoins(scoped);
-  // Sessions belong to a cohort, not a person: with a filter on, keep only the
-  // sessions of cohorts that still have someone in view.
-  var inView = activeFilterCount() ? uniq(scoped.map(function (x) { return x.cohortDate; })) : null;
-  (DATA.sessions || []).forEach(function (s) {
-    if (!s.Date || (inView && inView.indexOf(String(s.Cohort)) === -1)) return;
-    out.push({ kind: 'session', date: String(s.Date).slice(0, 10), session: s });
-  });
-  var order = { main: 0, offcycle: 1, session: 2 };
-  return out.sort(function (a, b) { return a.date.localeCompare(b.date) || order[a.kind] - order[b.kind]; });
 }
 function sessionMatches(s) {
   var q = state.sessionQuery.toLowerCase();
@@ -911,7 +899,8 @@ function monthGrid(key) {
 // Unlike the list's month arrows, the calendar also reaches months that hold
 // only training sessions.
 function calendarRange() {
-  var all = (state.page === 'cohorts' ? ALL_MONTHS : []).concat((DATA.sessions || []).map(function (s) { return ym(String(s.Date || '')); }), [ym(TODAY)])
+  var all = (state.page === 'cohorts' ? ALL_MONTHS
+    : (DATA.sessions || []).map(function (s) { return ym(String(s.Date || '')); })).concat([ym(TODAY)])
                       .filter(Boolean).sort();
   return [all[0], all[all.length - 1]];
 }
@@ -991,10 +980,14 @@ function renderCalendar(view, everything) {
     grid.appendChild(h('button', {
       type: 'button', class: cls + ' has', id: 'cal-' + iso, 'aria-pressed': sel ? 'true' : 'false',
       'aria-label': fmtLong(iso) + ': ' + list.map(function (e) { return eventTitle(e) + ', ' + eventMeta(e); }).join('; '),
-      onclick: function () { state[C.day] = iso; render(); }
+      onclick: function () { state[C.day] = iso; state.calPerson = null; render(); }
     }, [num].concat(list.slice(0, 2).map(function (e) {
+      if (!e.session) return h('span', { class: 'cal-ev k-' + e.kind }, [
+        h('span', { class: 't', text: e.hires.length + (iso < TODAY ? ' joined' : ' joining') })
+      ]);
       return h('span', { class: 'cal-ev k-' + e.kind }, [
-        h('span', { class: 'm', text: eventMeta(e) }), h('span', { class: 't', text: eventTitle(e) })]);
+        h('span', { class: 't', text: eventTitle(e) }),
+        h('span', { class: 'm', text: iso < TODAY ? 'Done' : eventMeta(e) })]);
     }), list.length > 2 ? [h('span', { class: 'cal-more', text: '+' + (list.length - 2) + ' more' })] : [])));
   });
 
@@ -1016,19 +1009,51 @@ function calendarPanel(today, events) {
     kids.push(h('h5', { text: 'Coming up' }));
     kids.push(h('div', { class: 'cal-next' }, next.map(function (e, i) {
       return h('button', { type: 'button', id: 'cal-up-' + i,
-        onclick: function () { state[C.month] = ym(e.date); state[C.day] = e.date; render(); } }, [
+        onclick: function () { state[C.month] = ym(e.date); state[C.day] = e.date; state.calPerson = null; render(); } }, [
         h('i', { class: 'k-' + e.kind, 'aria-hidden': 'true' }), h('b', { text: fmtDay(e.date) }),
-        h('span', {}, [eventTitle(e), h('small', { text: eventMeta(e) })])]);
+        h('span', {}, [eventTitle(e), h('small', { text: e.session ? eventMeta(e) + ' · ' + String(e.session.Facilitator || '')
+          : plural(e.hires.length, 'person', 'people') + ' joining' })])]);
     })));
   }
   return h('aside', { class: 'cal-panel', 'aria-label': 'Day details' }, kids);
 }
+function byName(list) { return list.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }); }
+function dayGap(iso) { return Math.round((d(iso) - d(TODAY)) / 864e5); }
+// One person in the side panel: a row that opens to the details people ask for most.
+function personRow(x, open) {
+  var flags = hireFlags(x), gap = dayGap(opDate(x)), id = 'who-' + slugId(x.id);
+  function row(k, v, cls) { return h('div', { class: cls || '' }, [h('dt', { text: k }), h('dd', { text: v })]); }
+  return h('li', { class: open ? 'open' : '' }, [
+    h('button', { type: 'button', id: id, 'aria-expanded': open ? 'true' : 'false',
+      onclick: function () { state.calPerson = open ? '' : x.id; render(); } }, [
+      h('span', { class: 'avatar', 'aria-hidden': 'true', text: initials(x) }),
+      h('span', { class: 'nm' }, [h('b', { text: x.name }), h('small', { text: x.jobTitle || 'Role not recorded' })]),
+      flags.length ? h('span', { class: 'fl', text: plural(flags.length, 'flag') }) : h('span', { class: 'ok', text: 'On track' })
+    ]),
+    open ? h('dl', {}, [
+      row('Status', gap > 0 ? 'Joins in ' + plural(gap, 'day') : gap === 0 ? 'Joins today' : 'Joined ' + fmtDay(opDate(x)), gap > 0 ? '' : 'good'),
+      row('Recruiter', x.recruiter || 'Not listed'),
+      row('Hiring manager', x.managerName || 'Not listed'),
+      row('Manager told', x.managerEmailSent ? 'Yes' : 'Not yet', x.managerEmailSent ? 'good' : 'todo'),
+      row('HRBP', x.hrbp || 'Not assigned'),
+      row('IT setup', x.oktaActivated ? 'Ready' : hasStarted(x) ? 'Late: not set up' : 'Not due yet', x.oktaActivated ? 'good' : hasStarted(x) ? 'bad' : ''),
+      row('Laptop', x.deviceShipDate ? (x.deviceShipDate.slice(0, 10) <= TODAY ? 'Shipped ' : 'Ships ') + fmtDay(x.deviceShipDate) : 'Not shipped yet', x.deviceShipDate ? 'good' : 'todo'),
+      row('Welcome kit', x.kitOrdered ? 'Ordered' : 'Not ordered', x.kitOrdered ? 'good' : 'todo'),
+      row('Team', x.fn || 'Not specified'),
+      row('Location', x.location || 'Missing'),
+      row('Work email', x.workEmail || 'Not created yet', x.workEmail ? '' : 'todo'),
+      flags.length ? h('div', { class: 'need' }, [h('dt', { text: 'Needs attention' }),
+        h('dd', {}, [h('ul', {}, flags.map(function (f) { return h('li', { text: f.title }); }))])]) : null
+    ]) : null
+  ]);
+}
+function slugId(v) { return String(v).replace(/[^a-z0-9]+/gi, '-'); }
 function cohortPanel(e) {
   var pct = groupReadiness(e.hires);
   var flagged = e.hires.filter(function (x) { return hireFlags(x).length; }).length;
   return h('div', { class: 'cal-card' }, [
     h('div', { class: 'top k-' + e.kind }, [h('b', { text: String(e.hires.length) }),
-      h('span', { text: (e.hires.length === 1 ? 'employee' : 'employees') + ' joining' })]),
+      h('span', { text: (e.hires.length === 1 ? 'employee' : 'employees') + (e.date < TODAY ? ' joined' : ' joining') })]),
     h('div', { class: 'in' }, [
       h('div', { class: 'ti' }, [eventTitle(e), statusBadge(e.kind === 'offcycle' ? 'offcycle' : cohortStatus(e.date, NEXT_COHORT))]),
       e.kind === 'offcycle' && e.hires[0].cohortDate
@@ -1036,26 +1061,64 @@ function cohortPanel(e) {
       h('div', { class: 'meter' }, [
         h('div', { class: 'meter-track' }, [h('div', { class: 'meter-fill' + (pct === 100 ? ' done' : pct < 34 ? ' low' : ''), style: 'width:' + pct + '%' })]),
         h('span', { class: 'meter-val', text: pct + '% ready' })]),
-      h('ul', {}, e.hires.slice(0, 4).map(function (x) {
-        return h('li', {}, [h('b', { text: x.name }), h('span', { text: x.jobTitle || x.fn || '' })]); })),
-      e.hires.length > 4 ? h('p', { text: '+' + (e.hires.length - 4) + ' more' }) : null,
+      state.page === 'cohorts'
+        ? h('ul', { class: 'who' }, byName(e.hires).map(function (x, i) {
+            return personRow(x, state.calPerson === null ? i === 0 : state.calPerson === x.id); }))
+        : h('ul', {}, byName(e.hires).slice(0, 4).map(function (x) {
+            return h('li', {}, [h('b', { text: x.name }), h('span', { text: x.jobTitle || x.fn || '' })]); })),
+      state.page !== 'cohorts' && e.hires.length > 4 ? h('p', { text: '+' + (e.hires.length - 4) + ' more' }) : null,
       flagged ? h('p', { class: 'flag', text: plural(flagged, 'person needs', 'people need') + ' attention' }) : null,
-      h('button', { type: 'button', class: 'cal-open', text: e.kind === 'offcycle' ? 'Open this start date' : 'Open this cohort',
+      h('button', { type: 'button', class: 'cal-open', text: 'Open full details',
         onclick: function () { state.cohort = e.date; state.cohortKind = e.kind; state.cohortQuery = ''; state.role = null; go('cohorts', { reset: false }); } })
     ])
   ]);
 }
+// Who a session is for. Everyone in the cohort is listed once: people who need
+// to attend, and people who do not, with the reason. A hire is matched to the
+// attendance sheet by work email, or by name while they have no address yet.
+function audience(s) {
+  var rows = (DATA.attendance || []).filter(function (a) { return a['Session ID'] === s['Session ID']; });
+  var used = [];
+  var people = HIRES.filter(function (x) { return x.cohortDate === String(s.Cohort); }).map(function (x) {
+    var mail = (x.workEmail || '').toLowerCase();
+    var a = rows.filter(function (r) {
+      var m = String(r['Work Email'] || '').toLowerCase();
+      return m ? m === mail : String(r.Attendee) === x.name;
+    })[0];
+    if (a) used.push(a);
+    return { name: x.name, email: x.workEmail || '', role: x.jobTitle || '', hire: x,
+             status: a ? String(a.Attendance) : 'No record', reason: a ? String(a.Reason || '') : '' };
+  });
+  // Anyone in the attendance sheet who is not in the cohort is still shown.
+  rows.forEach(function (r) {
+    if (used.indexOf(r) === -1) people.push({ name: String(r.Attendee), email: String(r['Work Email'] || ''), role: '', hire: null,
+                                              status: String(r.Attendance), reason: String(r.Reason || '') });
+  });
+  var past = String(s.Date) < TODAY;
+  var need = people.filter(function (x) { return x.status !== 'Not required'; });
+  var count = function (st) { return need.filter(function (x) { return x.status === st; }).length; };
+  return { past: past, all: people, need: need, skip: people.filter(function (x) { return x.status === 'Not required'; }),
+           done: count(past ? 'Attended' : 'Registered'), waiting: count('Waiting for work email'), count: count };
+}
 function sessionPanel(e) {
   var s = e.session, past = e.date < TODAY;
-  var seats = (DATA.attendance || []).filter(function (a) { return a['Session ID'] === s['Session ID']; });
-  var taken = seats.filter(function (a) { return a.Attendance === (past ? 'Attended' : 'Registered'); }).length;
+  var who = audience(s);
   return h('div', { class: 'cal-card' }, [
     h('div', { class: 'top k-' + e.kind }, [h('b', { text: fmtTime(s.Time) || 'Session' }),
       s['Duration (min)'] ? h('span', { text: s['Duration (min)'] + ' minutes' }) : null]),
     h('div', { class: 'in' }, [
       h('div', { class: 'ti' }, [eventTitle(e), statusBadge(past ? 'completed' : 'upcoming')]),
-      h('p', { text: [s.Requirement, s.Facilitator, 'Cohort ' + fmtDay(String(s.Cohort))].filter(Boolean).join(' · ') }),
-      seats.length ? h('p', { class: 'seats', text: taken + ' of ' + seats.length + (past ? ' attended' : ' registered') }) : null,
+      h('dl', { class: 'facts' }, [['Trainer', s.Facilitator || 'No trainer yet'], ['Cohort', 'Joined ' + fmtDay(String(s.Cohort))], ['Type', s.Requirement]].map(function (r) {
+        if (r[0] === 'Cohort' && String(s.Cohort) > TODAY) r[1] = 'Joins ' + fmtDay(String(s.Cohort));
+        return h('div', {}, [h('dt', { text: r[0] }), h('dd', { text: String(r[1]) })]); })),
+      who.all.length ? h('p', { class: 'seats', text: who.need.length + ' of ' + who.all.length + ' need to attend' }) : null,
+      who.need.length ? h('div', { class: 'meter' }, [
+        h('div', { class: 'meter-track' }, [h('div', { class: 'meter-fill', style: 'width:' + Math.round(who.done / who.need.length * 100) + '%' })]),
+        h('span', { class: 'meter-val', text: who.done + ' of ' + who.need.length + (past ? ' attended' : ' registered') })]) : null,
+      who.waiting ? h('p', { class: 'flag', text: plural(who.waiting, 'person is', 'people are') + ' waiting for a work email' }) : null,
+      who.skip.length ? h('details', { class: 'skip' }, [
+        h('summary', { text: plural(who.skip.length, 'person does', 'people do') + ' not need to attend' }),
+        h('ul', {}, who.skip.map(function (x) { return h('li', {}, [h('b', { text: x.name }), h('span', { text: x.reason })]); }))]) : null,
       h('button', { type: 'button', class: 'cal-open', text: 'Open this session',
         onclick: function () { state.cohort = null; state.sessionId = s['Session ID']; go('sessions', { reset: false }); } })
     ])
@@ -1130,7 +1193,7 @@ function renderCohortsPage(view) {
   view.appendChild(filterRow(monthHires.length + ' of ' + HIRES.length + ' employees in view'));
 
   // The calendar and the two lists below show the same dates, so only one is drawn.
-  if (cal) renderCalendar(view, calendarEvents(scoped));
+  if (cal) renderCalendar(view, calendarJoins(scoped));
   else renderCohortLists(view, mains, offs);
 
   // Hires with no date at all belong to no month, so they would never appear
@@ -1764,7 +1827,7 @@ function renderSessions(view) {
   var attended = attendance.filter(function (a) { return a.Attendance === 'Attended'; }).length;
   var pastSeats = attendance.filter(function (a) {
     var s = sessions.filter(function (x) { return x['Session ID'] === a['Session ID']; })[0];
-    return s && String(s.Date) < TODAY;
+    return s && String(s.Date) < TODAY && a.Attendance !== 'Not required';
   }).length;
 
   view.appendChild(h('div', { class: 'kpi-row' }, [
@@ -1836,10 +1899,7 @@ function renderSessions(view) {
   ]);
   var body = h('div', {});
   list.forEach(function (s) {
-    var att = attendance.filter(function (a) { return a['Session ID'] === s['Session ID']; });
-    var isPast = String(s.Date) < TODAY;
-    var ok = att.filter(function (a) { return a.Attendance === 'Attended'; }).length;
-    var reg = att.filter(function (a) { return a.Attendance === 'Registered'; }).length;
+    var who = audience(s), isPast = who.past;
     body.appendChild(h('button', {
       class: 'sess-row',
       onclick: function () { state.sessionId = s['Session ID']; render(); }
@@ -1850,8 +1910,10 @@ function renderSessions(view) {
                     h('div', { class: 'sf', text: String(s.Facilitator || '') + ' · ' + String(s['Duration (min)'] || '') + ' min' })]),
       h('div', { class: 's-hide' }, [h('span', { class: 'tag' + (s.Requirement === 'Mandatory' ? ' warn' : ''), text: String(s.Requirement) })]),
       h('div', { class: 's-hide s-cohort muted', style: 'font-size:12px', text: 'Cohort ' + fmtDay(String(s.Cohort)) }),
-      h('div', { class: 's-hide muted', style: 'font-size:12px',
-                 text: isPast ? ok + ' / ' + att.length + ' attended' : reg + ' / ' + att.length + ' registered' }),
+      h('div', { class: 's-hide muted', style: 'font-size:12px' }, [
+        who.done + ' / ' + who.need.length + (isPast ? ' attended' : ' registered'),
+        who.skip.length ? h('small', { class: 'sk', text: who.skip.length + ' not required' }) : null,
+        who.waiting ? h('small', { class: 'sk', text: who.waiting + ' waiting for email' }) : null]),
       h('div', {}, [statusBadge(isPast ? 'completed' : 'upcoming')])
     ]));
   });
@@ -1872,45 +1934,24 @@ function sessionSearch() {
 function renderSessionDetail(view, sessions, attendance) {
   var s = sessions.filter(function (x) { return x['Session ID'] === state.sessionId; })[0];
   if (!s) { state.sessionId = null; return renderSessions(view); }
-  // Derive the audience from cohort membership — the same hire array every
-  // other page uses — then join the attendance sheet onto it. Reading the
-  // attendance sheet alone would hide any hire that has no row in it.
-  var rows = attendance.filter(function (a) { return a['Session ID'] === state.sessionId; });
-  var byEmail = {};
-  rows.forEach(function (a) { byEmail[String(a['Work Email']).toLowerCase()] = a; });
-  var cohortHires = HIRES.filter(function (x) { return x.cohortDate === String(s.Cohort); });
-  var att = cohortHires.map(function (x) {
-    var a = byEmail[(x.workEmail || '').toLowerCase()];
-    return { Attendee: x.name, 'Work Email': x.workEmail,
-             Attendance: a ? String(a.Attendance) : 'No record', hire: x };
-  });
-  // Anyone in the attendance sheet who is not in the cohort is still shown.
-  rows.forEach(function (a) {
-    var e = String(a['Work Email']).toLowerCase();
-    if (!cohortHires.some(function (x) { return (x.workEmail || '').toLowerCase() === e; })) {
-      att.push({ Attendee: String(a.Attendee), 'Work Email': String(a['Work Email']),
-                 Attendance: String(a.Attendance), hire: null });
-    }
-  });
-  var isPast = String(s.Date) < TODAY;
-  var counts = tally(att, function (a) { return String(a.Attendance); });
+  var who = audience(s), isPast = who.past;
 
   view.appendChild(h('button', {
     class: 'chip-btn', style: 'margin-bottom:16px',
     onclick: function () { state.sessionId = null; syncHash(); render(); }
   }, ['‹ Back to sessions']));
 
-  // The attendance sheet carries five states. Excused used to be counted in
-  // "Invited" and nowhere else, so the KPI row did not add up.
-  var okN   = isPast ? (counts.Attended || 0) : (counts.Registered || 0);
-  var badN  = isPast ? (counts.Absent || 0)   : (counts['Not registered'] || 0);
-  var exN   = counts.Excused || 0;
-  var other = att.length - okN - badN - exN;
+  // Need to attend = the three boxes after it, plus anything with no record.
+  var bad = who.count(isPast ? 'Absent' : 'Not registered');
+  var third = isPast ? who.count('Excused') : who.waiting;
+  var other = who.need.length - who.done - bad - third;
   view.appendChild(h('div', { class: 'kpi-row' }, [
-    kpi(att.length, 'Invited', String(s['Session Name'])),
-    kpi(okN, isPast ? 'Attended' : 'Registered', fmtLong(String(s.Date))),
-    kpi(badN, isPast ? 'Absent' : 'Not registered', 'Needs follow-up', badN ? 'attention' : null),
-    kpi(exN, 'Excused', other ? other + ' other / no record' : 'Approved absence')
+    kpi(who.need.length, 'Need to attend', 'Out of ' + plural(who.all.length, 'person', 'people') + ' in this cohort', 'accent'),
+    kpi(who.done, isPast ? 'Attended' : 'Registered', fmtLong(String(s.Date))),
+    kpi(bad, isPast ? 'Absent' : 'Not registered', bad ? 'Needs follow-up' : 'Nobody to follow up', bad ? 'attention' : null),
+    kpi(third, isPast ? 'Excused' : 'Waiting for work email', other ? other + ' with no record'
+      : isPast ? 'Approved absence' : third ? 'Cannot be invited yet' : 'Everyone can be invited'),
+    kpi(who.skip.length, 'Do not need to attend', who.skip.length ? 'Reasons are listed below' : 'Everyone needs this session')
   ]));
   view.appendChild(h('p', { class: 'muted', style: 'font-size:11.5px;margin:8px 0 0',
     text: String(s.Requirement) + ' · ' + String(s.Facilitator || 'No facilitator recorded') +
@@ -1924,22 +1965,26 @@ function renderSessionDetail(view, sessions, attendance) {
                                        style: 'font-size:12px', text: 'Join link ↗' }) : null
   ]));
 
-  view.appendChild(h('section', { class: 'card' }, [
-    h('div', { class: 'card-h' }, [h('h3', { text: 'Who needs to attend' }),
-      h('span', { class: 'sub', text: 'Cohort ' + fmtLong(String(s.Cohort)) })]),
-    h('div', { class: 'card-b' }, [h('table', { class: 'dtable' }, [
-      h('thead', {}, [h('tr', {}, [h('th', { text: 'Attendee' }), h('th', { text: 'Work email' }), h('th', { text: 'Status' })])]),
-      h('tbody', {}, att.map(function (a) {
-        var good = a.Attendance === 'Attended' || a.Attendance === 'Registered';
-        return h('tr', {}, [
-          h('td', { text: String(a.Attendee) + (a.hire ? '' : ' (not in cohort)') }),
-          h('td', { text: String(a['Work Email'] || '—') }),
-          h('td', {}, [h('span', { class: 'tag ' + (good ? 'on' : 'warn') }, [
-            h('span', { 'aria-hidden': 'true', text: good ? '✓' : '!' }), String(a.Attendance)])])
-        ]);
-      }))
-    ])])
-  ]));
+  function table(title, sub, list, heads, cells) {
+    view.appendChild(h('section', { class: 'card', style: 'margin-bottom:16px' }, [
+      h('div', { class: 'card-h' }, [h('h3', { text: title }), h('span', { class: 'sub', text: sub })]),
+      h('div', { class: 'card-b', style: 'overflow-x:auto' }, [h('table', { class: 'dtable who' }, [
+        h('thead', {}, [h('tr', {}, heads.map(function (t) { return h('th', { text: t }); }))]),
+        h('tbody', {}, list.map(function (x) { return h('tr', {}, cells(x).map(function (c) { return h('td', {}, [c]); })); }))
+      ])])
+    ]));
+  }
+  function person(x) {
+    return h('div', {}, [x.name + (x.hire ? '' : ' (not in cohort)'), x.role ? h('small', { class: 'sk', text: x.role }) : null]);
+  }
+  table('Who needs to attend (' + who.need.length + ')', 'Cohort ' + fmtLong(String(s.Cohort)), who.need,
+    ['Person', 'Work email', 'Status'], function (x) {
+      var good = x.status === 'Attended' || x.status === 'Registered';
+      return [person(x), x.email || 'Not created yet', h('span', { class: 'tag ' + (good ? 'on' : 'warn') }, [
+        h('span', { 'aria-hidden': 'true', text: good ? '✓' : '!' }), x.status])];
+    });
+  if (who.skip.length) table('Who does not need to attend (' + who.skip.length + ')', 'Not counted in the attendance rate', who.skip,
+    ['Person', 'Reason'], function (x) { return [person(x), x.reason || 'No reason recorded']; });
 }
 
 /* ========================================================= PAGE: Fast-Track */
@@ -2071,9 +2116,9 @@ function syncHash() {
   if (muteHash) return;
   var parts = ['#', state.page];
   if (state.page === 'cohorts' && state.cohort) parts.push(state.cohortKind, state.cohort);
-  else if (state.page === 'cohorts' && state.layout === 'calendar') parts.push('calendar');
+  else if (state.page === 'cohorts') parts.push(state.layout);
   if (state.page === 'sessions' && state.sessionId) parts.push(state.sessionId);
-  else if (state.page === 'sessions' && state.sessionLayout === 'calendar') parts.push('calendar');
+  else if (state.page === 'sessions') parts.push(state.sessionLayout);
   var next = parts.join('/').replace('#/', '#');
   if (location.hash !== next) {
     muteHash = true;
@@ -2083,19 +2128,22 @@ function syncHash() {
 }
 function readHash() {
   var raw = (location.hash || '').replace(/^#\/?/, '');
-  if (!raw) return false;
+  if (!raw) {                      // the plain address is the Cohorts page
+    state.page = 'cohorts'; state.cohort = null; state.sessionId = null;
+    return true;
+  }
   var p = raw.split('/').filter(Boolean);
   var page = p[0];
   if (['cohorts', 'analytics', 'sessions', 'fast-track'].indexOf(page) === -1) return false;
   state.page = page;
   state.cohort = null; state.sessionId = null;
-  if (page === 'cohorts' && !p[2]) state.layout = p[1] === 'calendar' ? 'calendar' : 'list';
+  if (page === 'cohorts' && !p[2]) state.layout = p[1] === 'list' ? 'list' : 'calendar';
   if (page === 'cohorts' && p[2]) {
     state.cohortKind = p[1] === 'offcycle' ? 'offcycle' : 'main';
     state.cohort = p[2];
     state.month = ym(p[2]);
   }
-  if (page === 'sessions' && (!p[1] || p[1] === 'calendar')) state.sessionLayout = p[1] ? 'calendar' : 'list';
+  if (page === 'sessions' && (!p[1] || p[1] === 'calendar' || p[1] === 'list')) state.sessionLayout = p[1] || 'calendar';
   else if (page === 'sessions') state.sessionId = p[1];
   return true;
 }
@@ -2198,8 +2246,25 @@ function initDrawer() {
     if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') setDrawer(false);
   });
 }
+// The button names the theme it switches to. The choice is kept in this browser.
+function initThemeButton() {
+  var root = document.documentElement, b = document.getElementById('theme-btn');
+  function name() {
+    var to = root.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark';
+    b.lastElementChild.textContent = to;
+    b.setAttribute('aria-label', 'Switch to ' + to.toLowerCase() + ' theme');
+  }
+  b.addEventListener('click', function () {
+    var to = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', to);
+    try { localStorage.setItem('onboarding-theme', to); } catch (e) { /* private mode: lasts until reload */ }
+    name();
+  });
+  name();
+}
 function init() {
   applyTheme(DATA.theme);
+  initThemeButton();
   initDrawer();
   if (!HIRES.length) {
     document.getElementById('view').appendChild(h('div', { class: 'card' }, [h('div', { class: 'empty' }, [

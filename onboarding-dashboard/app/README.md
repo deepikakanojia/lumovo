@@ -114,7 +114,7 @@ mirrors the real architecture instead of inventing one. It holds:
 - **Before May 26** — 25 archive hires, Jan–Apr 2026, so the hiring trend has a full
   Jan–Nov shape rather than starting abruptly in May
 - **Pilot Programme** — 20 members (mirrors the live script's pilot name list)
-- **Mandatory Sessions** / **Session Attendance**
+- **Mandatory Sessions** / **Session Attendance** (an `Attendance` of `Not required` takes a person out of the session's numbers and its `Reason` is shown; the demo rules are `NOT_REQUIRED` in `generate_dummy_extensions.py`)
 
 Its vocabulary — departments, job titles, managers, recruiters, HRBPs, locations,
 email domains — is **read out of the tracker**, not hardcoded, so the archive can

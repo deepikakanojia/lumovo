@@ -3247,7 +3247,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 6,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d1-20260105"
@@ -3260,7 +3260,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 6,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d2-20260106"
@@ -3273,7 +3273,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
+   "Facilitator": "Nadia Okoro",
    "Invited": 6,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-ben-20260107"
@@ -3286,8 +3286,8 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
-   "Invited": 6,
+   "Facilitator": "Samuel Whitcombe",
+   "Invited": 5,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-sec-20260108"
   },
@@ -3299,8 +3299,8 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
-   "Invited": 6,
+   "Facilitator": "Grace Lindholm",
+   "Invited": 5,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-prd-20260112"
   },
@@ -3312,7 +3312,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 6,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-mgr-20260115"
@@ -3325,7 +3325,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 5,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d1-20260119"
@@ -3338,7 +3338,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 5,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d2-20260120"
@@ -3351,7 +3351,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
+   "Facilitator": "Nadia Okoro",
    "Invited": 5,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-ben-20260121"
@@ -3364,7 +3364,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
+   "Facilitator": "Samuel Whitcombe",
    "Invited": 5,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-sec-20260122"
@@ -3377,8 +3377,8 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
-   "Invited": 5,
+   "Facilitator": "Grace Lindholm",
+   "Invited": 4,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-prd-20260126"
   },
@@ -3390,7 +3390,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 5,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-mgr-20260129"
@@ -3403,7 +3403,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d1-20260202"
@@ -3416,7 +3416,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d2-20260203"
@@ -3429,8 +3429,8 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
-   "Invited": 3,
+   "Facilitator": "Nadia Okoro",
+   "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-ben-20260204"
   },
@@ -3442,7 +3442,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
+   "Facilitator": "Samuel Whitcombe",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-sec-20260205"
@@ -3455,7 +3455,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
+   "Facilitator": "Grace Lindholm",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-prd-20260209"
@@ -3468,8 +3468,8 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
-   "Invited": 3,
+   "Facilitator": "Tobias Reyes",
+   "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-mgr-20260212"
   },
@@ -3481,7 +3481,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d1-20260216"
@@ -3494,7 +3494,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d2-20260217"
@@ -3507,7 +3507,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
+   "Facilitator": "Nadia Okoro",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-ben-20260218"
@@ -3520,7 +3520,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
+   "Facilitator": "Samuel Whitcombe",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-sec-20260219"
@@ -3533,8 +3533,8 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
-   "Invited": 2,
+   "Facilitator": "Grace Lindholm",
+   "Invited": 1,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-prd-20260223"
   },
@@ -3546,7 +3546,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-mgr-20260226"
@@ -3559,7 +3559,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d1-20260302"
@@ -3572,7 +3572,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d2-20260303"
@@ -3585,7 +3585,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
+   "Facilitator": "Nadia Okoro",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-ben-20260304"
@@ -3598,8 +3598,8 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
-   "Invited": 3,
+   "Facilitator": "Samuel Whitcombe",
+   "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-sec-20260305"
   },
@@ -3611,7 +3611,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
+   "Facilitator": "Grace Lindholm",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-prd-20260309"
@@ -3624,7 +3624,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-mgr-20260312"
@@ -3637,7 +3637,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d1-20260316"
@@ -3650,7 +3650,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d2-20260317"
@@ -3663,7 +3663,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
+   "Facilitator": "Nadia Okoro",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-ben-20260318"
@@ -3676,7 +3676,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
+   "Facilitator": "Samuel Whitcombe",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-sec-20260319"
@@ -3689,7 +3689,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
+   "Facilitator": "Grace Lindholm",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-prd-20260323"
@@ -3702,7 +3702,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 3,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-mgr-20260326"
@@ -3715,7 +3715,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d1-20260330"
@@ -3728,7 +3728,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d2-20260331"
@@ -3741,7 +3741,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
+   "Facilitator": "Nadia Okoro",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-ben-20260401"
@@ -3754,7 +3754,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
+   "Facilitator": "Samuel Whitcombe",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-sec-20260402"
@@ -3767,8 +3767,8 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
-   "Invited": 2,
+   "Facilitator": "Grace Lindholm",
+   "Invited": 1,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-prd-20260406"
   },
@@ -3780,7 +3780,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-mgr-20260409"
@@ -3793,7 +3793,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 1,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d1-20260413"
@@ -3806,7 +3806,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 1,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d2-20260414"
@@ -3819,7 +3819,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
+   "Facilitator": "Nadia Okoro",
    "Invited": 1,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-ben-20260415"
@@ -3832,7 +3832,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
+   "Facilitator": "Samuel Whitcombe",
    "Invited": 1,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-sec-20260416"
@@ -3845,7 +3845,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
+   "Facilitator": "Grace Lindholm",
    "Invited": 1,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-prd-20260420"
@@ -3858,7 +3858,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 1,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-mgr-20260423"
@@ -3871,7 +3871,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d1-20260601"
@@ -3884,7 +3884,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d2-20260602"
@@ -3897,7 +3897,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
+   "Facilitator": "Nadia Okoro",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-ben-20260603"
@@ -3910,7 +3910,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
+   "Facilitator": "Samuel Whitcombe",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-sec-20260604"
@@ -3923,7 +3923,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
+   "Facilitator": "Grace Lindholm",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-prd-20260608"
@@ -3936,7 +3936,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 2,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-mgr-20260611"
@@ -3949,7 +3949,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 9,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d1-20260706"
@@ -3962,7 +3962,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 9,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d2-20260707"
@@ -3975,7 +3975,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
+   "Facilitator": "Nadia Okoro",
    "Invited": 9,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-ben-20260708"
@@ -3988,8 +3988,8 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
-   "Invited": 9,
+   "Facilitator": "Samuel Whitcombe",
+   "Invited": 8,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-sec-20260709"
   },
@@ -4001,8 +4001,8 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
-   "Invited": 9,
+   "Facilitator": "Grace Lindholm",
+   "Invited": 8,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-prd-20260713"
   },
@@ -4014,7 +4014,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 9,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-mgr-20260716"
@@ -4027,7 +4027,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 7,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d1-20260803"
@@ -4040,7 +4040,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 7,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d2-20260804"
@@ -4053,7 +4053,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
+   "Facilitator": "Nadia Okoro",
    "Invited": 7,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-ben-20260805"
@@ -4066,7 +4066,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
+   "Facilitator": "Samuel Whitcombe",
    "Invited": 7,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-sec-20260806"
@@ -4079,8 +4079,8 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
-   "Invited": 7,
+   "Facilitator": "Grace Lindholm",
+   "Invited": 6,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-prd-20260810"
   },
@@ -4092,7 +4092,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 7,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-mgr-20260813"
@@ -4105,7 +4105,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 13,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d1-20260908"
@@ -4118,7 +4118,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 13,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-d2-20260909"
@@ -4131,7 +4131,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
+   "Facilitator": "Nadia Okoro",
    "Invited": 13,
    "Status": "Past",
    "Join Link": "https://meet.example.com/session-onb-ben-20260910"
@@ -4144,8 +4144,8 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
-   "Invited": 13,
+   "Facilitator": "Samuel Whitcombe",
+   "Invited": 12,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-sec-20260911"
   },
@@ -4157,8 +4157,8 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
-   "Invited": 13,
+   "Facilitator": "Grace Lindholm",
+   "Invited": 12,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-prd-20260915"
   },
@@ -4170,7 +4170,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 13,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-mgr-20260918"
@@ -4183,7 +4183,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 9,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-d1-20261005"
@@ -4196,7 +4196,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 9,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-d2-20261006"
@@ -4209,8 +4209,8 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
-   "Invited": 9,
+   "Facilitator": "Nadia Okoro",
+   "Invited": 7,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-ben-20261007"
   },
@@ -4222,7 +4222,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
+   "Facilitator": "Samuel Whitcombe",
    "Invited": 9,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-sec-20261008"
@@ -4235,8 +4235,8 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
-   "Invited": 9,
+   "Facilitator": "Grace Lindholm",
+   "Invited": 7,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-prd-20261012"
   },
@@ -4248,8 +4248,8 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
-   "Invited": 9,
+   "Facilitator": "Tobias Reyes",
+   "Invited": 7,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-mgr-20261015"
   },
@@ -4261,7 +4261,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 2,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-d1-20261102"
@@ -4274,7 +4274,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 2,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-d2-20261103"
@@ -4287,8 +4287,8 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
-   "Invited": 2,
+   "Facilitator": "Nadia Okoro",
+   "Invited": 1,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-ben-20261104"
   },
@@ -4300,7 +4300,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
+   "Facilitator": "Samuel Whitcombe",
    "Invited": 2,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-sec-20261105"
@@ -4313,7 +4313,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
+   "Facilitator": "Grace Lindholm",
    "Invited": 2,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-prd-20261109"
@@ -4326,8 +4326,8 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
-   "Invited": 2,
+   "Facilitator": "Tobias Reyes",
+   "Invited": 1,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-mgr-20261112"
   },
@@ -4339,7 +4339,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator A",
+   "Facilitator": "Helena Marsh",
    "Invited": 2,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-d1-20261207"
@@ -4352,7 +4352,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 2,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-d2-20261208"
@@ -4365,7 +4365,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator C",
+   "Facilitator": "Nadia Okoro",
    "Invited": 2,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-ben-20261209"
@@ -4378,7 +4378,7 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 45,
    "Requirement": "Mandatory",
-   "Facilitator": "Facilitator D",
+   "Facilitator": "Samuel Whitcombe",
    "Invited": 2,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-sec-20261210"
@@ -4391,8 +4391,8 @@ window.ONBOARDING_DATA = {
    "Time": "14:00",
    "Duration (min)": 60,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator E",
-   "Invited": 2,
+   "Facilitator": "Grace Lindholm",
+   "Invited": 1,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-prd-20261214"
   },
@@ -4404,7 +4404,7 @@ window.ONBOARDING_DATA = {
    "Time": "09:00",
    "Duration (min)": 90,
    "Requirement": "Recommended",
-   "Facilitator": "Facilitator B",
+   "Facilitator": "Tobias Reyes",
    "Invited": 2,
    "Status": "Upcoming",
    "Join Link": "https://meet.example.com/session-onb-mgr-20261217"
@@ -4417,7 +4417,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "odalys.pemberton@example.com",
    "Attendee": "Odalys Pemberton",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260105",
@@ -4425,7 +4426,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "thaddeus.nkemelu@example.com",
    "Attendee": "Thaddeus Nkemelu",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260105",
@@ -4433,7 +4435,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "sunniva.braithwaite@example.com",
    "Attendee": "Sunniva Braithwaite",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260105",
@@ -4441,7 +4444,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "caspian.villanueva@example.com",
    "Attendee": "Caspian Villanueva",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260105",
@@ -4449,7 +4453,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "perpetua.oyelaran@example.com",
    "Attendee": "Perpetua Oyelaran",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260105",
@@ -4457,7 +4462,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "lorcan.fitzwilliam@example.com",
    "Attendee": "Lorcan Fitzwilliam",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260106",
@@ -4465,7 +4471,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "odalys.pemberton@example.com",
    "Attendee": "Odalys Pemberton",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260106",
@@ -4473,7 +4480,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "thaddeus.nkemelu@example.com",
    "Attendee": "Thaddeus Nkemelu",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260106",
@@ -4481,7 +4489,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "sunniva.braithwaite@example.com",
    "Attendee": "Sunniva Braithwaite",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260106",
@@ -4489,7 +4498,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "caspian.villanueva@example.com",
    "Attendee": "Caspian Villanueva",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260106",
@@ -4497,7 +4507,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "perpetua.oyelaran@example.com",
    "Attendee": "Perpetua Oyelaran",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260106",
@@ -4505,7 +4516,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "lorcan.fitzwilliam@example.com",
    "Attendee": "Lorcan Fitzwilliam",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260107",
@@ -4513,7 +4525,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "odalys.pemberton@example.com",
    "Attendee": "Odalys Pemberton",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260107",
@@ -4521,7 +4534,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "thaddeus.nkemelu@example.com",
    "Attendee": "Thaddeus Nkemelu",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260107",
@@ -4529,7 +4543,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "sunniva.braithwaite@example.com",
    "Attendee": "Sunniva Braithwaite",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260107",
@@ -4537,7 +4552,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "caspian.villanueva@example.com",
    "Attendee": "Caspian Villanueva",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260107",
@@ -4545,7 +4561,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "perpetua.oyelaran@example.com",
    "Attendee": "Perpetua Oyelaran",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260107",
@@ -4553,7 +4570,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "lorcan.fitzwilliam@example.com",
    "Attendee": "Lorcan Fitzwilliam",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260108",
@@ -4561,7 +4579,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "odalys.pemberton@example.com",
    "Attendee": "Odalys Pemberton",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260108",
@@ -4569,7 +4588,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "thaddeus.nkemelu@example.com",
    "Attendee": "Thaddeus Nkemelu",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260108",
@@ -4577,7 +4597,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "sunniva.braithwaite@example.com",
    "Attendee": "Sunniva Braithwaite",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260108",
@@ -4585,7 +4606,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "caspian.villanueva@example.com",
    "Attendee": "Caspian Villanueva",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260108",
@@ -4593,7 +4615,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "perpetua.oyelaran@example.com",
    "Attendee": "Perpetua Oyelaran",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260108",
@@ -4601,7 +4624,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "lorcan.fitzwilliam@example.com",
    "Attendee": "Lorcan Fitzwilliam",
-   "Attendance": "Excused"
+   "Attendance": "Not required",
+   "Reason": "Takes the advanced security course instead"
   },
   {
    "Session ID": "ONB-PRD-20260112",
@@ -4609,7 +4633,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "odalys.pemberton@example.com",
    "Attendee": "Odalys Pemberton",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260112",
@@ -4617,7 +4642,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "thaddeus.nkemelu@example.com",
    "Attendee": "Thaddeus Nkemelu",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260112",
@@ -4625,7 +4651,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "sunniva.braithwaite@example.com",
    "Attendee": "Sunniva Braithwaite",
-   "Attendance": "Attended"
+   "Attendance": "Not required",
+   "Reason": "Learns this inside the product team"
   },
   {
    "Session ID": "ONB-PRD-20260112",
@@ -4633,7 +4660,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "caspian.villanueva@example.com",
    "Attendee": "Caspian Villanueva",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260112",
@@ -4641,7 +4669,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "perpetua.oyelaran@example.com",
    "Attendee": "Perpetua Oyelaran",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260112",
@@ -4649,7 +4678,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "lorcan.fitzwilliam@example.com",
    "Attendee": "Lorcan Fitzwilliam",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260115",
@@ -4657,7 +4687,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "odalys.pemberton@example.com",
    "Attendee": "Odalys Pemberton",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260115",
@@ -4665,7 +4696,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "thaddeus.nkemelu@example.com",
    "Attendee": "Thaddeus Nkemelu",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260115",
@@ -4673,7 +4705,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "sunniva.braithwaite@example.com",
    "Attendee": "Sunniva Braithwaite",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260115",
@@ -4681,7 +4714,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "caspian.villanueva@example.com",
    "Attendee": "Caspian Villanueva",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260115",
@@ -4689,7 +4723,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "perpetua.oyelaran@example.com",
    "Attendee": "Perpetua Oyelaran",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260115",
@@ -4697,7 +4732,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-05",
    "Work Email": "lorcan.fitzwilliam@example.com",
    "Attendee": "Lorcan Fitzwilliam",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260119",
@@ -4705,7 +4741,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "marisol.quintanilla@example.com",
    "Attendee": "Marisol Quintanilla",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260119",
@@ -4713,7 +4750,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "ignatius.halvorsen@example.com",
    "Attendee": "Ignatius Halvorsen",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260119",
@@ -4721,7 +4759,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "xiomara.bellweather@example.com",
    "Attendee": "Xiomara Bellweather",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260119",
@@ -4729,7 +4768,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "fionnuala.adeyemi@example.com",
    "Attendee": "Fionnuala Adeyemi",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260119",
@@ -4737,7 +4777,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "bartholomew.szymanski@example.com",
    "Attendee": "Bartholomew Szymanski",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260120",
@@ -4745,7 +4786,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "marisol.quintanilla@example.com",
    "Attendee": "Marisol Quintanilla",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260120",
@@ -4753,7 +4795,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "ignatius.halvorsen@example.com",
    "Attendee": "Ignatius Halvorsen",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260120",
@@ -4761,7 +4804,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "xiomara.bellweather@example.com",
    "Attendee": "Xiomara Bellweather",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260120",
@@ -4769,7 +4813,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "fionnuala.adeyemi@example.com",
    "Attendee": "Fionnuala Adeyemi",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260120",
@@ -4777,7 +4822,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "bartholomew.szymanski@example.com",
    "Attendee": "Bartholomew Szymanski",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260121",
@@ -4785,7 +4831,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "marisol.quintanilla@example.com",
    "Attendee": "Marisol Quintanilla",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260121",
@@ -4793,7 +4840,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "ignatius.halvorsen@example.com",
    "Attendee": "Ignatius Halvorsen",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260121",
@@ -4801,7 +4849,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "xiomara.bellweather@example.com",
    "Attendee": "Xiomara Bellweather",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260121",
@@ -4809,7 +4858,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "fionnuala.adeyemi@example.com",
    "Attendee": "Fionnuala Adeyemi",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260121",
@@ -4817,7 +4867,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "bartholomew.szymanski@example.com",
    "Attendee": "Bartholomew Szymanski",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260122",
@@ -4825,7 +4876,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "marisol.quintanilla@example.com",
    "Attendee": "Marisol Quintanilla",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260122",
@@ -4833,7 +4885,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "ignatius.halvorsen@example.com",
    "Attendee": "Ignatius Halvorsen",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260122",
@@ -4841,7 +4894,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "xiomara.bellweather@example.com",
    "Attendee": "Xiomara Bellweather",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260122",
@@ -4849,7 +4903,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "fionnuala.adeyemi@example.com",
    "Attendee": "Fionnuala Adeyemi",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260122",
@@ -4857,7 +4912,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "bartholomew.szymanski@example.com",
    "Attendee": "Bartholomew Szymanski",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260126",
@@ -4865,7 +4921,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "marisol.quintanilla@example.com",
    "Attendee": "Marisol Quintanilla",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260126",
@@ -4873,7 +4930,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "ignatius.halvorsen@example.com",
    "Attendee": "Ignatius Halvorsen",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260126",
@@ -4881,7 +4939,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "xiomara.bellweather@example.com",
    "Attendee": "Xiomara Bellweather",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260126",
@@ -4889,7 +4948,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "fionnuala.adeyemi@example.com",
    "Attendee": "Fionnuala Adeyemi",
-   "Attendance": "Attended"
+   "Attendance": "Not required",
+   "Reason": "Learns this inside the product team"
   },
   {
    "Session ID": "ONB-PRD-20260126",
@@ -4897,7 +4957,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "bartholomew.szymanski@example.com",
    "Attendee": "Bartholomew Szymanski",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260129",
@@ -4905,7 +4966,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "marisol.quintanilla@example.com",
    "Attendee": "Marisol Quintanilla",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260129",
@@ -4913,7 +4975,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "ignatius.halvorsen@example.com",
    "Attendee": "Ignatius Halvorsen",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260129",
@@ -4921,7 +4984,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "xiomara.bellweather@example.com",
    "Attendee": "Xiomara Bellweather",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260129",
@@ -4929,7 +4993,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "fionnuala.adeyemi@example.com",
    "Attendee": "Fionnuala Adeyemi",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260129",
@@ -4937,7 +5002,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-01-19",
    "Work Email": "bartholomew.szymanski@example.com",
    "Attendee": "Bartholomew Szymanski",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260202",
@@ -4945,7 +5011,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "anneliese.karamanlis@example.com",
    "Attendee": "Anneliese Karamanlis",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260202",
@@ -4953,7 +5020,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "cormac.underhill@example.com",
    "Attendee": "Cormac Underhill",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260202",
@@ -4961,7 +5029,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "solveig.matsumura@example.com",
    "Attendee": "Solveig Matsumura",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260203",
@@ -4969,7 +5038,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "anneliese.karamanlis@example.com",
    "Attendee": "Anneliese Karamanlis",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260203",
@@ -4977,7 +5047,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "cormac.underhill@example.com",
    "Attendee": "Cormac Underhill",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260203",
@@ -4985,7 +5056,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "solveig.matsumura@example.com",
    "Attendee": "Solveig Matsumura",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260204",
@@ -4993,7 +5065,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "anneliese.karamanlis@example.com",
    "Attendee": "Anneliese Karamanlis",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260204",
@@ -5001,7 +5074,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "cormac.underhill@example.com",
    "Attendee": "Cormac Underhill",
-   "Attendance": "Attended"
+   "Attendance": "Not required",
+   "Reason": "Interns have their own benefits session"
   },
   {
    "Session ID": "ONB-BEN-20260204",
@@ -5009,7 +5083,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "solveig.matsumura@example.com",
    "Attendee": "Solveig Matsumura",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260205",
@@ -5017,7 +5092,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "anneliese.karamanlis@example.com",
    "Attendee": "Anneliese Karamanlis",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260205",
@@ -5025,7 +5101,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "cormac.underhill@example.com",
    "Attendee": "Cormac Underhill",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260205",
@@ -5033,7 +5110,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "solveig.matsumura@example.com",
    "Attendee": "Solveig Matsumura",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260209",
@@ -5041,7 +5119,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "anneliese.karamanlis@example.com",
    "Attendee": "Anneliese Karamanlis",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260209",
@@ -5049,7 +5128,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "cormac.underhill@example.com",
    "Attendee": "Cormac Underhill",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260209",
@@ -5057,7 +5137,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "solveig.matsumura@example.com",
    "Attendee": "Solveig Matsumura",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260212",
@@ -5065,7 +5146,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "anneliese.karamanlis@example.com",
    "Attendee": "Anneliese Karamanlis",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260212",
@@ -5073,7 +5155,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "cormac.underhill@example.com",
    "Attendee": "Cormac Underhill",
-   "Attendance": "Attended"
+   "Attendance": "Not required",
+   "Reason": "Interns do not manage a team"
   },
   {
    "Session ID": "ONB-MGR-20260212",
@@ -5081,7 +5164,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-02",
    "Work Email": "solveig.matsumura@example.com",
    "Attendee": "Solveig Matsumura",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260216",
@@ -5089,7 +5173,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-16",
    "Work Email": "emeka.thornbury@example.com",
    "Attendee": "Emeka Thornbury",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260216",
@@ -5097,7 +5182,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-16",
    "Work Email": "rosalind.vukovic@example.com",
    "Attendee": "Rosalind Vukovic",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260217",
@@ -5105,7 +5191,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-16",
    "Work Email": "emeka.thornbury@example.com",
    "Attendee": "Emeka Thornbury",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260217",
@@ -5113,7 +5200,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-16",
    "Work Email": "rosalind.vukovic@example.com",
    "Attendee": "Rosalind Vukovic",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260218",
@@ -5121,7 +5209,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-16",
    "Work Email": "emeka.thornbury@example.com",
    "Attendee": "Emeka Thornbury",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260218",
@@ -5129,7 +5218,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-16",
    "Work Email": "rosalind.vukovic@example.com",
    "Attendee": "Rosalind Vukovic",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260219",
@@ -5137,7 +5227,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-16",
    "Work Email": "emeka.thornbury@example.com",
    "Attendee": "Emeka Thornbury",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260219",
@@ -5145,7 +5236,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-16",
    "Work Email": "rosalind.vukovic@example.com",
    "Attendee": "Rosalind Vukovic",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260223",
@@ -5153,7 +5245,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-16",
    "Work Email": "emeka.thornbury@example.com",
    "Attendee": "Emeka Thornbury",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260223",
@@ -5161,7 +5254,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-16",
    "Work Email": "rosalind.vukovic@example.com",
    "Attendee": "Rosalind Vukovic",
-   "Attendance": "Attended"
+   "Attendance": "Not required",
+   "Reason": "Learns this inside the product team"
   },
   {
    "Session ID": "ONB-MGR-20260226",
@@ -5169,7 +5263,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-16",
    "Work Email": "emeka.thornbury@example.com",
    "Attendee": "Emeka Thornbury",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260226",
@@ -5177,7 +5272,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-02-16",
    "Work Email": "rosalind.vukovic@example.com",
    "Attendee": "Rosalind Vukovic",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260302",
@@ -5185,7 +5281,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "ptolemy.ashgrove@example.com",
    "Attendee": "Ptolemy Ashgrove",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260302",
@@ -5193,7 +5290,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "beatrix.olawale@example.com",
    "Attendee": "Beatrix Olawale",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260302",
@@ -5201,7 +5299,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "leander.nakagawa@example.com",
    "Attendee": "Leander Nakagawa",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260303",
@@ -5209,7 +5308,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "ptolemy.ashgrove@example.com",
    "Attendee": "Ptolemy Ashgrove",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260303",
@@ -5217,7 +5317,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "beatrix.olawale@example.com",
    "Attendee": "Beatrix Olawale",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260303",
@@ -5225,7 +5326,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "leander.nakagawa@example.com",
    "Attendee": "Leander Nakagawa",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260304",
@@ -5233,7 +5335,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "ptolemy.ashgrove@example.com",
    "Attendee": "Ptolemy Ashgrove",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260304",
@@ -5241,7 +5344,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "beatrix.olawale@example.com",
    "Attendee": "Beatrix Olawale",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260304",
@@ -5249,7 +5353,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "leander.nakagawa@example.com",
    "Attendee": "Leander Nakagawa",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260305",
@@ -5257,7 +5362,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "ptolemy.ashgrove@example.com",
    "Attendee": "Ptolemy Ashgrove",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260305",
@@ -5265,7 +5371,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "beatrix.olawale@example.com",
    "Attendee": "Beatrix Olawale",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260305",
@@ -5273,7 +5380,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "leander.nakagawa@example.com",
    "Attendee": "Leander Nakagawa",
-   "Attendance": "Attended"
+   "Attendance": "Not required",
+   "Reason": "Takes the advanced security course instead"
   },
   {
    "Session ID": "ONB-PRD-20260309",
@@ -5281,7 +5389,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "ptolemy.ashgrove@example.com",
    "Attendee": "Ptolemy Ashgrove",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260309",
@@ -5289,7 +5398,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "beatrix.olawale@example.com",
    "Attendee": "Beatrix Olawale",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260309",
@@ -5297,7 +5407,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "leander.nakagawa@example.com",
    "Attendee": "Leander Nakagawa",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260312",
@@ -5305,7 +5416,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "ptolemy.ashgrove@example.com",
    "Attendee": "Ptolemy Ashgrove",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260312",
@@ -5313,7 +5425,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "beatrix.olawale@example.com",
    "Attendee": "Beatrix Olawale",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260312",
@@ -5321,7 +5434,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-02",
    "Work Email": "leander.nakagawa@example.com",
    "Attendee": "Leander Nakagawa",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260316",
@@ -5329,7 +5443,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "verity.castellanos@example.com",
    "Attendee": "Verity Castellanos",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260316",
@@ -5337,7 +5452,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "osman.lindqvist@example.com",
    "Attendee": "Osman Lindqvist",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260316",
@@ -5345,7 +5461,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "clementine.achebe@example.com",
    "Attendee": "Clementine Achebe",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260317",
@@ -5353,7 +5470,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "verity.castellanos@example.com",
    "Attendee": "Verity Castellanos",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260317",
@@ -5361,7 +5479,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "osman.lindqvist@example.com",
    "Attendee": "Osman Lindqvist",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260317",
@@ -5369,7 +5488,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "clementine.achebe@example.com",
    "Attendee": "Clementine Achebe",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260318",
@@ -5377,7 +5497,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "verity.castellanos@example.com",
    "Attendee": "Verity Castellanos",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260318",
@@ -5385,7 +5506,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "osman.lindqvist@example.com",
    "Attendee": "Osman Lindqvist",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260318",
@@ -5393,7 +5515,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "clementine.achebe@example.com",
    "Attendee": "Clementine Achebe",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260319",
@@ -5401,7 +5524,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "verity.castellanos@example.com",
    "Attendee": "Verity Castellanos",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260319",
@@ -5409,7 +5533,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "osman.lindqvist@example.com",
    "Attendee": "Osman Lindqvist",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260319",
@@ -5417,7 +5542,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "clementine.achebe@example.com",
    "Attendee": "Clementine Achebe",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260323",
@@ -5425,7 +5551,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "verity.castellanos@example.com",
    "Attendee": "Verity Castellanos",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260323",
@@ -5433,7 +5560,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "osman.lindqvist@example.com",
    "Attendee": "Osman Lindqvist",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260323",
@@ -5441,7 +5569,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "clementine.achebe@example.com",
    "Attendee": "Clementine Achebe",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260326",
@@ -5449,7 +5578,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "verity.castellanos@example.com",
    "Attendee": "Verity Castellanos",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260326",
@@ -5457,7 +5587,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "osman.lindqvist@example.com",
    "Attendee": "Osman Lindqvist",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260326",
@@ -5465,7 +5596,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-16",
    "Work Email": "clementine.achebe@example.com",
    "Attendee": "Clementine Achebe",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260330",
@@ -5473,7 +5605,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-30",
    "Work Email": "rafferty.sandoval@example.com",
    "Attendee": "Rafferty Sandoval",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260330",
@@ -5481,7 +5614,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-30",
    "Work Email": "isolde.merriweather@example.com",
    "Attendee": "Isolde Merriweather",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260331",
@@ -5489,7 +5623,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-30",
    "Work Email": "rafferty.sandoval@example.com",
    "Attendee": "Rafferty Sandoval",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260331",
@@ -5497,7 +5632,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-30",
    "Work Email": "isolde.merriweather@example.com",
    "Attendee": "Isolde Merriweather",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260401",
@@ -5505,7 +5641,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-30",
    "Work Email": "rafferty.sandoval@example.com",
    "Attendee": "Rafferty Sandoval",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260401",
@@ -5513,7 +5650,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-30",
    "Work Email": "isolde.merriweather@example.com",
    "Attendee": "Isolde Merriweather",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260402",
@@ -5521,7 +5659,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-30",
    "Work Email": "rafferty.sandoval@example.com",
    "Attendee": "Rafferty Sandoval",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260402",
@@ -5529,7 +5668,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-30",
    "Work Email": "isolde.merriweather@example.com",
    "Attendee": "Isolde Merriweather",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260406",
@@ -5537,7 +5677,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-30",
    "Work Email": "rafferty.sandoval@example.com",
    "Attendee": "Rafferty Sandoval",
-   "Attendance": "Attended"
+   "Attendance": "Not required",
+   "Reason": "Learns this inside the product team"
   },
   {
    "Session ID": "ONB-PRD-20260406",
@@ -5545,7 +5686,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-30",
    "Work Email": "isolde.merriweather@example.com",
    "Attendee": "Isolde Merriweather",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260409",
@@ -5553,7 +5695,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-30",
    "Work Email": "rafferty.sandoval@example.com",
    "Attendee": "Rafferty Sandoval",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260409",
@@ -5561,7 +5704,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-03-30",
    "Work Email": "isolde.merriweather@example.com",
    "Attendee": "Isolde Merriweather",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260413",
@@ -5569,7 +5713,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-04-13",
    "Work Email": "augustin.batbayar@example.com",
    "Attendee": "Augustin Batbayar",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260414",
@@ -5577,7 +5722,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-04-13",
    "Work Email": "augustin.batbayar@example.com",
    "Attendee": "Augustin Batbayar",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260415",
@@ -5585,7 +5731,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-04-13",
    "Work Email": "augustin.batbayar@example.com",
    "Attendee": "Augustin Batbayar",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260416",
@@ -5593,7 +5740,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-04-13",
    "Work Email": "augustin.batbayar@example.com",
    "Attendee": "Augustin Batbayar",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260420",
@@ -5601,7 +5749,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-04-13",
    "Work Email": "augustin.batbayar@example.com",
    "Attendee": "Augustin Batbayar",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260423",
@@ -5609,7 +5758,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-04-13",
    "Work Email": "augustin.batbayar@example.com",
    "Attendee": "Augustin Batbayar",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260601",
@@ -5617,7 +5767,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-06-01",
    "Work Email": "sanne.visser@example.com",
    "Attendee": "Sanne Visser",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260601",
@@ -5625,7 +5776,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-06-01",
    "Work Email": "marcus.whitfield@example.com",
    "Attendee": "Marcus Whitfield",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260602",
@@ -5633,7 +5785,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-06-01",
    "Work Email": "sanne.visser@example.com",
    "Attendee": "Sanne Visser",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260602",
@@ -5641,7 +5794,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-06-01",
    "Work Email": "marcus.whitfield@example.com",
    "Attendee": "Marcus Whitfield",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260603",
@@ -5649,7 +5803,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-06-01",
    "Work Email": "sanne.visser@example.com",
    "Attendee": "Sanne Visser",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260603",
@@ -5657,7 +5812,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-06-01",
    "Work Email": "marcus.whitfield@example.com",
    "Attendee": "Marcus Whitfield",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260604",
@@ -5665,7 +5821,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-06-01",
    "Work Email": "sanne.visser@example.com",
    "Attendee": "Sanne Visser",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260604",
@@ -5673,7 +5830,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-06-01",
    "Work Email": "marcus.whitfield@example.com",
    "Attendee": "Marcus Whitfield",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260608",
@@ -5681,7 +5839,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-06-01",
    "Work Email": "sanne.visser@example.com",
    "Attendee": "Sanne Visser",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260608",
@@ -5689,7 +5848,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-06-01",
    "Work Email": "marcus.whitfield@example.com",
    "Attendee": "Marcus Whitfield",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260611",
@@ -5697,7 +5857,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-06-01",
    "Work Email": "sanne.visser@example.com",
    "Attendee": "Sanne Visser",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260611",
@@ -5705,7 +5866,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-06-01",
    "Work Email": "marcus.whitfield@example.com",
    "Attendee": "Marcus Whitfield",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260706",
@@ -5713,7 +5875,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "aditi.raghavan@example.com",
    "Attendee": "Aditi Raghavan",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260706",
@@ -5721,7 +5884,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "eleanor.costa@example.com",
    "Attendee": "Eleanor Costa",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260706",
@@ -5729,7 +5893,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "peter.marino@example.com",
    "Attendee": "Peter Marino",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260706",
@@ -5737,7 +5902,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "lucia.sinclair@example.com",
    "Attendee": "Lucia Sinclair",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260706",
@@ -5745,7 +5911,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "felix.bauer@example.com",
    "Attendee": "Felix Bauer",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260706",
@@ -5753,7 +5920,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "chiamaka.okafor@example.com",
    "Attendee": "Chiamaka Okafor",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260706",
@@ -5761,7 +5929,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "yuki.tanaka@example.com",
    "Attendee": "Yuki Tanaka",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260706",
@@ -5769,7 +5938,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "lena.novak@example.com",
    "Attendee": "Lena Novak",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260706",
@@ -5777,7 +5947,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "rafael.silva@example.com",
    "Attendee": "Rafael Silva",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260707",
@@ -5785,7 +5956,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "aditi.raghavan@example.com",
    "Attendee": "Aditi Raghavan",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260707",
@@ -5793,7 +5965,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "eleanor.costa@example.com",
    "Attendee": "Eleanor Costa",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260707",
@@ -5801,7 +5974,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "peter.marino@example.com",
    "Attendee": "Peter Marino",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260707",
@@ -5809,7 +5983,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "lucia.sinclair@example.com",
    "Attendee": "Lucia Sinclair",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260707",
@@ -5817,7 +5992,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "felix.bauer@example.com",
    "Attendee": "Felix Bauer",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260707",
@@ -5825,7 +6001,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "chiamaka.okafor@example.com",
    "Attendee": "Chiamaka Okafor",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260707",
@@ -5833,7 +6010,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "yuki.tanaka@example.com",
    "Attendee": "Yuki Tanaka",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260707",
@@ -5841,7 +6019,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "lena.novak@example.com",
    "Attendee": "Lena Novak",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260707",
@@ -5849,7 +6028,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "rafael.silva@example.com",
    "Attendee": "Rafael Silva",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260708",
@@ -5857,7 +6037,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "aditi.raghavan@example.com",
    "Attendee": "Aditi Raghavan",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260708",
@@ -5865,7 +6046,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "eleanor.costa@example.com",
    "Attendee": "Eleanor Costa",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260708",
@@ -5873,7 +6055,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "peter.marino@example.com",
    "Attendee": "Peter Marino",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260708",
@@ -5881,7 +6064,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "lucia.sinclair@example.com",
    "Attendee": "Lucia Sinclair",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260708",
@@ -5889,7 +6073,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "felix.bauer@example.com",
    "Attendee": "Felix Bauer",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260708",
@@ -5897,7 +6082,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "chiamaka.okafor@example.com",
    "Attendee": "Chiamaka Okafor",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260708",
@@ -5905,7 +6091,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "yuki.tanaka@example.com",
    "Attendee": "Yuki Tanaka",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260708",
@@ -5913,7 +6100,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "lena.novak@example.com",
    "Attendee": "Lena Novak",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260708",
@@ -5921,7 +6109,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "rafael.silva@example.com",
    "Attendee": "Rafael Silva",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260709",
@@ -5929,7 +6118,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "aditi.raghavan@example.com",
    "Attendee": "Aditi Raghavan",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260709",
@@ -5937,7 +6127,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "eleanor.costa@example.com",
    "Attendee": "Eleanor Costa",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260709",
@@ -5945,7 +6136,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "peter.marino@example.com",
    "Attendee": "Peter Marino",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260709",
@@ -5953,7 +6145,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "lucia.sinclair@example.com",
    "Attendee": "Lucia Sinclair",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260709",
@@ -5961,7 +6154,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "felix.bauer@example.com",
    "Attendee": "Felix Bauer",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260709",
@@ -5969,7 +6163,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "chiamaka.okafor@example.com",
    "Attendee": "Chiamaka Okafor",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260709",
@@ -5977,7 +6172,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "yuki.tanaka@example.com",
    "Attendee": "Yuki Tanaka",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260709",
@@ -5985,7 +6181,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "lena.novak@example.com",
    "Attendee": "Lena Novak",
-   "Attendance": "Attended"
+   "Attendance": "Not required",
+   "Reason": "Takes the advanced security course instead"
   },
   {
    "Session ID": "ONB-SEC-20260709",
@@ -5993,7 +6190,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "rafael.silva@example.com",
    "Attendee": "Rafael Silva",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260713",
@@ -6001,7 +6199,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "aditi.raghavan@example.com",
    "Attendee": "Aditi Raghavan",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260713",
@@ -6009,7 +6208,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "eleanor.costa@example.com",
    "Attendee": "Eleanor Costa",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260713",
@@ -6017,7 +6217,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "peter.marino@example.com",
    "Attendee": "Peter Marino",
-   "Attendance": "Attended"
+   "Attendance": "Not required",
+   "Reason": "Learns this inside the product team"
   },
   {
    "Session ID": "ONB-PRD-20260713",
@@ -6025,7 +6226,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "lucia.sinclair@example.com",
    "Attendee": "Lucia Sinclair",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260713",
@@ -6033,7 +6235,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "felix.bauer@example.com",
    "Attendee": "Felix Bauer",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260713",
@@ -6041,7 +6244,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "chiamaka.okafor@example.com",
    "Attendee": "Chiamaka Okafor",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260713",
@@ -6049,7 +6253,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "yuki.tanaka@example.com",
    "Attendee": "Yuki Tanaka",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260713",
@@ -6057,7 +6262,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "lena.novak@example.com",
    "Attendee": "Lena Novak",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260713",
@@ -6065,7 +6271,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "rafael.silva@example.com",
    "Attendee": "Rafael Silva",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260716",
@@ -6073,7 +6280,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "aditi.raghavan@example.com",
    "Attendee": "Aditi Raghavan",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260716",
@@ -6081,7 +6289,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "eleanor.costa@example.com",
    "Attendee": "Eleanor Costa",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260716",
@@ -6089,7 +6298,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "peter.marino@example.com",
    "Attendee": "Peter Marino",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260716",
@@ -6097,7 +6307,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "lucia.sinclair@example.com",
    "Attendee": "Lucia Sinclair",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260716",
@@ -6105,7 +6316,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "felix.bauer@example.com",
    "Attendee": "Felix Bauer",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260716",
@@ -6113,7 +6325,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "chiamaka.okafor@example.com",
    "Attendee": "Chiamaka Okafor",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260716",
@@ -6121,7 +6334,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "yuki.tanaka@example.com",
    "Attendee": "Yuki Tanaka",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260716",
@@ -6129,7 +6343,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "lena.novak@example.com",
    "Attendee": "Lena Novak",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260716",
@@ -6137,7 +6352,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-07-06",
    "Work Email": "rafael.silva@example.com",
    "Attendee": "Rafael Silva",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260803",
@@ -6145,7 +6361,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "grace.ellis@example.com",
    "Attendee": "Grace Ellis",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260803",
@@ -6153,7 +6370,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "nathan.foster@example.com",
    "Attendee": "Nathan Foster",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260803",
@@ -6161,7 +6379,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "olivia.hughes@example.com",
    "Attendee": "Olivia Hughes",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260803",
@@ -6169,7 +6388,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "bennett.dalton@example.com",
    "Attendee": "Bennett Dalton",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260803",
@@ -6177,7 +6397,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "simran.kaur@example.com",
    "Attendee": "Simran Kaur",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260803",
@@ -6185,7 +6406,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "javier.moreno@example.com",
    "Attendee": "Javier Moreno",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260803",
@@ -6193,7 +6415,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "fiona.walsh@example.com",
    "Attendee": "Fiona Walsh",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260804",
@@ -6201,7 +6424,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "grace.ellis@example.com",
    "Attendee": "Grace Ellis",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260804",
@@ -6209,7 +6433,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "nathan.foster@example.com",
    "Attendee": "Nathan Foster",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260804",
@@ -6217,7 +6442,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "olivia.hughes@example.com",
    "Attendee": "Olivia Hughes",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260804",
@@ -6225,7 +6451,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "bennett.dalton@example.com",
    "Attendee": "Bennett Dalton",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260804",
@@ -6233,7 +6460,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "simran.kaur@example.com",
    "Attendee": "Simran Kaur",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260804",
@@ -6241,7 +6469,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "javier.moreno@example.com",
    "Attendee": "Javier Moreno",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260804",
@@ -6249,7 +6478,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "fiona.walsh@example.com",
    "Attendee": "Fiona Walsh",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260805",
@@ -6257,7 +6487,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "grace.ellis@example.com",
    "Attendee": "Grace Ellis",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260805",
@@ -6265,7 +6496,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "nathan.foster@example.com",
    "Attendee": "Nathan Foster",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260805",
@@ -6273,7 +6505,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "olivia.hughes@example.com",
    "Attendee": "Olivia Hughes",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260805",
@@ -6281,7 +6514,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "bennett.dalton@example.com",
    "Attendee": "Bennett Dalton",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260805",
@@ -6289,7 +6523,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "simran.kaur@example.com",
    "Attendee": "Simran Kaur",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260805",
@@ -6297,7 +6532,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "javier.moreno@example.com",
    "Attendee": "Javier Moreno",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260805",
@@ -6305,7 +6541,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "fiona.walsh@example.com",
    "Attendee": "Fiona Walsh",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260806",
@@ -6313,7 +6550,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "grace.ellis@example.com",
    "Attendee": "Grace Ellis",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260806",
@@ -6321,7 +6559,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "nathan.foster@example.com",
    "Attendee": "Nathan Foster",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260806",
@@ -6329,7 +6568,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "olivia.hughes@example.com",
    "Attendee": "Olivia Hughes",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260806",
@@ -6337,7 +6577,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "bennett.dalton@example.com",
    "Attendee": "Bennett Dalton",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260806",
@@ -6345,7 +6586,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "simran.kaur@example.com",
    "Attendee": "Simran Kaur",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260806",
@@ -6353,7 +6595,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "javier.moreno@example.com",
    "Attendee": "Javier Moreno",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260806",
@@ -6361,7 +6604,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "fiona.walsh@example.com",
    "Attendee": "Fiona Walsh",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260810",
@@ -6369,7 +6613,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "grace.ellis@example.com",
    "Attendee": "Grace Ellis",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260810",
@@ -6377,7 +6622,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "nathan.foster@example.com",
    "Attendee": "Nathan Foster",
-   "Attendance": "Attended"
+   "Attendance": "Not required",
+   "Reason": "Learns this inside the product team"
   },
   {
    "Session ID": "ONB-PRD-20260810",
@@ -6385,7 +6631,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "olivia.hughes@example.com",
    "Attendee": "Olivia Hughes",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260810",
@@ -6393,7 +6640,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "bennett.dalton@example.com",
    "Attendee": "Bennett Dalton",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260810",
@@ -6401,7 +6649,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "simran.kaur@example.com",
    "Attendee": "Simran Kaur",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260810",
@@ -6409,7 +6658,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "javier.moreno@example.com",
    "Attendee": "Javier Moreno",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260810",
@@ -6417,7 +6667,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "fiona.walsh@example.com",
    "Attendee": "Fiona Walsh",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260813",
@@ -6425,7 +6676,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "grace.ellis@example.com",
    "Attendee": "Grace Ellis",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260813",
@@ -6433,7 +6685,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "nathan.foster@example.com",
    "Attendee": "Nathan Foster",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260813",
@@ -6441,7 +6694,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "olivia.hughes@example.com",
    "Attendee": "Olivia Hughes",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260813",
@@ -6449,7 +6703,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "bennett.dalton@example.com",
    "Attendee": "Bennett Dalton",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260813",
@@ -6457,7 +6712,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "simran.kaur@example.com",
    "Attendee": "Simran Kaur",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260813",
@@ -6465,7 +6721,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "javier.moreno@example.com",
    "Attendee": "Javier Moreno",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260813",
@@ -6473,7 +6730,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-08-03",
    "Work Email": "fiona.walsh@example.com",
    "Attendee": "Fiona Walsh",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260908",
@@ -6481,7 +6739,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "duncan.fraser@example.com",
    "Attendee": "Duncan Fraser",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260908",
@@ -6489,7 +6748,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "yusuf.ibrahim@example.com",
    "Attendee": "Yusuf Ibrahim",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260908",
@@ -6497,7 +6757,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "zoe.bergstrom@example.com",
    "Attendee": "Zoe Bergstrom",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260908",
@@ -6505,7 +6766,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "hiroshi.nakamura@example.com",
    "Attendee": "Hiroshi Nakamura",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260908",
@@ -6513,7 +6775,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "femke.dekker@example.com",
    "Attendee": "Femke Dekker",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260908",
@@ -6521,7 +6784,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "theodore.kim@example.com",
    "Attendee": "Theodore Kim",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260908",
@@ -6529,7 +6793,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "arjun.nair@example.com",
    "Attendee": "Arjun Nair",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260908",
@@ -6537,7 +6802,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "camila.reyes@example.com",
    "Attendee": "Camila Reyes",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260908",
@@ -6545,7 +6811,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "isla.barros@example.com",
    "Attendee": "Isla Barros",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260908",
@@ -6553,7 +6820,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "mateo.delgado@example.com",
    "Attendee": "Mateo Delgado",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260908",
@@ -6561,7 +6829,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "agata.kowalski@example.com",
    "Attendee": "Agata Kowalski",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260908",
@@ -6569,7 +6838,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "victor.adeyemi@example.com",
    "Attendee": "Victor Adeyemi",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20260908",
@@ -6577,7 +6847,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "kwame.osei@example.com",
    "Attendee": "Kwame Osei",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260909",
@@ -6585,7 +6856,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "duncan.fraser@example.com",
    "Attendee": "Duncan Fraser",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260909",
@@ -6593,7 +6865,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "yusuf.ibrahim@example.com",
    "Attendee": "Yusuf Ibrahim",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260909",
@@ -6601,7 +6874,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "zoe.bergstrom@example.com",
    "Attendee": "Zoe Bergstrom",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260909",
@@ -6609,7 +6883,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "hiroshi.nakamura@example.com",
    "Attendee": "Hiroshi Nakamura",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260909",
@@ -6617,7 +6892,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "femke.dekker@example.com",
    "Attendee": "Femke Dekker",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260909",
@@ -6625,7 +6901,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "theodore.kim@example.com",
    "Attendee": "Theodore Kim",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260909",
@@ -6633,7 +6910,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "arjun.nair@example.com",
    "Attendee": "Arjun Nair",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260909",
@@ -6641,7 +6919,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "camila.reyes@example.com",
    "Attendee": "Camila Reyes",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260909",
@@ -6649,7 +6928,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "isla.barros@example.com",
    "Attendee": "Isla Barros",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260909",
@@ -6657,7 +6937,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "mateo.delgado@example.com",
    "Attendee": "Mateo Delgado",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260909",
@@ -6665,7 +6946,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "agata.kowalski@example.com",
    "Attendee": "Agata Kowalski",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260909",
@@ -6673,7 +6955,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "victor.adeyemi@example.com",
    "Attendee": "Victor Adeyemi",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20260909",
@@ -6681,7 +6964,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "kwame.osei@example.com",
    "Attendee": "Kwame Osei",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260910",
@@ -6689,7 +6973,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "duncan.fraser@example.com",
    "Attendee": "Duncan Fraser",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260910",
@@ -6697,7 +6982,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "yusuf.ibrahim@example.com",
    "Attendee": "Yusuf Ibrahim",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260910",
@@ -6705,7 +6991,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "zoe.bergstrom@example.com",
    "Attendee": "Zoe Bergstrom",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260910",
@@ -6713,7 +7000,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "hiroshi.nakamura@example.com",
    "Attendee": "Hiroshi Nakamura",
-   "Attendance": "Excused"
+   "Attendance": "Excused",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260910",
@@ -6721,7 +7009,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "femke.dekker@example.com",
    "Attendee": "Femke Dekker",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260910",
@@ -6729,7 +7018,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "theodore.kim@example.com",
    "Attendee": "Theodore Kim",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260910",
@@ -6737,7 +7027,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "arjun.nair@example.com",
    "Attendee": "Arjun Nair",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260910",
@@ -6745,7 +7036,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "camila.reyes@example.com",
    "Attendee": "Camila Reyes",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260910",
@@ -6753,7 +7045,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "isla.barros@example.com",
    "Attendee": "Isla Barros",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260910",
@@ -6761,7 +7054,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "mateo.delgado@example.com",
    "Attendee": "Mateo Delgado",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260910",
@@ -6769,7 +7063,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "agata.kowalski@example.com",
    "Attendee": "Agata Kowalski",
-   "Attendance": "Absent"
+   "Attendance": "Absent",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260910",
@@ -6777,7 +7072,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "victor.adeyemi@example.com",
    "Attendee": "Victor Adeyemi",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20260910",
@@ -6785,7 +7081,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "kwame.osei@example.com",
    "Attendee": "Kwame Osei",
-   "Attendance": "Attended"
+   "Attendance": "Attended",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260911",
@@ -6793,7 +7090,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "duncan.fraser@example.com",
    "Attendee": "Duncan Fraser",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260911",
@@ -6801,7 +7099,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "yusuf.ibrahim@example.com",
    "Attendee": "Yusuf Ibrahim",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260911",
@@ -6809,7 +7108,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "zoe.bergstrom@example.com",
    "Attendee": "Zoe Bergstrom",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260911",
@@ -6817,7 +7117,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "hiroshi.nakamura@example.com",
    "Attendee": "Hiroshi Nakamura",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260911",
@@ -6825,7 +7126,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "femke.dekker@example.com",
    "Attendee": "Femke Dekker",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260911",
@@ -6833,7 +7135,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "theodore.kim@example.com",
    "Attendee": "Theodore Kim",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260911",
@@ -6841,7 +7144,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "arjun.nair@example.com",
    "Attendee": "Arjun Nair",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260911",
@@ -6849,7 +7153,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "camila.reyes@example.com",
    "Attendee": "Camila Reyes",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260911",
@@ -6857,7 +7162,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "isla.barros@example.com",
    "Attendee": "Isla Barros",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260911",
@@ -6865,7 +7171,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "mateo.delgado@example.com",
    "Attendee": "Mateo Delgado",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260911",
@@ -6873,7 +7180,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "agata.kowalski@example.com",
    "Attendee": "Agata Kowalski",
-   "Attendance": "Registered"
+   "Attendance": "Not required",
+   "Reason": "Takes the advanced security course instead"
   },
   {
    "Session ID": "ONB-SEC-20260911",
@@ -6881,7 +7189,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "victor.adeyemi@example.com",
    "Attendee": "Victor Adeyemi",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20260911",
@@ -6889,7 +7198,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "kwame.osei@example.com",
    "Attendee": "Kwame Osei",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260915",
@@ -6897,7 +7207,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "duncan.fraser@example.com",
    "Attendee": "Duncan Fraser",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260915",
@@ -6905,7 +7216,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "yusuf.ibrahim@example.com",
    "Attendee": "Yusuf Ibrahim",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260915",
@@ -6913,7 +7225,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "zoe.bergstrom@example.com",
    "Attendee": "Zoe Bergstrom",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260915",
@@ -6921,7 +7234,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "hiroshi.nakamura@example.com",
    "Attendee": "Hiroshi Nakamura",
-   "Attendance": "Registered"
+   "Attendance": "Not required",
+   "Reason": "Learns this inside the product team"
   },
   {
    "Session ID": "ONB-PRD-20260915",
@@ -6929,7 +7243,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "femke.dekker@example.com",
    "Attendee": "Femke Dekker",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260915",
@@ -6937,7 +7252,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "theodore.kim@example.com",
    "Attendee": "Theodore Kim",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260915",
@@ -6945,7 +7261,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "arjun.nair@example.com",
    "Attendee": "Arjun Nair",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260915",
@@ -6953,7 +7270,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "camila.reyes@example.com",
    "Attendee": "Camila Reyes",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260915",
@@ -6961,7 +7279,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "isla.barros@example.com",
    "Attendee": "Isla Barros",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260915",
@@ -6969,7 +7288,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "mateo.delgado@example.com",
    "Attendee": "Mateo Delgado",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260915",
@@ -6977,7 +7297,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "agata.kowalski@example.com",
    "Attendee": "Agata Kowalski",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260915",
@@ -6985,7 +7306,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "victor.adeyemi@example.com",
    "Attendee": "Victor Adeyemi",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20260915",
@@ -6993,7 +7315,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "kwame.osei@example.com",
    "Attendee": "Kwame Osei",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260918",
@@ -7001,7 +7324,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "duncan.fraser@example.com",
    "Attendee": "Duncan Fraser",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260918",
@@ -7009,7 +7333,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "yusuf.ibrahim@example.com",
    "Attendee": "Yusuf Ibrahim",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260918",
@@ -7017,7 +7342,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "zoe.bergstrom@example.com",
    "Attendee": "Zoe Bergstrom",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260918",
@@ -7025,7 +7351,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "hiroshi.nakamura@example.com",
    "Attendee": "Hiroshi Nakamura",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260918",
@@ -7033,7 +7360,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "femke.dekker@example.com",
    "Attendee": "Femke Dekker",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260918",
@@ -7041,7 +7369,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "theodore.kim@example.com",
    "Attendee": "Theodore Kim",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260918",
@@ -7049,7 +7378,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "arjun.nair@example.com",
    "Attendee": "Arjun Nair",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260918",
@@ -7057,7 +7387,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "camila.reyes@example.com",
    "Attendee": "Camila Reyes",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260918",
@@ -7065,7 +7396,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "isla.barros@example.com",
    "Attendee": "Isla Barros",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260918",
@@ -7073,7 +7405,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "mateo.delgado@example.com",
    "Attendee": "Mateo Delgado",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260918",
@@ -7081,7 +7414,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "agata.kowalski@example.com",
    "Attendee": "Agata Kowalski",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260918",
@@ -7089,7 +7423,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "victor.adeyemi@example.com",
    "Attendee": "Victor Adeyemi",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20260918",
@@ -7097,7 +7432,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-09-08",
    "Work Email": "kwame.osei@example.com",
    "Attendee": "Kwame Osei",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20261005",
@@ -7105,7 +7441,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "elena.castillo@example.com",
    "Attendee": "Elena Castillo",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20261005",
@@ -7113,7 +7450,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "jonas.sorensen@example.com",
    "Attendee": "Jonas Sorensen",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20261005",
@@ -7121,7 +7459,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "maya.vasquez@example.com",
    "Attendee": "Maya Vasquez",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20261005",
@@ -7129,7 +7468,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "rohan.brown@example.com",
    "Attendee": "Rohan Brown",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20261005",
@@ -7137,7 +7477,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "imani.carter@example.com",
    "Attendee": "Imani Carter",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20261005",
@@ -7145,7 +7486,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "wen.lee@example.com",
    "Attendee": "Wen Lee",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20261005",
@@ -7153,7 +7495,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "xavier.morgan@example.com",
    "Attendee": "Xavier Morgan",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20261005",
@@ -7161,7 +7504,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "dmitri.petrov@example.com",
    "Attendee": "Dmitri Petrov",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20261005",
@@ -7169,7 +7513,26 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "oscar.mendes@example.com",
    "Attendee": "Oscar Mendes",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-D1-20261005",
+   "Session Name": "Day 1 — Virtual Orientation",
+   "Cohort": "2026-10-05",
+   "Work Email": "",
+   "Attendee": "Bianca Haddad",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-D1-20261005",
+   "Session Name": "Day 1 — Virtual Orientation",
+   "Cohort": "2026-10-05",
+   "Work Email": "",
+   "Attendee": "Linh Tran",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20261006",
@@ -7177,7 +7540,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "elena.castillo@example.com",
    "Attendee": "Elena Castillo",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20261006",
@@ -7185,7 +7549,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "jonas.sorensen@example.com",
    "Attendee": "Jonas Sorensen",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20261006",
@@ -7193,7 +7558,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "maya.vasquez@example.com",
    "Attendee": "Maya Vasquez",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20261006",
@@ -7201,7 +7567,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "rohan.brown@example.com",
    "Attendee": "Rohan Brown",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20261006",
@@ -7209,7 +7576,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "imani.carter@example.com",
    "Attendee": "Imani Carter",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20261006",
@@ -7217,7 +7585,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "wen.lee@example.com",
    "Attendee": "Wen Lee",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20261006",
@@ -7225,7 +7594,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "xavier.morgan@example.com",
    "Attendee": "Xavier Morgan",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20261006",
@@ -7233,7 +7603,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "dmitri.petrov@example.com",
    "Attendee": "Dmitri Petrov",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20261006",
@@ -7241,7 +7612,26 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "oscar.mendes@example.com",
    "Attendee": "Oscar Mendes",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-D2-20261006",
+   "Session Name": "Day 2 — How We Work",
+   "Cohort": "2026-10-05",
+   "Work Email": "",
+   "Attendee": "Bianca Haddad",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-D2-20261006",
+   "Session Name": "Day 2 — How We Work",
+   "Cohort": "2026-10-05",
+   "Work Email": "",
+   "Attendee": "Linh Tran",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20261007",
@@ -7249,7 +7639,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "elena.castillo@example.com",
    "Attendee": "Elena Castillo",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20261007",
@@ -7257,7 +7648,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "jonas.sorensen@example.com",
    "Attendee": "Jonas Sorensen",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20261007",
@@ -7265,7 +7657,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "maya.vasquez@example.com",
    "Attendee": "Maya Vasquez",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20261007",
@@ -7273,7 +7666,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "rohan.brown@example.com",
    "Attendee": "Rohan Brown",
-   "Attendance": "Registered"
+   "Attendance": "Not required",
+   "Reason": "Interns have their own benefits session"
   },
   {
    "Session ID": "ONB-BEN-20261007",
@@ -7281,7 +7675,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "imani.carter@example.com",
    "Attendee": "Imani Carter",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20261007",
@@ -7289,7 +7684,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "wen.lee@example.com",
    "Attendee": "Wen Lee",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20261007",
@@ -7297,7 +7693,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "xavier.morgan@example.com",
    "Attendee": "Xavier Morgan",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20261007",
@@ -7305,7 +7702,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "dmitri.petrov@example.com",
    "Attendee": "Dmitri Petrov",
-   "Attendance": "Registered"
+   "Attendance": "Not required",
+   "Reason": "Interns have their own benefits session"
   },
   {
    "Session ID": "ONB-BEN-20261007",
@@ -7313,7 +7711,26 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "oscar.mendes@example.com",
    "Attendee": "Oscar Mendes",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-BEN-20261007",
+   "Session Name": "Benefits & Total Rewards",
+   "Cohort": "2026-10-05",
+   "Work Email": "",
+   "Attendee": "Bianca Haddad",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-BEN-20261007",
+   "Session Name": "Benefits & Total Rewards",
+   "Cohort": "2026-10-05",
+   "Work Email": "",
+   "Attendee": "Linh Tran",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20261008",
@@ -7321,7 +7738,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "elena.castillo@example.com",
    "Attendee": "Elena Castillo",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20261008",
@@ -7329,7 +7747,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "jonas.sorensen@example.com",
    "Attendee": "Jonas Sorensen",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20261008",
@@ -7337,7 +7756,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "maya.vasquez@example.com",
    "Attendee": "Maya Vasquez",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20261008",
@@ -7345,7 +7765,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "rohan.brown@example.com",
    "Attendee": "Rohan Brown",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20261008",
@@ -7353,7 +7774,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "imani.carter@example.com",
    "Attendee": "Imani Carter",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20261008",
@@ -7361,7 +7783,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "wen.lee@example.com",
    "Attendee": "Wen Lee",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20261008",
@@ -7369,7 +7792,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "xavier.morgan@example.com",
    "Attendee": "Xavier Morgan",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20261008",
@@ -7377,7 +7801,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "dmitri.petrov@example.com",
    "Attendee": "Dmitri Petrov",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20261008",
@@ -7385,7 +7810,26 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "oscar.mendes@example.com",
    "Attendee": "Oscar Mendes",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-SEC-20261008",
+   "Session Name": "Security & Data Essentials",
+   "Cohort": "2026-10-05",
+   "Work Email": "",
+   "Attendee": "Bianca Haddad",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-SEC-20261008",
+   "Session Name": "Security & Data Essentials",
+   "Cohort": "2026-10-05",
+   "Work Email": "",
+   "Attendee": "Linh Tran",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20261012",
@@ -7393,7 +7837,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "elena.castillo@example.com",
    "Attendee": "Elena Castillo",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20261012",
@@ -7401,7 +7846,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "jonas.sorensen@example.com",
    "Attendee": "Jonas Sorensen",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20261012",
@@ -7409,7 +7855,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "maya.vasquez@example.com",
    "Attendee": "Maya Vasquez",
-   "Attendance": "Registered"
+   "Attendance": "Not required",
+   "Reason": "Learns this inside the product team"
   },
   {
    "Session ID": "ONB-PRD-20261012",
@@ -7417,7 +7864,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "rohan.brown@example.com",
    "Attendee": "Rohan Brown",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20261012",
@@ -7425,7 +7873,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "imani.carter@example.com",
    "Attendee": "Imani Carter",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20261012",
@@ -7433,7 +7882,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "wen.lee@example.com",
    "Attendee": "Wen Lee",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20261012",
@@ -7441,7 +7891,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "xavier.morgan@example.com",
    "Attendee": "Xavier Morgan",
-   "Attendance": "Registered"
+   "Attendance": "Not required",
+   "Reason": "Learns this inside the product team"
   },
   {
    "Session ID": "ONB-PRD-20261012",
@@ -7449,7 +7900,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "dmitri.petrov@example.com",
    "Attendee": "Dmitri Petrov",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20261012",
@@ -7457,7 +7909,26 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "oscar.mendes@example.com",
    "Attendee": "Oscar Mendes",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-PRD-20261012",
+   "Session Name": "Product Foundations",
+   "Cohort": "2026-10-05",
+   "Work Email": "",
+   "Attendee": "Bianca Haddad",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-PRD-20261012",
+   "Session Name": "Product Foundations",
+   "Cohort": "2026-10-05",
+   "Work Email": "",
+   "Attendee": "Linh Tran",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20261015",
@@ -7465,7 +7936,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "elena.castillo@example.com",
    "Attendee": "Elena Castillo",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20261015",
@@ -7473,7 +7945,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "jonas.sorensen@example.com",
    "Attendee": "Jonas Sorensen",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20261015",
@@ -7481,7 +7954,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "maya.vasquez@example.com",
    "Attendee": "Maya Vasquez",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20261015",
@@ -7489,7 +7963,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "rohan.brown@example.com",
    "Attendee": "Rohan Brown",
-   "Attendance": "Registered"
+   "Attendance": "Not required",
+   "Reason": "Interns do not manage a team"
   },
   {
    "Session ID": "ONB-MGR-20261015",
@@ -7497,7 +7972,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "imani.carter@example.com",
    "Attendee": "Imani Carter",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20261015",
@@ -7505,7 +7981,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "wen.lee@example.com",
    "Attendee": "Wen Lee",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20261015",
@@ -7513,7 +7990,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "xavier.morgan@example.com",
    "Attendee": "Xavier Morgan",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20261015",
@@ -7521,7 +7999,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "dmitri.petrov@example.com",
    "Attendee": "Dmitri Petrov",
-   "Attendance": "Not registered"
+   "Attendance": "Not required",
+   "Reason": "Interns do not manage a team"
   },
   {
    "Session ID": "ONB-MGR-20261015",
@@ -7529,7 +8008,26 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-10-05",
    "Work Email": "oscar.mendes@example.com",
    "Attendee": "Oscar Mendes",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-MGR-20261015",
+   "Session Name": "Manager Essentials",
+   "Cohort": "2026-10-05",
+   "Work Email": "",
+   "Attendee": "Bianca Haddad",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-MGR-20261015",
+   "Session Name": "Manager Essentials",
+   "Cohort": "2026-10-05",
+   "Work Email": "",
+   "Attendee": "Linh Tran",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20261102",
@@ -7537,7 +8035,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-11-02",
    "Work Email": "aisha.ferreira@example.com",
    "Attendee": "Aisha Ferreira",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20261102",
@@ -7545,7 +8044,26 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-11-02",
    "Work Email": "ulrik.olsen@example.com",
    "Attendee": "Ulrik Olsen",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-D1-20261102",
+   "Session Name": "Day 1 — Virtual Orientation",
+   "Cohort": "2026-11-02",
+   "Work Email": "",
+   "Attendee": "Quentin Larsen",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-D1-20261102",
+   "Session Name": "Day 1 — Virtual Orientation",
+   "Cohort": "2026-11-02",
+   "Work Email": "",
+   "Attendee": "Talia Bergman",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20261103",
@@ -7553,7 +8071,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-11-02",
    "Work Email": "aisha.ferreira@example.com",
    "Attendee": "Aisha Ferreira",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20261103",
@@ -7561,7 +8080,26 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-11-02",
    "Work Email": "ulrik.olsen@example.com",
    "Attendee": "Ulrik Olsen",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-D2-20261103",
+   "Session Name": "Day 2 — How We Work",
+   "Cohort": "2026-11-02",
+   "Work Email": "",
+   "Attendee": "Quentin Larsen",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-D2-20261103",
+   "Session Name": "Day 2 — How We Work",
+   "Cohort": "2026-11-02",
+   "Work Email": "",
+   "Attendee": "Talia Bergman",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20261104",
@@ -7569,7 +8107,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-11-02",
    "Work Email": "aisha.ferreira@example.com",
    "Attendee": "Aisha Ferreira",
-   "Attendance": "Registered"
+   "Attendance": "Not required",
+   "Reason": "Interns have their own benefits session"
   },
   {
    "Session ID": "ONB-BEN-20261104",
@@ -7577,7 +8116,26 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-11-02",
    "Work Email": "ulrik.olsen@example.com",
    "Attendee": "Ulrik Olsen",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-BEN-20261104",
+   "Session Name": "Benefits & Total Rewards",
+   "Cohort": "2026-11-02",
+   "Work Email": "",
+   "Attendee": "Quentin Larsen",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-BEN-20261104",
+   "Session Name": "Benefits & Total Rewards",
+   "Cohort": "2026-11-02",
+   "Work Email": "",
+   "Attendee": "Talia Bergman",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20261105",
@@ -7585,7 +8143,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-11-02",
    "Work Email": "aisha.ferreira@example.com",
    "Attendee": "Aisha Ferreira",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20261105",
@@ -7593,7 +8152,26 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-11-02",
    "Work Email": "ulrik.olsen@example.com",
    "Attendee": "Ulrik Olsen",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-SEC-20261105",
+   "Session Name": "Security & Data Essentials",
+   "Cohort": "2026-11-02",
+   "Work Email": "",
+   "Attendee": "Quentin Larsen",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-SEC-20261105",
+   "Session Name": "Security & Data Essentials",
+   "Cohort": "2026-11-02",
+   "Work Email": "",
+   "Attendee": "Talia Bergman",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20261109",
@@ -7601,7 +8179,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-11-02",
    "Work Email": "aisha.ferreira@example.com",
    "Attendee": "Aisha Ferreira",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20261109",
@@ -7609,7 +8188,26 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-11-02",
    "Work Email": "ulrik.olsen@example.com",
    "Attendee": "Ulrik Olsen",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-PRD-20261109",
+   "Session Name": "Product Foundations",
+   "Cohort": "2026-11-02",
+   "Work Email": "",
+   "Attendee": "Quentin Larsen",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-PRD-20261109",
+   "Session Name": "Product Foundations",
+   "Cohort": "2026-11-02",
+   "Work Email": "",
+   "Attendee": "Talia Bergman",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20261112",
@@ -7617,7 +8215,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-11-02",
    "Work Email": "aisha.ferreira@example.com",
    "Attendee": "Aisha Ferreira",
-   "Attendance": "Registered"
+   "Attendance": "Not required",
+   "Reason": "Interns do not manage a team"
   },
   {
    "Session ID": "ONB-MGR-20261112",
@@ -7625,7 +8224,26 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-11-02",
    "Work Email": "ulrik.olsen@example.com",
    "Attendee": "Ulrik Olsen",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-MGR-20261112",
+   "Session Name": "Manager Essentials",
+   "Cohort": "2026-11-02",
+   "Work Email": "",
+   "Attendee": "Quentin Larsen",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
+  },
+  {
+   "Session ID": "ONB-MGR-20261112",
+   "Session Name": "Manager Essentials",
+   "Cohort": "2026-11-02",
+   "Work Email": "",
+   "Attendee": "Talia Bergman",
+   "Attendance": "Waiting for work email",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20261207",
@@ -7633,7 +8251,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-12-07",
    "Work Email": "nikhil.sharma@example.com",
    "Attendee": "Nikhil Sharma",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D1-20261207",
@@ -7641,7 +8260,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-12-07",
    "Work Email": "sofia.duarte@example.com",
    "Attendee": "Sofia Duarte",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20261208",
@@ -7649,7 +8269,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-12-07",
    "Work Email": "nikhil.sharma@example.com",
    "Attendee": "Nikhil Sharma",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-D2-20261208",
@@ -7657,7 +8278,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-12-07",
    "Work Email": "sofia.duarte@example.com",
    "Attendee": "Sofia Duarte",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20261209",
@@ -7665,7 +8287,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-12-07",
    "Work Email": "nikhil.sharma@example.com",
    "Attendee": "Nikhil Sharma",
-   "Attendance": "Not registered"
+   "Attendance": "Not registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-BEN-20261209",
@@ -7673,7 +8296,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-12-07",
    "Work Email": "sofia.duarte@example.com",
    "Attendee": "Sofia Duarte",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20261210",
@@ -7681,7 +8305,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-12-07",
    "Work Email": "nikhil.sharma@example.com",
    "Attendee": "Nikhil Sharma",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-SEC-20261210",
@@ -7689,7 +8314,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-12-07",
    "Work Email": "sofia.duarte@example.com",
    "Attendee": "Sofia Duarte",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20261214",
@@ -7697,7 +8323,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-12-07",
    "Work Email": "nikhil.sharma@example.com",
    "Attendee": "Nikhil Sharma",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-PRD-20261214",
@@ -7705,7 +8332,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-12-07",
    "Work Email": "sofia.duarte@example.com",
    "Attendee": "Sofia Duarte",
-   "Attendance": "Registered"
+   "Attendance": "Not required",
+   "Reason": "Learns this inside the product team"
   },
   {
    "Session ID": "ONB-MGR-20261217",
@@ -7713,7 +8341,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-12-07",
    "Work Email": "nikhil.sharma@example.com",
    "Attendee": "Nikhil Sharma",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   },
   {
    "Session ID": "ONB-MGR-20261217",
@@ -7721,7 +8350,8 @@ window.ONBOARDING_DATA = {
    "Cohort": "2026-12-07",
    "Work Email": "sofia.duarte@example.com",
    "Attendee": "Sofia Duarte",
-   "Attendance": "Registered"
+   "Attendance": "Registered",
+   "Reason": ""
   }
  ],
  "companyCalendar": {
