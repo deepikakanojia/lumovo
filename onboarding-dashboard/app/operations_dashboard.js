@@ -287,6 +287,7 @@ var state = {
   sessionLayout: 'list',  // sessions page layout, month and selected day
   sessionMonth: null,
   sessionDay: null,
+  sessionCohort: '',      // cohort date the sessions page is narrowed to, or '' for all
   mgrSort: 'hires',
   mgrSortDir: 'desc',
   mgrQuery: '',
@@ -815,7 +816,7 @@ var CALENDARS = {
   cohorts:  { layout: 'layout',        month: 'month',        day: 'calDay',     kind: 'calKind',
               kinds: ['main', 'offcycle', 'session'] },
   sessions: { layout: 'sessionLayout', month: 'sessionMonth', day: 'sessionDay', kind: 'sessionReq',
-              kinds: ['Mandatory', 'Recommended'] }
+              kinds: ['main', 'offcycle', 'Mandatory', 'Recommended'] }
 };
 function calendar() { return CALENDARS[state.page]; }
 function fmtTime(t) {                 // "14:00" -> "2 PM"
@@ -823,10 +824,14 @@ function fmtTime(t) {                 // "14:00" -> "2 PM"
   if (!p[0] || isNaN(hr)) return '';
   return (hr % 12 || 12) + (+p[1] ? ':' + p[1] : '') + (hr < 12 ? ' AM' : ' PM');
 }
-function calendarEvents(scoped) {
+function calendarJoins(scoped) {
   var out = [];
   mainCohortsIn(scoped).forEach(function (c) { out.push({ kind: 'main', date: c.date, hires: c.hires }); });
   offCycleIn(scoped).forEach(function (c) { if (c.date) out.push({ kind: 'offcycle', date: c.date, hires: c.hires }); });
+  return out;
+}
+function calendarEvents(scoped) {
+  var out = calendarJoins(scoped);
   // Sessions belong to a cohort, not a person: with a filter on, keep only the
   // sessions of cohorts that still have someone in view.
   var inView = activeFilterCount() ? uniq(scoped.map(function (x) { return x.cohortDate; })) : null;
@@ -841,10 +846,56 @@ function sessionMatches(s) {
   var q = state.sessionQuery.toLowerCase();
   return !q || (String(s['Session Name']) + ' ' + String(s.Cohort) + ' ' + String(s.Facilitator)).toLowerCase().indexOf(q) !== -1;
 }
+// Joining dates and sessions together, narrowed to one cohort when chosen.
+// An off-cycle start belongs to the cohort it rolls into.
 function sessionEvents() {
-  return (DATA.sessions || []).filter(function (s) { return s.Date && sessionMatches(s); })
-    .map(function (s) { return { kind: String(s.Requirement), date: String(s.Date).slice(0, 10), session: s }; })
-    .sort(function (a, b) { return a.date.localeCompare(b.date); });
+  var pick = state.sessionCohort;
+  var joins = state.sessionQuery ? [] : calendarJoins(HIRES.filter(function (x) { return !pick || x.cohortDate === pick; }));
+  return joins.concat((DATA.sessions || []).filter(function (x) {
+    return x.Date && (!pick || String(x.Cohort) === pick) && sessionMatches(x);
+  }).map(function (x) { return { kind: String(x.Requirement), date: String(x.Date).slice(0, 10), session: x }; }))
+    .sort(function (a, b) { return a.date.localeCompare(b.date) || (a.session ? 1 : 0) - (b.session ? 1 : 0); });
+}
+// The cohort that started most recently, and the one after it.
+function thisAndNext(dates, today) {
+  var begun = dates.filter(function (x) { return x <= today; });
+  return { now: begun[begun.length - 1] || null, next: dates.filter(function (x) { return x > today; })[0] || null };
+}
+function sessionCohorts() {
+  return uniq((DATA.sessions || []).map(function (x) { return String(x.Cohort || ''); }).filter(Boolean)).sort();
+}
+function pickCohort(date) {
+  state.sessionCohort = date; state.sessionQuery = '';
+  // Open the calendar on that cohort's next event; for a finished cohort, on its first day.
+  // Early (off-cycle) starts are skipped: they can fall in the month before the sessions.
+  var next = date ? sessionEvents().filter(function (e) { return e.date >= TODAY && e.kind !== 'offcycle'; })[0] : null;
+  state.sessionDay = date ? (next ? next.date : date) : null;
+  state.sessionMonth = ym(state.sessionDay || TODAY);
+  if (date) state.sessionTab = 'all'; else state.sessionTab = 'upcoming';
+  render();
+}
+function cohortPicker() {
+  var dates = sessionCohorts(), near = thisAndNext(dates, TODAY), sel = state.sessionCohort;
+  function b(id, date, label) {
+    var on = sel === date;
+    return h('button', { type: 'button', id: 'pick-' + id, class: on ? 'on' : '', 'aria-pressed': on ? 'true' : 'false',
+      onclick: function () { pickCohort(date); } }, [label, date ? h('small', { text: 'Joins ' + fmtDay(date) }) : h('small', { text: dates.length + ' cohorts' })]);
+  }
+  var people = HIRES.filter(function (x) { return x.cohortDate === sel; }).length;
+  var mine = (DATA.sessions || []).filter(function (x) { return String(x.Cohort) === sel; });
+  var must = mine.filter(function (x) { return x.Requirement === 'Mandatory'; }).length;
+  return h('div', { class: 'pick' }, [
+    h('div', { class: 'seg', role: 'group', 'aria-label': 'Choose a cohort' }, [
+      b('all', '', 'All cohorts'),
+      near.now ? b('now', near.now, 'This cohort') : null,
+      near.next ? b('next', near.next, 'Next cohort') : null
+    ]),
+    h('select', { id: 'pick-other', 'aria-label': 'Choose any cohort', onchange: function (e) { pickCohort(e.target.value); } },
+      [h('option', { value: '', text: 'Any cohort…' })].concat(dates.map(function (x) {
+        return h('option', { value: x, selected: sel === x ? true : null, text: 'Joins ' + fmtDay(x) + ', ' + x.slice(0, 4) }); }))),
+    sel ? h('p', { role: 'status', text: fmtDay(sel) + ' cohort: ' + plural(people, 'person', 'people') + ', '
+      + must + ' mandatory and ' + (mine.length - must) + ' recommended sessions' }) : null
+  ]);
 }
 function addMonths(key, n) {
   var m = +key.slice(0, 4) * 12 + (+key.slice(5, 7) - 1) + n;
@@ -959,7 +1010,8 @@ function calendarPanel(today, events) {
     kids.push(h('h4', { text: state[C.day] ? fmtShort(state[C.day]) : fmtMonth(state[C.month]) }));
     kids.push(h('p', { class: 'cal-none', text: state[C.day] ? 'Nothing is planned on this day.' : 'Nothing is planned this month.' }));
   }
-  var next = events.filter(function (e) { return e.date >= TODAY && e.date !== state[C.day]; }).slice(0, 4);
+  var next = events.filter(function (e) { return e.date >= TODAY && e.date !== state[C.day]; })
+                   .slice(0, state.page === 'sessions' && state.sessionCohort ? 8 : 4);
   if (next.length) {
     kids.push(h('h5', { text: 'Coming up' }));
     kids.push(h('div', { class: 'cal-next' }, next.map(function (e, i) {
@@ -1696,6 +1748,16 @@ function renderSessions(view) {
   }
   if (state.sessionId) return renderSessionDetail(view, sessions, attendance);
 
+  // Everything below, numbers included, follows the chosen cohort.
+  if (state.sessionCohort) {
+    sessions = sessions.filter(function (s) { return String(s.Cohort) === state.sessionCohort; });
+    var ids = sessions.map(function (s) { return s['Session ID']; });
+    attendance = attendance.filter(function (a) { return ids.indexOf(a['Session ID']) !== -1; });
+  }
+  // Joining dates exist only on the calendar, so the list cannot filter by them.
+  if (state.sessionLayout === 'list' && CAL_KINDS[state.sessionReq] && CAL_KINDS[state.sessionReq].one) state.sessionReq = '';
+  view.appendChild(cohortPicker());
+
   var upcoming = sessions.filter(function (s) { return String(s.Date) >= TODAY; });
   var past     = sessions.filter(function (s) { return String(s.Date) < TODAY; });
   var mandatory = sessions.filter(function (s) { return s.Requirement === 'Mandatory'; });
@@ -2176,6 +2238,6 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = { addDays, ym, fmtDay, fmtMonthShort, cohortStatus, searchMatch,
                      tally, byCountDesc, readiness, groupReadiness, opDate,
                      trackedFor, hireFlags, attentionFor, ATTENTION_RULES, STEPS,
-                     monthGrid, addMonths, fmtTime };
+                     monthGrid, addMonths, fmtTime, thisAndNext };
 }
 })();

@@ -105,5 +105,8 @@ is(M.monthGrid('2026-03').length, 42, 'a month that starts on Sunday needs six w
 is([M.addMonths('2026-12', 1), M.addMonths('2026-01', -1)], ['2027-01', '2025-12'], 'month arrows cross the year');
 is([M.fmtTime('09:00'), M.fmtTime('14:30'), M.fmtTime('')], ['9 AM', '2:30 PM', ''], 'session times read as clock times');
 
+is(M.thisAndNext(['2026-08-03', '2026-09-08', '2026-10-05'], '2026-09-11'), { now: '2026-09-08', next: '2026-10-05' }, 'this cohort has started, next has not');
+is(M.thisAndNext(['2026-09-11'], '2026-09-11'), { now: '2026-09-11', next: null }, 'a cohort joining today is this cohort');
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
