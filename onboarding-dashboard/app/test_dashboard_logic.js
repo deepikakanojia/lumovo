@@ -108,5 +108,14 @@ is([M.fmtTime('09:00'), M.fmtTime('14:30'), M.fmtTime('')], ['9 AM', '2:30 PM', 
 is(M.thisAndNext(['2026-08-03', '2026-09-08', '2026-10-05'], '2026-09-11'), { now: '2026-09-08', next: '2026-10-05' }, 'this cohort has started, next has not');
 is(M.thisAndNext(['2026-09-11'], '2026-09-11'), { now: '2026-09-11', next: null }, 'a cohort joining today is this cohort');
 
+// First 90 Days: which check-ins are done, late, due or still ahead.
+const plan = { start: '2026-08-01', set: true, checks: {} };
+is(M.STOPS.map(s => M.stopState(plan, s, '2026-09-11')), ['done', 'late', 'next', 'next'], 'a missed day-30 check-in is late');
+is(M.stopState(plan, M.STOPS[2], '2026-09-25'), 'due', 'a check-in is due from a week before its date');
+is(M.stopState(plan, M.STOPS[2], '2026-09-30'), 'due', 'a check-in is not late on its own day');
+is(M.planStatus(plan, '2026-09-11'), 'late', 'one late check-in makes the plan overdue');
+is(M.planStatus({ start: '2026-08-01', set: true, checks: { 30: { r: 'no' } } }, '2026-09-11'), 'help', 'a goal not met yet asks for support');
+is(M.planStatus({ start: '2026-08-01', set: true, checks: { 30: { r: 'met' } } }, '2026-09-11'), 'ok', 'a goal met keeps the plan on track');
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

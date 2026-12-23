@@ -289,6 +289,12 @@ var state = {
   sessionMonth: null,
   sessionDay: null,
   sessionCohort: '',      // cohort date the sessions page is narrowed to, or '' for all
+  plan: null,             // First 90 Days: person opened, their open step, then the list filters
+  planStep: null,
+  planNote: '',
+  planMgr: '',
+  planStatus: '',
+  roi: { hires: 70, before: 10, after: 4, cost: 40 },
   mgrSort: 'hires',
   mgrSortDir: 'desc',
   mgrQuery: '',
@@ -586,11 +592,13 @@ var PAGES = [
   { id: 'cohorts',   label: 'Cohorts',           icon: '👥' },
   { id: 'analytics', label: 'Analytics',         icon: '📊' },
   { id: 'sessions',  label: 'Mandatory Sessions', icon: '🗓' },
+  { id: 'manager',   label: 'First 90 Days',      icon: '🎯' },
   { id: 'fast-track', label: 'Fast-Track Programme', icon: '🚀' }
 ];
 function navCount(id) {
   if (id === 'cohorts')   return HIRES.length;
   if (id === 'sessions')  return (DATA.sessions || []).length;
+  if (id === 'manager')   return planPeople().length;
   if (id === 'fast-track') return HIRES.filter(function (x) { return x.pilot; }).length;
   return null;
 }
@@ -603,7 +611,7 @@ function renderNav() {
     var n = navCount(p.id);
     var btn = h('button', {
       class: 'nav-item', 'aria-current': state.page === p.id ? 'page' : null,
-      onclick: function () { go(p.id); }
+      onclick: function () { state.plan = null; go(p.id); }
     }, [
       h('span', { class: 'ico', 'aria-hidden': 'true', text: p.icon }),
       h('span', { text: p.label }),
@@ -1043,7 +1051,8 @@ function personRow(x, open) {
       row('Location', x.location || 'Missing'),
       row('Work email', x.workEmail || 'Not created yet', x.workEmail ? '' : 'todo'),
       flags.length ? h('div', { class: 'need' }, [h('dt', { text: 'Needs attention' }),
-        h('dd', {}, [h('ul', {}, flags.map(function (f) { return h('li', { text: f.title }); }))])]) : null
+        h('dd', {}, [h('ul', {}, flags.map(function (f) { return h('li', { text: f.title }); }))])]) : null,
+      opDate(x) >= addDays(TODAY, -97) && opDate(x) <= addDays(TODAY, 30) ? h('div', { class: 'to90' }, [h('button', { type: 'button', class: 'chip-btn', text: 'Open first 90 days plan', onclick: function () { openPlan(x.id); } })]) : null
     ]) : null
   ]);
 }
@@ -2058,6 +2067,218 @@ function renderFastTrack(view) {
   ]));
 }
 
+/* ===================================================== PAGE: First 90 Days
+   The hiring manager's tool: agree goals in week 1, then check in at day 30,
+   60 and 90. Every goal belongs to one check-in, so a check-in always has
+   something concrete to look at. It records progress on goals and never
+   scores the person. */
+
+var STOPS = [
+  { id: 'goals', day: 7,  label: 'Week 1', name: 'Goals' },
+  { id: '30',    day: 30, label: 'Day 30', name: 'First check-in' },
+  { id: '60',    day: 60, label: 'Day 60', name: 'Progress' },
+  { id: '90',    day: 90, label: 'Day 90', name: 'Results' }
+];
+// [goal, how you will both know it is done] for day 30, 60 and 90.
+var GOAL_GUIDE = {
+  'Engineering':       [['Ship a first small change', 'It is live and reviewed'], ['Own one feature', 'Released with tests'], ['Lead a small project', 'Delivered on the agreed date']],
+  'GTM':               [['Explain our product to a customer', 'A manager has heard the pitch'], ['Run customer calls alone', 'Five calls with notes'], ['Build an own pipeline', 'Pipeline meets the agreed target']],
+  'Product':           [['Learn our users and roadmap', 'Five user calls summarised'], ['Own one product area', 'Priorities agreed with the team'], ['Deliver one improvement', 'Released and measured']],
+  'Finance & Legal':   [['Learn our key processes', 'One month-end or review shadowed'], ['Run one process alone', 'Done on time without errors'], ['Improve one process', 'Change agreed and in use']],
+  'People & HR':       [['Meet the teams you support', 'Every team lead met'], ['Run one HR process alone', 'Done on time, feedback collected'], ['Improve one employee step', 'Change agreed and in use']],
+  'InfoSec / IT':      [['Learn our systems and risks', 'System map explained back'], ['Handle requests alone', 'Answered within the agreed time'], ['Close one known risk', 'Fix tested and recorded']],
+  'Marketing':         [['Learn our brand and audience', 'First piece approved'], ['Run one campaign', 'Live on the agreed date'], ['Report what worked', 'Results shared with next steps']]
+};
+var GOAL_DEFAULT = [['Learn the role and the team', 'Main tasks explained back'], ['Do the main tasks alone', 'Agreed quality, on time'], ['Improve one way of working', 'Change agreed and in use']];
+var ASK = {
+  goals: ['What does good work look like in this role?', 'What should they decide alone, and what should they check with you?', 'How do they like to receive feedback?'],
+  '30':  ['What is clearer now, and what is still confusing?', 'Do you have the tools and people you need?', 'What should I do more of, or less of?'],
+  '60':  ['Which work are you proud of so far?', 'Where are you stuck or waiting for someone?', 'Which skill should we build next?'],
+  '90':  ['Which goals did you meet, and what helped?', 'What would have made these 90 days easier?', 'What do you want to own next?']
+};
+var RESULT = { met: ['Met', 'on'], part: ['Partly met', 'warn'], no: ['Not yet', 'crit'] };
+
+var PLAN_KEY = 'onboarding-90-days', planSaved = {};
+try { planSaved = JSON.parse(localStorage.getItem(PLAN_KEY) || '{}') || {}; } catch (e) { planSaved = {}; }
+function savePlans() { try { localStorage.setItem(PLAN_KEY, JSON.stringify(planSaved)); } catch (e) { /* private mode */ } }
+
+function planNumber(id) {          // a steady number per person, so the demo never shuffles
+  var n = 7; String(id).split('').forEach(function (c) { n = (n * 31 + c.charCodeAt(0)) % 100003; }); return n;
+}
+// Demo history for one person, with anything saved in this browser on top.
+function planFor(x) {
+  var start = opDate(x), n = planNumber(x.id), mine = planSaved[x.id] || {}, checks = {};
+  var goals = (GOAL_GUIDE[x.fn] || GOAL_DEFAULT).map(function (g) { return g.slice(); });
+  var set = addDays(start, 7) <= TODAY && n % 6 !== 0;
+  if (set) ['30', '60', '90'].forEach(function (k, i) {
+    if (addDays(start, +k) <= TODAY && (n >> (i + 2)) % 5 !== 0) {
+      var r = (n >> (i + 1)) % 10;
+      checks[k] = { r: r < 6 ? 'met' : r < 9 ? 'part' : 'no', well: '', help: r === 9 ? 'More time with the team' : '' };
+    }
+  });
+  Object.keys(mine.checks || {}).forEach(function (k) { checks[k] = mine.checks[k]; });
+  return { start: start, goals: mine.goals || goals, set: set || !!mine.goals, checks: checks };
+}
+function stopState(plan, stop, today) {
+  if (stop.id === 'goals' ? plan.set : plan.checks[stop.id]) return 'done';
+  var due = addDays(plan.start, stop.day);
+  return due < today ? 'late' : addDays(today, 7) >= due ? 'due' : 'next';
+}
+function planStatus(plan, today) {
+  var st = STOPS.map(function (s) { return stopState(plan, s, today); });
+  var last = ['90', '60', '30'].filter(function (k) { return plan.checks[k]; })[0];
+  if (st.indexOf('late') > -1) return 'late';
+  if (last && plan.checks[last].r === 'no') return 'help';
+  return st.indexOf('due') > -1 ? 'due' : 'ok';
+}
+var PLAN_STATUS = { late: ['Overdue', 'crit'], help: ['Needs support', 'warn'], due: ['Due this week', 'pilot'], ok: ['On track', 'on'] };
+var STOP_WORD = { done: 'Done', late: 'Overdue', due: 'Due this week', next: 'Upcoming' };
+
+function planPeople() {            // started in the last 90 days (plus a week to close), or joining within 30
+  return HIRES.filter(function (x) {
+    var s = opDate(x); return s && s >= addDays(TODAY, -97) && s <= addDays(TODAY, 30);
+  });
+}
+function planTrack(plan, open, onPick) {
+  return h(onPick ? 'div' : 'span', { class: 'p90-track' + (onPick ? ' big' : ''), role: onPick ? 'group' : null, 'aria-label': onPick ? 'Check-ins' : null }, STOPS.map(function (s) {
+    var st = stopState(plan, s, TODAY), kids = [h('i', { 'aria-hidden': 'true', text: st === 'done' ? '✓' : '' }),
+      h('b', { text: s.label })];
+    if (onPick) kids.push(h('small', { text: fmtDay(addDays(plan.start, s.day)) }), h('small', { class: 'w', text: STOP_WORD[st] }));
+    else kids.push(h('span', { class: 'sr', text: ' ' + STOP_WORD[st] }));
+    return h(onPick ? 'button' : 'span', { type: onPick ? 'button' : null, id: onPick ? 'p90-' + s.id : null, class: 'stp ' + st + (open === s.id ? ' on' : ''),
+      'aria-pressed': onPick ? String(open === s.id) : null, onclick: onPick ? function () { onPick(s.id); } : null }, kids);
+  }));
+}
+function dayText(start) {
+  var g = Math.round((d(TODAY) - d(start)) / 864e5);
+  return g < 0 ? 'Joins in ' + plural(-g, 'day') : 'Day ' + Math.max(g, 1);
+}
+
+function renderFirst90(view) {
+  if (state.plan) {
+    var one = HIRES.filter(function (x) { return x.id === state.plan; })[0];
+    if (one) { renderPlan(view, one); return; }
+    state.plan = null;
+  }
+  var everyone = planPeople(), mgr = state.planMgr;
+  var people = everyone.filter(function (x) { return !mgr || x.managerName === mgr; })
+    .map(function (x) { var p = planFor(x); return { x: x, p: p, s: planStatus(p, TODAY) }; });
+  view.appendChild(h('div', { class: 'p90-hero' }, [
+    h('h1', {}, ['The first 90 days, ', h('em', { text: 'made clear.' })]),
+    h('p', { text: 'Agree goals in week 1. Check in at day 30, 60 and 90.' })
+  ]));
+  view.appendChild(h('div', { class: 'pick' }, [
+    h('select', { id: 'p90-mgr', 'aria-label': 'Hiring manager', onchange: function (e) { state.planMgr = e.target.value; render(); } },
+      [h('option', { value: '', text: 'All hiring managers' })].concat(uniq(everyone.map(function (x) { return x.managerName; }).filter(Boolean)).sort().map(function (m) {
+        return h('option', { value: m, selected: m === mgr, text: m });
+      })))
+  ]));
+
+  // What leadership asks for, counted from the same check-ins.
+  var due = 0, done = 0, set = 0, setDue = 0, met = 0, results = 0;
+  people.forEach(function (o) {
+    STOPS.forEach(function (s) {
+      var st = stopState(o.p, s, TODAY), past = addDays(o.p.start, s.day) <= TODAY;
+      if (s.id === 'goals') { if (past) { setDue++; if (st === 'done') set++; } }
+      else { if (past) { due++; if (st === 'done') done++; } var c = o.p.checks[s.id]; if (c) { results++; if (c.r === 'met') met++; } }
+    });
+  });
+  function pc(a, b) { return b ? Math.round(a / b * 100) + '%' : '—'; }
+  view.appendChild(h('div', { class: 'kpi-row' }, [
+    kpi(people.length, 'People in their first 90 days', 'Including those joining soon'),
+    kpi(pc(set, setDue), 'Goals agreed', set + ' of ' + setDue + ' due'),
+    kpi(pc(done, due), 'Check-ins done', done + ' of ' + due + ' due'),
+    kpi(pc(met, results), 'Goals fully met', met + ' of ' + results + ' reviewed')
+  ]));
+
+  var order = ['late', 'help', 'due', 'ok'], f = state.planStatus;
+  view.appendChild(h('div', { class: 'cal-chips p90-chips' }, [['', 'Everyone']].concat(order.map(function (k) { return [k, PLAN_STATUS[k][0]]; })).map(function (c) {
+    var n = people.filter(function (o) { return !c[0] || o.s === c[0]; }).length;
+    return h('button', { type: 'button', id: 'p90-f-' + (c[0] || 'all'), class: 'cal-chip' + (f === c[0] ? ' on' : ''), 'aria-pressed': String(f === c[0]),
+      onclick: function () { state.planStatus = c[0]; render(); } }, [c[1], ' ', h('b', { text: String(n) })]);
+  })));
+  var list = people.filter(function (o) { return !f || o.s === f; }).sort(function (a, b) {
+    return order.indexOf(a.s) - order.indexOf(b.s) || a.p.start.localeCompare(b.p.start) || a.x.name.localeCompare(b.x.name);
+  });
+  view.appendChild(h('div', { class: 'card p90-list' }, list.length ? list.map(function (o) {
+    return h('button', { type: 'button', class: 'p90-row', onclick: function () { openPlan(o.x.id); } }, [
+      h('span', { class: 'avatar', 'aria-hidden': 'true', text: initials(o.x) }),
+      h('span', { class: 'nm' }, [h('b', { text: o.x.name }), h('small', { text: o.x.jobTitle || 'Role not recorded' }), h('small', { text: 'Manager: ' + (o.x.managerName || 'Not listed') })]),
+      h('span', { class: 'dy', text: dayText(o.p.start) }),
+      planTrack(o.p),
+      h('span', { class: 'tag ' + PLAN_STATUS[o.s][1], text: PLAN_STATUS[o.s][0] })
+    ]);
+  }) : [h('p', { class: 'muted', style: 'padding:22px', text: 'Nobody has this status right now.' })]));
+
+  view.appendChild(roiCard());
+}
+function openPlan(id, step) { state.plan = id; state.planStep = step || null; state.planNote = ''; go('manager'); window.scrollTo(0, 0); }
+
+/* Hours and money saved, from the visitor's own numbers. Nothing here is a claim. */
+function roiCard() {
+  var v = state.roi, out = h('div', { class: 'p90-out', role: 'status' });
+  function sum() {
+    var hrs = Math.max(0, v.before - v.after) * v.hires;
+    clear(out);
+    out.appendChild(h('div', {}, [h('b', { text: Math.round(hrs).toLocaleString('en-US') }), h('span', { text: 'hours saved a year' })]));
+    out.appendChild(h('div', {}, [h('b', { text: '$' + Math.round(hrs * v.cost).toLocaleString('en-US') }), h('span', { text: 'value of that time' })]));
+  }
+  sum();
+  return h('section', { class: 'card p90-roi' }, [
+    h('div', {}, [h('h2', { text: 'Show leadership the return' }), h('p', { text: 'Example numbers. Change them to yours.' }),
+      h('div', { class: 'f' }, [['hires', 'New hires a year'], ['before', 'Manual hours per hire, before'], ['after', 'Manual hours per hire, after'], ['cost', 'Cost of one hour ($)']].map(function (k) {
+        return h('label', {}, [k[1], h('input', { type: 'number', min: '0', id: 'roi-' + k[0], value: String(v[k[0]]), oninput: function (e) { v[k[0]] = Math.max(0, +e.target.value || 0); sum(); } })]);
+      }))]),
+    out
+  ]);
+}
+
+function renderPlan(view, x) {
+  var p = planFor(x);
+  var step = state.planStep || (STOPS.filter(function (s) { return stopState(p, s, TODAY) !== 'done'; })[0] || STOPS[3]).id;
+  var stop = STOPS.filter(function (s) { return s.id === step; })[0], i = STOPS.indexOf(stop) - 1, st = planStatus(p, TODAY);
+  function store(fn) { var m = planSaved[x.id] = planSaved[x.id] || {}; fn(m); savePlans(); state.planStep = step; render(); }
+  view.appendChild(h('button', { class: 'chip-btn', type: 'button', text: '‹ All new hires', onclick: function () { state.plan = null; go('manager'); } }));
+  view.appendChild(h('div', { class: 'p90-who' }, [h('span', { class: 'avatar', 'aria-hidden': 'true', text: initials(x) }),
+    h('div', {}, [h('h1', { text: x.name }), h('p', { text: (x.jobTitle || 'Role not recorded') + ' · Manager: ' + (x.managerName || 'Not listed') })]),
+    h('b', { text: dayText(p.start) }), h('span', { class: 'tag ' + PLAN_STATUS[st][1], text: PLAN_STATUS[st][0] })]));
+  view.appendChild(planTrack(p, step, function (id) { state.planStep = id; state.planNote = ''; render(); }));
+
+  var form;
+  if (step === 'goals') {
+    form = h('form', { class: 'card p90-form', onsubmit: function (e) {
+      e.preventDefault(); var q = e.target.querySelectorAll('input'), g = [0, 1, 2].map(function (n) { return [q[n * 2].value.trim(), q[n * 2 + 1].value.trim()]; });
+      state.planNote = 'Goals saved in this browser.'; store(function (m) { m.goals = g; });
+    } }, [h('h2', { text: 'Agree three goals' }), h('p', { text: 'One for each check-in. Edit them together with ' + x.first + '.' })].concat(p.goals.map(function (g, n) {
+      return h('fieldset', {}, [h('legend', { text: STOPS[n + 1].label }),
+        h('label', {}, ['Goal', h('input', { required: true, maxlength: '90', value: g[0] })]),
+        h('label', {}, ['How you will know', h('input', { required: true, maxlength: '90', value: g[1] })])]);
+    }), [h('div', { class: 'end' }, [h('button', { class: 'cal-open', type: 'submit', text: p.set ? 'Save changes' : 'Agree these goals' }), h('span', { role: 'status', text: state.planNote })])]));
+  } else {
+    var c = p.checks[step] || {};
+    form = h('form', { class: 'card p90-form', onsubmit: function (e) {
+      e.preventDefault(); var t = e.target, r = t.querySelector('input:checked'); if (!r) return;
+      state.planNote = 'Check-in saved in this browser.';
+      store(function (m) { m.checks = m.checks || {}; m.checks[step] = { r: r.value, well: t.querySelector('#p90-well').value.trim(), help: t.querySelector('#p90-help').value.trim() }; });
+    } }, [h('h2', { text: stop.label + ': ' + stop.name }),
+      h('div', { class: 'goal' }, [h('small', { text: 'Goal' }), h('b', { text: p.goals[i][0] }), h('span', { text: p.goals[i][1] })]),
+      h('fieldset', { class: 'res' }, [h('legend', { text: 'Was this goal met?' })].concat(Object.keys(RESULT).map(function (k) {
+        return h('label', {}, [h('input', { type: 'radio', name: 'r', value: k, required: true, checked: c.r === k }), h('span', { text: RESULT[k][0] })]);
+      }))),
+      h('label', {}, ['What went well', h('textarea', { id: 'p90-well', rows: '2', maxlength: '400' }, [c.well || ''])]),
+      h('label', {}, ['Support they need from you', h('textarea', { id: 'p90-help', rows: '2', maxlength: '400' }, [c.help || ''])]),
+      h('div', { class: 'end' }, [h('button', { class: 'cal-open', type: 'submit', text: c.r ? 'Save changes' : 'Save check-in' }), h('span', { role: 'status', text: state.planNote })])]);
+  }
+  view.appendChild(h('div', { class: 'p90-two' }, [form, h('div', {}, [
+    h('section', { class: 'card p90-ask' }, [h('h2', { text: 'Ask in this conversation' }), h('ol', {}, ASK[step].map(function (q) { return h('li', { text: q }); }))]),
+    h('section', { class: 'card p90-ask' }, [h('h2', { text: 'Progress so far' }), h('ul', {}, STOPS.slice(1).map(function (s, n) {
+      var k = p.checks[s.id];
+      return h('li', {}, [h('span', {}, [h('small', { text: s.label }), p.goals[n][0]]), h('span', { class: 'tag ' + (k ? RESULT[k.r][1] : stopState(p, s, TODAY) === 'late' ? 'crit' : ''), text: k ? RESULT[k.r][0] : STOP_WORD[stopState(p, s, TODAY)] })]);
+    }))]),
+    h('p', { class: 'muted p90-note', text: 'Demo people. This records goals, never a score for the person. Your changes stay in this browser.' })
+  ])]));
+}
+
 /* ===================================================== PAGE: SEARCH RESULTS */
 
 function renderSearch(view) {
@@ -2119,6 +2340,7 @@ function syncHash() {
   else if (state.page === 'cohorts') parts.push(state.layout);
   if (state.page === 'sessions' && state.sessionId) parts.push(state.sessionId);
   else if (state.page === 'sessions') parts.push(state.sessionLayout);
+  if (state.page === 'manager' && state.plan) parts.push(encodeURIComponent(state.plan));
   var next = parts.join('/').replace('#/', '#');
   if (location.hash !== next) {
     muteHash = true;
@@ -2134,9 +2356,10 @@ function readHash() {
   }
   var p = raw.split('/').filter(Boolean);
   var page = p[0];
-  if (['cohorts', 'analytics', 'sessions', 'fast-track'].indexOf(page) === -1) return false;
+  if (['cohorts', 'analytics', 'sessions', 'manager', 'fast-track'].indexOf(page) === -1) return false;
   state.page = page;
   state.cohort = null; state.sessionId = null;
+  state.plan = page === 'manager' && p[1] ? decodeURIComponent(p[1]) : null; state.planStep = null; state.planNote = '';
   if (page === 'cohorts' && !p[2]) state.layout = p[1] === 'list' ? 'list' : 'calendar';
   if (page === 'cohorts' && p[2]) {
     state.cohortKind = p[1] === 'offcycle' ? 'offcycle' : 'main';
@@ -2163,11 +2386,12 @@ function render() {
   var view = document.getElementById('view');
   clear(view);
 
-  var titles = { cohorts: 'Cohorts', analytics: 'Analytics', sessions: 'Mandatory Sessions', 'fast-track': 'Fast-Track Programme' };
+  var titles = { cohorts: 'Cohorts', analytics: 'Analytics', sessions: 'Mandatory Sessions', manager: 'First 90 Days', 'fast-track': 'Fast-Track Programme' };
   var crumbs = {
     cohorts: 'Who is joining, and what needs attention',
     analytics: 'Trends across the whole hiring population',
     sessions: 'Scheduled sessions, audiences and attendance',
+    manager: 'Goals and check-ins for hiring managers',
     'fast-track': 'A separate fast-track programme'
   };
 
@@ -2185,6 +2409,7 @@ function render() {
   if (state.page === 'cohorts')        state.cohort ? renderCohortDetail(view) : renderCohortsPage(view);
   else if (state.page === 'analytics') renderAnalytics(view);
   else if (state.page === 'sessions')  renderSessions(view);
+  else if (state.page === 'manager') renderFirst90(view);
   else if (state.page === 'fast-track') renderFastTrack(view);
 
   restoreFocus(focusId, caret);
@@ -2303,6 +2528,6 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = { addDays, ym, fmtDay, fmtMonthShort, cohortStatus, searchMatch,
                      tally, byCountDesc, readiness, groupReadiness, opDate,
                      trackedFor, hireFlags, attentionFor, ATTENTION_RULES, STEPS,
-                     monthGrid, addMonths, fmtTime, thisAndNext };
+                     monthGrid, addMonths, fmtTime, thisAndNext, stopState, planStatus, STOPS };
 }
 })();
