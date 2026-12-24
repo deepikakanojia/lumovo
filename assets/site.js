@@ -37,6 +37,55 @@ document.getElementById('year').textContent=new Date().getFullYear();
   })});
   sync();
 })();
+// Homepage slider: slide 1 (12% and 29%) plays for 6 seconds, slide 2 lasts as long as its video, then it starts again.
+(function(){
+  var box=document.getElementById('ob-sl');if(!box)return;
+  var tr=document.getElementById('sl-track'),ss=[].slice.call(tr.children),pp=[].slice.call(box.querySelectorAll('.sl-pp')),v=document.getElementById('sl-vid'),gap=box.querySelector('.gap'),nums=[].slice.call(gap.querySelectorAll('[data-n]'));
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,play=!calm,seen=false,cur=0,ms=0,last=0,raf=0,busy=0,fresh=false,settle,LEN=6000;
+  v.muted=true;box.classList.add('on');pp.forEach(function(b){b.hidden=false});
+  // a quiet copy of the other slide on each outer side, so both edges always look full
+  [[1,tr.firstChild],[0,null]].forEach(function(x){var k=ss[x[0]].cloneNode(true);k.classList.add('sl-x');k.inert=true;k.setAttribute('aria-hidden','true');k.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});k.querySelectorAll('video').forEach(function(e){e.removeAttribute('src');e.load()});tr.insertBefore(k,x[1])});
+  function mid(i){return ss[i].offsetLeft-(tr.clientWidth-ss[i].offsetWidth)/2}
+  function place(){busy=Date.now()+400;tr.scrollTo({left:mid(cur),behavior:'instant'})}
+  place();window.addEventListener('resize',place);
+  function count(){nums.forEach(function(b,i){var n=+b.dataset.n,t=Math.min(1,Math.max(0,(ms-300-400*i)/1800));b.textContent=Math.round(n*(1-Math.pow(1-t,3)))+'%'})}
+  function live(){return play&&seen&&!document.hidden&&!tr.querySelector('a:focus-visible')}
+  function begin(){ // start the current slide from the beginning
+    ms=0;
+    if(cur===0){v.pause();if(!calm){gap.classList.remove('run');void gap.offsetWidth;gap.classList.add('run');count()}}
+    else{fresh=true;try{v.currentTime=0}catch(e){}}
+  }
+  function mark(){
+    ss.forEach(function(s,i){s.inert=i!==cur});
+    box.classList.toggle('off',!play);pp.forEach(function(b){b.setAttribute('aria-label',play?'Pause slides':'Play slides')});
+  }
+  function show(i,scroll){
+    cur=(i+ss.length)%ss.length;
+    if(scroll){busy=Date.now()+900;tr.scrollTo({left:mid(cur),behavior:calm?'auto':'smooth'})}
+    begin();mark();
+  }
+  function tick(now){
+    raf=requestAnimationFrame(tick);
+    var dt=Math.min(100,now-last),on=live();last=now;
+    gap.style.setProperty('--s',on||!play?'running':'paused');
+    if(cur===0){if(on){ms+=dt;count();if(ms>=LEN)show(1,true)}}
+    else if(on){
+      if(v.ended&&!fresh){show(0,true);return}
+      if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+      if(!v.ended)fresh=false;
+      if(v.error){ms+=dt;if(ms>=LEN)show(0,true)}
+    }else if(!v.paused)v.pause();
+  }
+  tr.addEventListener('click',function(e){if(e.target===tr)show(cur+1,true)}); // the half-visible slide at the side
+  tr.addEventListener('scroll',function(){clearTimeout(settle);settle=setTimeout(function(){
+    if(Date.now()<busy)return;
+    var i=Math.abs(tr.scrollLeft-mid(1))<Math.abs(tr.scrollLeft-mid(0))?1:0;if(i!==cur)show(i,false);
+  },140)},{passive:true});
+  pp.forEach(function(b){b.addEventListener('click',function(){play=!play;mark()})});
+  function watch(on){seen=on;if(on&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}else if(!on&&raf){cancelAnimationFrame(raf);raf=0;v.pause()}}
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){var on=e[e.length-1].isIntersecting;if(on&&!ms&&cur===0)begin();watch(on)},{threshold:.35}).observe(tr);else watch(true);
+  mark();
+})();
 // Request form: composes an email in the visitor's own email app (no data is stored on this site).
 // "Register" links open the request form with the right option already chosen.
 (function(){

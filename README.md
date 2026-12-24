@@ -23,7 +23,7 @@ Skill Up. Grow Fast. Static site: plain HTML, CSS and JavaScript, no build step.
 | Privacy notice | `privacy.html` |
 
 Shared style and script for these three pages: `assets/site.css`, `assets/site.js`. The header and footer are repeated in each page.
-Logo mark: `assets/upleaf-mark.svg`.
+Logo: `assets/upleaf-logo.png` (full), `assets/upleaf-symbol.png` (leaf and arrow, for light backgrounds) and `assets/upleaf-icon.png` (browser tab). All three are cut from the official file; never redraw them.
 Business details (address, UEN, email, Calendly) appear in `index.html` (contact + footer), `privacy.html` and `leadership-lab/lead-with-confidence.html`.
 
 To do: add the French course and self-assessment when ready; have the privacy notice checked.
