@@ -14,15 +14,23 @@
     challenges:    {file:'challenges.html',     name:'Invent & Solve',               icon:'🧠', cls:'soft-purple', total:1, blurb:'Meet shapes you have never seen and invent your own solution.'}
   };
   /* Page order used by the pagination bar on every page. */
-  var ORDER = ['index','units','perimeter','area','quadrilaterals','circumference','sectors','practice-semicircle','volume','solids','challenges'];
-  var EXTRA = {index:'Home', 'practice-semicircle':'Practice: semicircle'};
+  var ORDER = ['index','shape-scientist-lab','units','perimeter','area','quadrilaterals','circumference','sectors','practice-semicircle','volume','solids','challenges'];
+  var EXTRA = {index:'Home', 'shape-scientist-lab':'Shape Scientist Lab', 'practice-semicircle':'Practice: semicircle'};
   var LV = [['Explorer',0],['Investigator',4],['Problem Solver',10],['Formula Inventor',17],['Master Mathematician',25]];
   var st = {done:{}, count:{}};
   try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) st = Object.assign(st, s); } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  /* Starter lab: a child finishes missions 1 to 7 of shape-scientist-lab.html before the topics open.
+     Children who already have topic stars, and browsers that cannot save, are never locked out. */
+  var CORE = 7;
+  function lab() { try { return JSON.parse(localStorage.getItem('ssl_done')) || {}; } catch (e) { return {}; } }
+  function labCore() { var d = lab(), n = 0; for (var i = 0; i < CORE; i++) if (d[i]) n++; return n; }
+  function canSave() { try { localStorage.setItem('fil.t', '1'); localStorage.removeItem('fil.t'); return true; } catch (e) { return false; } }
+  function topicStars() { var n = 0; for (var m in MODS) n += got(m); return n; }
+  function unlocked() { return !!st.open || labCore() >= CORE || topicStars() > 0 || !canSave(); }
   function mod() { return document.body.dataset.module; }
   function got(m) { return m === 'circumference' ? (st.count.circumference || 0) : Object.keys(st.done[m] || {}).length; }
-  function stars() { var n = 0; for (var m in MODS) n += got(m); return n; }
+  function stars() { return topicStars() + Object.keys(lab()).length; }
   function level() { var n = stars(), r = LV[0]; LV.forEach(function (l) { if (n >= l[1]) r = l; }); return r[0]; }
   function toast(t) { var e = document.getElementById('toast'); if (!e) { e = document.createElement('div'); e.id = 'toast'; e.className = 'toast'; e.setAttribute('role', 'status'); document.body.appendChild(e); } e.textContent = t; e.classList.add('show'); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove('show'); }, 2600); }
   function paint() {
@@ -38,12 +46,15 @@
       toast(first ? 'Mission saved! ⭐ ' + level() : 'Already saved. Keep exploring and explaining your thinking.');
     },
     report: function (m, n) { st.count[m] = n; save(); },
-    reset: function () { st.done = {}; st.count = {}; save(); }
+    unlocked: unlocked, labCore: labCore, CORE: CORE,
+    unlock: function () { st.open = 1; save(); },
+    reset: function () { st.done = {}; st.count = {}; st.open = 0; save(); try { localStorage.removeItem('ssl_done'); localStorage.removeItem('cdl'); } catch (e) {} }
   };
   window.complete = function (id) { FIL.complete(id); };
 
   /* ---------- pagination ---------- */
   function pageKey() { var seg = location.pathname.split('/').pop().replace(/\.html?$/, ''); return seg || 'index'; }
+  if (pageKey() !== 'index' && ORDER.indexOf(pageKey()) > 0 && !unlocked()) location.replace('index.html#start');
   function title(k) { return EXTRA[k] || (MODS[k] && MODS[k].name) || k; }
   function href(k) { return k + '.html'; }
   var css = document.createElement('style');
@@ -56,7 +67,7 @@
     '.card.wide{grid-column:1/-1!important}@media(max-width:700px){.pg-nums{display:none}.pager a{flex:1;justify-content:center}}';
   document.head.appendChild(css);
   function pager() {
-    var i = ORDER.indexOf(pageKey()); if (i < 0) return;
+    var i = ORDER.indexOf(pageKey()); if (i < 0 || (i === 0 && !unlocked())) return;
     var prev = ORDER[i - 1], next = ORDER[i + 1], nav = document.createElement('nav');
     nav.className = 'pager'; nav.setAttribute('aria-label', 'Page navigation');
     nav.innerHTML = (prev ? '<a rel="prev" href="' + href(prev) + '">← ' + title(prev) + '</a>' : '<span></span>') +

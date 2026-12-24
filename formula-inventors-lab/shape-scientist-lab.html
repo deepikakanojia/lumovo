@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shape Scientist Lab · Formula Inventors Lab</title>
+<meta name="description" content="A maths lab for ages 8 to 14. Children guess, test and explain what a unit is, how a moving dot makes a line, a surface and a cube, and why we measure with squares and cubes.">
+<style>
+:root{--ink:#20243a;--muted:#5b627c;--card:#fff;--bg:#fff;--grid:#ebe7f8;--a:#2fa79c;--b:#f58b3f;--c:#ffd04d;--ok:#22703f;--no:#b3261e;--m:#7357d8;--soft:#f3efff;--pal:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' aria-hidden='true'><circle cx='24' cy='24' r='21' fill='%23ff9a4d'/><circle cx='17' cy='21' r='3.200' fill='%2320243a'/><circle cx='31' cy='21' r='3.200' fill='%2320243a'/><circle cx='18' cy='20' r='1' fill='%23fff'/><circle cx='32' cy='20' r='1' fill='%23fff'/><path d='M16 29q8 8 16 0' fill='none' stroke='%2320243a' stroke-width='2.600' stroke-linecap='round'/></svg>")}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 92% 0,#fbd8e9 0,transparent 420px),radial-gradient(circle at 4% 0,#dcd5ff 0,transparent 460px),#fbfaff}
+main{max-width:900px;margin:auto;padding:18px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.home{font-weight:800;color:#5542a7;text-decoration:none;background:#fff;border:1px solid #e2dcfa;padding:9px 15px;border-radius:99px}
+.time{background:#ffe27a;color:#4d3700;font-weight:800;padding:8px 15px;border-radius:99px}
+h1{margin:18px 0 4px;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;letter-spacing:-.035em}h2{font-size:clamp(1.5rem,3.5vw,1.9rem);line-height:1.2;letter-spacing:-.02em;margin:2px 0 6px}h3{font-size:18px;margin:0 0 4px}p{margin:0 0 10px}
+.lead{color:var(--muted)}
+.path{background:#fff;border:1px solid #e8e5f2;border-radius:22px;padding:16px;margin:16px 0;box-shadow:0 12px 35px rgba(45,35,90,.08)}
+.path p{margin:0 0 10px;font-weight:700}.path .extra{margin-top:14px;padding-top:12px;border-top:1px solid #ece8f7}
+.stops{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.stops.core:before{content:"";position:absolute;left:7%;right:7%;top:25px;height:6px;border-radius:6px;background:linear-gradient(90deg,#3fae78 var(--done,0%),#e6e1f6 var(--done,0%))}
+.stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;font-size:14px;font-weight:700;color:var(--muted);line-height:1.2}
+.stop i{display:grid;place-items:center;width:54px;height:54px;max-width:100%;border-radius:50%;background:var(--s);border:3px solid var(--k);font-style:normal;font-size:24px;transition:transform .2s}
+.stop:hover{background:none}.stop:hover i{transform:translateY(-3px)}
+.stop[aria-pressed=true]{background:none;color:var(--ink)}.stop[aria-pressed=true] i{background:var(--k);box-shadow:0 0 0 5px var(--s)}
+.stop.done:after{content:"✓";position:absolute;top:-4px;right:calc(50% - 32px);width:22px;height:22px;border-radius:50%;background:#2f8a57;color:#fff;font-size:14px;line-height:22px;border:2px solid #fff;box-sizing:content-box}
+button{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid color-mix(in srgb,var(--m) 45%,#fff);border-radius:14px;padding:8px 16px;min-height:46px;cursor:pointer}
+button:hover{background:var(--soft)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #ffb400;outline-offset:3px}
+button[aria-pressed=true],button.main,.go{background:var(--m);border-color:var(--m);color:#fff}button.main:hover{filter:brightness(.93)}
+button.main{font-size:18px;padding:11px 22px;box-shadow:0 6px 16px color-mix(in srgb,var(--m) 35%,transparent)}
+button:disabled{opacity:.6;cursor:default}
+section{background:#fff;border:1px solid #e8e5f2;border-top:8px solid var(--m);border-radius:22px;padding:22px 24px;box-shadow:0 12px 35px rgba(45,35,90,.08)}
+svg{width:100%;max-width:560px;height:auto;display:block;margin:12px auto}svg text{fill:var(--ink);font-size:14px;font-weight:700}
+#p,.duo>div{background:#faf9ff;border-radius:18px}#p{padding:2px 8px}#p:empty{display:none}
+label{display:block;margin:6px 0;font-weight:600}input[type=range]{width:100%;height:30px;accent-color:var(--m)}
+.step{font-size:15px;color:var(--m);font-weight:800;margin:0}
+.q{font-size:20px;font-weight:700;line-height:1.35}
+.dot-pal{width:42px;height:42px;margin:0;flex:none}
+.say{position:relative;background:var(--soft);border-radius:18px;padding:13px 16px 13px 70px;margin:12px 0;min-height:66px}.say:before{content:"";position:absolute;left:15px;top:12px;width:42px;height:42px;background:var(--pal) center/contain no-repeat}
+.say button{margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.guess{border-top:2px dashed #e6e1f6;padding-top:12px;margin-top:4px;font-size:16px;color:var(--muted)}
+.idea{background:linear-gradient(140deg,#fff8df,#fff1c4);border:2px solid #ffdf7e;border-radius:20px;padding:18px 20px;margin:16px 0}
+.idea .big{font-size:22px;line-height:1.3;font-weight:800;margin-bottom:8px}.idea .step{color:#7a4a00}
+.goals{list-style:none;margin:10px 0;padding:0}.goals li{padding:3px 0 3px 30px;position:relative}.goals li:before{content:"☐";position:absolute;left:4px}.goals li.ok{color:var(--ok);font-weight:700}.goals li.ok:before{content:"☑"}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.duo>div{padding:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0;padding:0;list-style:none;font-size:16px;font-weight:600}.yes{color:var(--ok)}.nope{color:var(--no)}
+.end{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.won{position:relative;overflow:hidden;color:#fff;background:linear-gradient(130deg,#5a3fc4,#8a4fd0 55%,#d95d91);border-radius:20px;padding:24px;margin:16px 0;text-align:center}.won h3{font-size:26px;line-height:1.2;margin:0 0 6px}.won .dot-pal{width:70px;height:70px;margin:0 auto 10px}
+.go{display:inline-block;background:#ffe27a;color:#3d2c00;text-decoration:none;font-weight:800;font-size:18px;padding:12px 24px;border-radius:14px;margin-top:6px}
+.won s{position:absolute;top:-16px;width:10px;height:16px;border-radius:3px;animation:fall 2.8s ease-in forwards}@keyframes fall{to{transform:translateY(420px) rotate(540deg);opacity:.2}}
+textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px dashed #cfc5f5;border-radius:16px;padding:12px}
+details{margin:12px 0}summary{cursor:pointer;padding:8px 0;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+@media(max-width:620px){svg text{font-size:17px}.stop span{display:none}.stop i{width:42px;height:42px;font-size:19px}.stops.core:before{top:18px}.stop.done:after{right:calc(50% - 26px);width:18px;height:18px;line-height:18px;font-size:12px}.path{padding:14px 10px}section{padding:18px 16px}.duo{gap:8px}.duo>div{padding:9px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.won s{display:none}}
+</style></head><body><main>
+<div class="top"><a class="home" href="index.html">← Formula Inventors Lab</a><span class="time">⏱ About 15 minutes</span></div>
+<h1>Shape Scientist Lab</h1><p class="lead">Start here. Guess first, test it, then say why.</p>
+<nav class="path" id="nav" aria-label="Missions"></nav><section id="s"></section>
+<h2 style="font-size:18px;margin-top:22px"><label for="nb">My scientist notebook</label></h2>
+<textarea id="nb" rows="3" placeholder="I guessed… I saw… I think it happens because…"></textarea>
+<details><summary>For teachers and parents</summary>
+<p>Every mission follows <b>guess, test, explain</b>. Let the child guess and struggle a little before you name the rule. Praise the reason and the changed mind, not speed.</p>
+<p><b>Ages 8 to 10:</b> missions 1 to 7 with real objects. <b>Ages 11 to 14:</b> all missions, with the extra challenges.</p>
+<table><tr><th>A child may think</th><th>Ask this</th><th>Mission</th></tr>
+<tr><td>A unit is just the letters after a number</td><td>What did you call "one"?</td><td>1</td></tr>
+<tr><td>A longer line is 2D</td><td>Did it get a new direction?</td><td>2, 3</td></tr>
+<tr><td>Metres can measure a floor</td><td>How wide is a line?</td><td>4</td></tr>
+<tr><td>Only squares can cover a floor</td><td>Which other shapes left no gaps?</td><td>5, 6</td></tr>
+<tr><td>Area means length × width, always</td><td>What about a puddle?</td><td>8</td></tr>
+<tr><td>Count only the cubes you can see</td><td>What is behind them?</td><td>7</td></tr>
+<tr><td>Same fence means same field</td><td>Can you make a thin one?</td><td>10</td></tr></table></details>
+</main><script>
+const $=i=>document.getElementById(i),S=$('s'),still=matchMedia('(prefers-reduced-motion: reduce)');
+const btns=(a,f)=>a.map((t,i)=>`<button onclick="${f}(${i})">${t}</button>`).join('');
+const pts=a=>a.map(p=>p.map(v=>+v.toFixed(2)).join()).join(' ');
+const poly=(p,c,o=.45,x='')=>`<polygon points="${typeof p=='string'?p:pts(p)}" fill="var(${c})" fill-opacity="${o}" stroke="var(--ink)" stroke-linejoin="round" ${x}/>`;
+const line=(p,q,c='--b',w=6,x='')=>`<path d="M${p}L${q}" stroke="var(${c})" stroke-width="${w}" stroke-linecap="round" fill="none" ${x}/>`;
+const dot=(p,r=7,c='--b')=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="var(${c})"/>`;
+const txt=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const svg=(h,x,l='Experiment picture')=>`<svg viewBox="0 0 400 ${h}" role="img" aria-label="${l}">${x}</svg>`;
+const press=(sel,i)=>S.querySelectorAll(sel+' button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j));
+const say=h=>{$('m').innerHTML=h};
+const goals=a=>a.map(g=>`<li class="${g[1]?'ok':''}">${g[0]}</li>`).join('');
+const slider=(t,k,min,max,v,f)=>`<label>${t}: <b id="v${k}">${v}</b><input type="range" min="${min}" max="${max}" value="${v}" oninput="$('v${k}').textContent=this.value;${f}('${k}',+this.value)"></label>`;
+// One animation at a time. Starting a new one, or leaving the mission, stops the old one.
+let tok=0;
+function run(ms,f,end){const k=++tok;if(still.matches){f(1);end&&end();return}const s=performance.now();
+(function g(){if(k!=tok)return;const t=Math.min(1,(performance.now()-s)/ms);f(t);t<1?requestAnimationFrame(g):end&&end()})()}
+
+/* 1. What is a unit? */
+const U=[['A child\'s hand',15],['A grown-up\'s hand',20],['A book',30],['1 metre stick',100]];let seen1={};
+function unit(){seen1={};$('x').innerHTML=`<p>Pick something. Call it <b>one</b>. Lay it again and again.</p><div class="row" id="r">${btns(U.map(u=>u[0]),'lay')}</div><div id="p"></div><div class="say" id="m" aria-live="polite">Which one will you use?</div>`;table(0,0)}
+function table(i,t){const w=U[i][1]*3,n=120/U[i][1];let p='';for(let k=0;k<Math.min(n,t*n);k++){const x=20+k*w,W=Math.min(w,380-x);p+=`<rect x="${x}" y="42" width="${W}" height="30" rx="6" fill="var(${k%2?'--c':'--b'})" fill-opacity="${W<w?.35:.75}" stroke="var(--ink)" ${W<w?'stroke-dasharray="4"':''}/>`+(W<w?'':txt(x+w/2,62,k+1))}
+$('p').innerHTML=svg(150,p+`<rect x="20" y="78" width="360" height="14" rx="3" fill="var(--a)"/><path d="M40 92V140M360 92V140" stroke="var(--a)" stroke-width="10"/>`,'A table being measured')}
+function lay(i){press('#r',i);seen1[i]=1;const n=120/U[i][1];say('Counting…');run(300*Math.ceil(n)+300,t=>table(i,t),()=>{say(i==3?`<b>1 metre</b> and a bit more: 1 m and 20 cm. Everyone in the world gets this answer.`:`The table is <b>${n}</b> of these. ${Object.keys(seen1).length>1?'Same table, new number! Did the table change?':'Now try another one.'}`);if(Object.keys(seen1).length>1)win()})}
+
+/* 2. A dot makes a line, a surface, a cube */
+const P2=(x,y,z)=>[190-x*110+y*110,120+x*55+y*55-z*110].map(v=>+v.toFixed(1));
+const face=(a,c,o)=>poly(a.map(v=>P2(...v)),'--card',1)+poly(a.map(v=>P2(...v)),c,o);
+let st=0;
+function move(){st=0;$('x').innerHTML=`<div class="row" id="r"><button onclick="mv(1)">1. Move the dot</button><button onclick="mv(2)">2. Roll the line</button><button onclick="mv(3)">3. Lift the square</button></div><div class="row"><button id="tk" onclick="mv(4)">Trick: push the line along itself</button><button onclick="move()">Start again</button></div><div id="p"></div><div class="say" id="m" aria-live="polite"></div>`;d2(0,0);bt2();say('<b>A dot.</b> It tells you <b>where</b>. It has no length. Move it!')}
+function bt2(){S.querySelectorAll('#r button').forEach((b,i)=>b.disabled=i!=st);$('tk').disabled=st!=1}
+function d2(n,t){let p='';const O=P2(0,0,0);
+// faint paper
+p+=poly([[-.25,-.25,0],[1.6,-.25,0],[1.6,1.6,0],[-.25,1.6,0]].map(v=>P2(...v)),'--grid',.5);
+if(n==1)p+=line(O,P2(t,0,0))+dot(P2(t,0,0),9)+dot(O,5);
+if(n==4)p+=line(O,P2(1+t*.45,0,0))+dot(O,5);
+if(n==2){p+=face([[0,0,0],[1,0,0],[1,t,0],[0,t,0]],'--a',.6)+line(P2(0,t,0),P2(1,t,0),'--b',13);
+for(let k=0;k<4;k++){const f=((t*3+k/4)%1);p+=line(P2(.06,t,0).map((v,i)=>v+(i?f*10-5:0)),P2(.94,t,0).map((v,i)=>v+(i?f*10-5:0)),'--ink',1,'stroke-opacity=".5"')}}
+if(n==3){p+=face([[0,0,0],[1,0,0],[1,1,0],[0,1,0]],'--a',.6);if(t>0)p+=face([[1,0,0],[1,1,0],[1,1,t],[1,0,t]],'--b',.7)+face([[0,1,0],[1,1,0],[1,1,t],[0,1,t]],'--c',.8);p+=face([[0,0,t],[1,0,t],[1,1,t],[0,1,t]],'--a',.85)}
+if(n==0)p+=dot(O,9);
+if(t==1){const q=P2(.5,0,0);if(n==1||n==2)p+=txt(q[0]-28,q[1]-6,'1 m');if(n==2){const r=P2(0,.5,0);p+=txt(r[0]+28,r[1]-6,'1 m')}
+if(n==3){const a=P2(1,.5,0),b=P2(.5,1,0),c=P2(0,1,.5);p+=txt(a[0]-22,a[1]+20,'1 m')+txt(b[0]+22,b[1]+20,'1 m')+txt(c[0]+22,c[1],'1 m')}}
+$('p').innerHTML=svg(300,p,'A dot, line, square or cube being drawn')}
+function mv(n){S.querySelectorAll('.row button').forEach(b=>b.disabled=true);say(['','The dot moves in one direction…','A painted pencil rolls sideways…','The square goes straight up…','The line slides the same way it points…'][n]);
+run(1900,t=>d2(n,t),()=>{if(n<4)st=n;bt2();$('tk').nextSibling.disabled=false;
+say(['','<b>1 direction makes a line (1D).</b> Measure it with a length: <b>1 metre, 1 m</b>.','<b>2 directions make a surface (2D).</b> Measure it with a small surface: <b>1 square metre, 1 m²</b>. The little 2 means two directions.','<b>3 directions fill space (3D).</b> Measure it with a small block: <b>1 cubic metre, 1 m³</b>. The little 3 means three directions.','<b>Still 1D!</b> It only got longer. To make a surface you need a <b>new</b> direction. Now roll it.'][n]);
+if(n==3)win()})}
+
+/* 3. Room corner */
+const P3=(x,y,z)=>[200-x*36+y*36,165+x*18+y*18-z*34];
+const DN=['Along wall A','Along wall B','Up'];let on,q3,far,seen3;
+function room(){on=[0,0,0];q3=[2,2,2];far=0;seen3={};$('x').innerHTML=`<p>Find a real corner of your room and look at it. Now switch on directions.</p><div class="row" id="r">${btns(DN,'turnOn')}</div><div id="p"></div><div class="say" id="m" aria-live="polite"></div><div id="sl"></div>`;rdraw()}
+function turnOn(i){on[i]=1-on[i];if(!on[0])far=0;S.querySelectorAll('#r button').forEach((b,j)=>b.setAttribute('aria-pressed',!!on[j]));
+$('sl').innerHTML=DN.map((t,j)=>on[j]?slider('Steps '+['along wall A','along wall B','up'][j],j,0,4,q3[j],'ball'):'').join('')+(on[0]?`<button onclick="far=1-far;rdraw()">Start counting from the other end of wall A</button>`:'');rdraw()}
+function ball(k,v){q3[k]=v;rdraw()}
+function rdraw(){const s=a=>a.map(v=>P3(...v)),n=on[0]+on[1]+on[2],f=(a,b)=>on[a]&&on[b]?.6:.1;
+const b=q3.map((v,i)=>on[i]?v:0),B=P3(...b),z=far?[4,0,0]:[0,0,0],Z=P3(...z);
+const ax=[[4,0,0],[0,4,0],[0,0,4]];
+$('p').innerHTML=svg(325,poly(s([[0,0,0],[4,0,0],[4,0,4],[0,0,4]]),'--a',f(0,2))+poly(s([[0,0,0],[0,4,0],[0,4,4],[0,0,4]]),'--c',f(1,2))+poly(s([[0,0,0],[4,0,0],[4,4,0],[0,4,0]]),'--b',f(0,1))
++ax.map((a,i)=>on[i]?line(P3(0,0,0),P3(...a),'--ink',5):'').join('')+(n==3?`<path d="M${P3(b[0],b[1],0)}L${B}" stroke="var(--ink)" stroke-dasharray="4"/>`:'')+dot(Z,6,'--ink')+dot(B,11)+txt(...P3(2,0,2),on[0]&&on[2]?'wall':'')+txt(...P3(0,2,2),on[1]&&on[2]?'wall':'')+txt(...P3(3.3,3.3,0),on[0]&&on[1]?'floor':'')+txt(Z[0]+(far?-14:0),Z[1]+(far?0:22),'0'),'A room corner with three directions');
+const d=b.map((v,i)=>i==0&&far?4-v:v).filter((v,i)=>on[i]).join(', ');seen3[n]=1;
+say(['No direction yet. The ball is stuck on one <b>point</b>.',`<b>1 direction: a line.</b> The ball can only slide along it. One number finds it: <b>(${d})</b>`,`<b>2 directions: a flat surface, called a plane.</b> Two numbers find the ball: <b>(${d})</b>`,`<b>3 directions: the whole room.</b> Three numbers find the ball: <b>(${d})</b>`][n]);
+if(seen3[1]&&seen3[2]&&seen3[3])win()}
+
+/* 4. Can string measure cloth? */
+const TH=[['Rope, 1 cm thick',10,14],['Wool, 2 mm',2,8],['Sewing thread, 0.5 mm',.5,4.5]];let tried;
+function thread(){tried={};$('x').innerHTML=`<p>This cloth is 1 m by 1 m. Cover it with 1 m strings, side by side.</p><div class="row" id="r">${btns(TH.map(t=>t[0]),'thr')}</div><div id="p"></div><div class="say" id="m" aria-live="polite">Pick a string and test it.</div><ul class="goals" id="g"></ul>`;tdraw(0,0)}
+function tdraw(i,t){const g=TH[i][2],n=Math.floor(200/g);let p='<rect x="100" y="5" width="200" height="200" fill="var(--grid)" stroke="var(--ink)"/>';for(let k=0;k<n*t;k++)p+=`<rect x="100" y="${5+k*200/n}" width="${200*Math.min(1,n*t-k)}" height="${200/n-1.2}" fill="var(${k%2?'--a':'--b'})"/>`;
+$('p').innerHTML=svg(232,p+txt(200,226,'1 m (strings drawn bigger than real)'),'Strings covering a square cloth')}
+function thr(i){press('#r',i);say('Covering…');run(1800,t=>tdraw(i,t),()=>{const n=(1000/TH[i][1]).toLocaleString('en');tried[i]=n;say(`You used <b>${n} strings</b>. That is <b>${n} metres</b> of string. The cloth did not change.`);
+$('g').innerHTML=goals(TH.map((h,j)=>[h[0]+': '+(tried[j]?tried[j]+' m of string':'not tested yet'),tried[j]]));
+if(Object.keys(tried).length==3){say('One cloth, three answers: <b>100 m, 500 m and 2,000 m</b>. So metres of string cannot tell us how big a surface is.');win()}})}
+
+/* 5. Cover the floor */
+const CK=['No gaps','Fits the straight walls','Easy rows and columns','Same after a quarter turn'];
+const T=[['Square',[1,1,1,1],'24 squares, no gaps. It passes every test.'],['Circle',[0,0,1,1],'24 circles, but about one fifth of the floor stays empty. The gaps are never counted.'],['2 × 1 rectangle',[1,1,1,0],'12 rectangles, no gaps. It works! But turn it, and it lies a different way.'],['Triangle',[1,1,0,0],'48 triangles, no gaps. It works, but you count them in pairs.'],['Hexagon',[1,0,0,0],'']];let seen5;
+function cover(){seen5={};$('x').innerHTML=`<p>The floor is 6 m by 4 m. Choose a tile.</p><div class="row" id="r">${btns(T.map(t=>t[0]),'tile')}</div><div id="p"></div><ul class="chips" id="g"></ul><div class="say" id="m" aria-live="polite">Test at least three shapes.</div>`;$('p').innerHTML=svg(215,floor(''))}
+const floor=p=>`<defs><clipPath id="fl"><rect x="50" y="7" width="300" height="200"/></clipPath></defs><rect x="50" y="7" width="300" height="200" fill="var(--grid)"/><g clip-path="url(#fl)">${p}</g><rect x="50" y="7" width="300" height="200" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+function tiles(k){const a=[];
+if(k==4){const R=50/Math.sqrt(3);for(let r=0;r<6;r++)for(let c=0;c<7;c++){const x=75+c*50-(r%2)*25,y=7+R/2+r*R*1.5,h=[0,1,2,3,4,5].map(i=>[x+R*Math.sin(i*Math.PI/3),y-R*Math.cos(i*Math.PI/3)]);
+if(x-25>349||x+25<51||y-R>206)continue;const cut=h.some(v=>v[0]<49.9||v[0]>350.1||v[1]<6.9||v[1]>207.1);a.push([poly(h,cut?'--b':'--a',.6),cut])}return a}
+for(let r=0;r<4;r++)for(let c=0;c<6;c++){const x=50+c*50,y=7+r*50;
+if(k==0)a.push([poly([[x,y],[x+50,y],[x+50,y+50],[x,y+50]],'--a',.6)]);
+if(k==1)a.push([`<circle cx="${x+25}" cy="${y+25}" r="25" fill="var(--a)" fill-opacity=".7" stroke="var(--ink)"/>`]);
+if(k==2&&c%2==0)a.push([poly([[x,y],[x+100,y],[x+100,y+50],[x,y+50]],'--a',.6)]);
+if(k==3)a.push([poly([[x,y],[x+50,y],[x,y+50]],'--a',.6)],[poly([[x+50,y],[x+50,y+50],[x,y+50]],'--c',.6)])}return a}
+function tile(k){press('#r',k);say('Covering…');$('g').innerHTML='';const a=tiles(k),cut=a.filter(t=>t[1]).length;
+run(1700,t=>{$('p').innerHTML=svg(215,floor(a.slice(0,Math.ceil(a.length*t)).map(v=>v[0]).join('')),'Tiles covering a floor')},()=>{$('g').innerHTML=CK.map((c,i)=>T[k][1][i]?`<li class="yes">✓ ${c}</li>`:`<li class="nope">✗ ${c}</li>`).join('');
+say(k==4?`No gaps, like a honeycomb. But only ${a.length-cut} are whole. ${cut} must be <b>cut</b> at the walls.`:T[k][2]);seen5[k]=1;if(Object.keys(seen5).length>2)win()})}
+
+/* 6. Square or rectangle? */
+let F,ga;
+function duel(){F={l:5,w:3,turn:0};ga=[0,0,0];$('x').innerHTML=`<p>The same floor, covered two ways. Change the floor. Turn the rectangles.</p>${slider('Length in metres','l',1,6,5,'fl6')}${slider('Width in metres','w',1,5,3,'fl6')}<div class="row"><button onclick="F.turn=1-F.turn;ddraw()">Turn the rectangles ↻</button></div><div class="duo"><div id="A"></div><div id="B"></div></div><ul class="goals" id="g"></ul><div class="say" id="m" aria-live="polite"></div>`;ddraw()}
+function fl6(k,v){F[k]=v;ddraw()}
+function ddraw(){const {l,w,turn}=F,c=30,D=turn?w:l,o=turn?l:w,wh=Math.floor(D/2)*o,hf=(D%2)*o,tot=wh+hf/2;let a='',b='';const re=(x,y,W,H,cl,x2='')=>`<rect x="${x*c+3}" y="${y*c+3}" width="${W*c}" height="${H*c}" fill="var(${cl})" fill-opacity=".55" stroke="var(--ink)" stroke-width="1.5" ${x2}/>`;
+for(let i=0;i<l;i++)for(let j=0;j<w;j++)a+=re(i,j,1,1,'--a');
+for(let i=0;i<D;i+=2)for(let j=0;j<o;j++){const s=Math.min(2,D-i);b+=turn?re(j,i,1,s,s<2?'--b':'--c',s<2?'stroke-dasharray="4 3"':''):re(i,j,s,1,s<2?'--b':'--c',s<2?'stroke-dasharray="4 3"':'')}
+const v=(x,t)=>`<svg viewBox="0 0 186 156" role="img" aria-label="${t}">${x}</svg>`;
+$('A').innerHTML=`<h3>1 × 1 squares</h3>${v(a,'Floor covered with squares')}<b>${l*w}</b> squares<br>${l} × ${w} = ${l*w} <span class="yes">✓ matches</span>`;
+$('B').innerHTML=`<h3>2 × 1 rectangles</h3>${v(b,'Floor covered with rectangles')}<b>${wh}</b> whole${hf?` + <b>${hf}</b> cut in half`:''} = <b>${Math.floor(tot)||''}${tot%1?'½':''}</b><br>${l} × ${w} = ${l*w} <span class="nope">✗ no match</span>`;
+if(hf&&F.was&&F.was.l==l&&F.was.w==w&&F.was.turn!=turn&&!F.was.hf)ga[0]=1;if(!hf&&F.was&&F.was.l==l&&F.was.w==w&&F.was.turn!=turn&&F.was.hf)ga[0]=1;
+if(l%2&&w%2&&F.was&&F.was.l==l&&F.was.w==w&&F.was.turn!=turn)ga[1]=1;if(l==6&&w==4)ga[2]=1;F.was={l,w,turn,hf};
+$('g').innerHTML=goals([['Find a floor where turning the rectangles stops the cutting',ga[0]],['Find a floor where both ways need cutting (turn to check)',ga[1]],['Make the 6 by 4 floor. Turn it. Is the number the same?',ga[2]]]);
+say(`To count rectangles you need <b>two rulers</b>: a 2 m ruler one way and a 1 m ruler the other. For squares, <b>one 1 m ruler works both ways</b>.`);if(ga[0]&&ga[1]&&ga[2])win()}
+
+/* 7. Fill the box */
+let B7,shp;const LC=['--a','--c','--b'];
+function box(){B7={l:3,w:2,h:2};shp=0;$('x').innerHTML=`<p>Each cube is 1 m long, 1 m wide and 1 m high. Each layer has its own colour.</p>${slider('Length','l',1,4,3,'bx')}${slider('Width','w',1,3,2,'bx')}${slider('Height','h',1,3,2,'bx')}<div class="row" id="r">${btns(['1 row','1 layer','Fill the box','Try balls'],'fill')}</div><div id="p"></div><div class="say" id="m" aria-live="polite">Fill one row first.</div>`;bdraw(0,0)}
+function bx(k,v){tok++;B7[k]=v;press('#r',-1);bdraw(0,0);say('New box! Guess the number, then fill it.')}
+function bdraw(n,balls){const {l,w,h}=B7,c=32,P=(x,y,z)=>[190-x*c*.87+y*c*.87,120+x*c*.5+y*c*.5-z*c],f=(a,cl,o)=>poly(a.map(v=>P(...v)),cl,o);let a=[];
+for(let z=0;z<h;z++)for(let y=0;y<w;y++)for(let x=0;x<l;x++)a.push([x,y,z]);a=a.slice(0,n).sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2]);
+let p=f([[0,0,0],[l,0,0],[l,w,0],[0,w,0]],'--grid',1)+f([[0,0,0],[l,0,0],[l,0,h],[0,0,h]],'--grid',.35)+f([[0,0,0],[0,w,0],[0,w,h],[0,0,h]],'--grid',.35);
+for(const [x,y,z] of a){const C=LC[z];if(balls){const q=P(x+.5,y+.5,z+.5);p+=`<circle cx="${q[0]}" cy="${q[1]}" r="${c*.5}" fill="var(${C})" stroke="var(--ink)"/>`;continue}
+const back=(g,o)=>f(g,'--card',1)+f(g,C,o);p+=back([[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]],.55)+back([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]],.95)+back([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]],.75)}
+$('p').innerHTML=svg(245,p,'A box being filled')}
+function fill(i){press('#r',i);const {l,w,h}=B7,n=[l,l*w,l*w*h,l*w*h][i],hid=(l-1)*(w-1)*(h-1);say('Filling…');run(Math.min(3200,500+n*150),t=>bdraw(Math.ceil(n*t),i==3),()=>{
+say([`One row: <b>${l} cubes</b>.`,`One layer: ${l} × ${w} = <b>${l*w} cubes</b>.`,`${h} layer${h>1?'s':''} of ${l*w}: ${l} × ${w} × ${h} = <b>${n} cubes = ${n} m³</b>. ${hid?`You can see ${n-hid}. <b>${hid} ${hid>1?'are':'is'} hiding</b> behind!`:'No cubes are hiding in this box.'}`,`${n} balls fit in rows, but almost <b>half the space is empty air</b> between them. Balls miss it. Cubes do not.`][i]);if(i==2)win()})}
+
+/* 8. No formula */
+let gs,seen8;const R8=a=>1.95+.38*Math.sin(2*a+.6)+.3*Math.sin(3*a+1.9)+.14*Math.sin(5*a);
+const inB=(x,y)=>{const X=(x-4)/1.45,Y=y-2.75;return Math.hypot(X,Y)<=R8(Math.atan2(Y,X))};
+function noform(){seen8={};$('x').innerHTML=`<div class="row" id="k">${btns(['A puddle (surface)','A stone (space)'],'nf')}</div><div id="y"></div>`;nf(0)}
+function nf(i){tok++;press('#k',i);if(!i){$('y').innerHTML=`<p>Lay square tiles over the puddle. Choose the tile size.</p><div class="row" id="r">${btns(['1 m squares','½ m squares','¼ m squares'],'pud')}</div><div id="p"></div><div class="say" id="m" aria-live="polite">Choose a tile size.</div>`;pdraw(0)}
+else{$('y').innerHTML=`<p>This tank is 10 cm by 10 cm. So each 1 cm of water is a layer of 100 cubes of 1 cm³.</p><div class="row"><button onclick="drop()">Drop the stone in</button></div><div id="p"></div><div class="say" id="m" aria-live="polite">What will the water do?</div>`;wdraw(0)}}
+function pdraw(s){let p='',i=0,t=0;const c=48;if(s)for(let x=0;x<8;x+=s)for(let y=0;y<5.5;y+=s){let k=0;for(let a=0;a<=8;a++)for(let b=0;b<=8;b++)k+=inB(x+s*a/8,y+s*b/8);if(!k)continue;t++;const full=k==81;i+=full;p+=`<rect x="${8+x*c}" y="${8+y*c}" width="${s*c}" height="${s*c}" fill="var(${full?'--a':'--b'})" fill-opacity="${full?.6:.35}" stroke="var(--ink)" stroke-width=".7"/>`}
+const o=[];for(let a=0;a<6.28;a+=.05)o.push([8+(4+1.45*R8(a)*Math.cos(a))*c,8+(2.75+R8(a)*Math.sin(a))*c]);
+$('p').innerHTML=svg(285,poly(o,'--a',.25,'stroke="none"')+p+`<polygon points="${pts(o)}" fill="none" stroke="var(--ink)" stroke-width="3"/>`,'A puddle covered with squares');return[i*s*s,t*s*s]}
+function pud(i){press('#r',i);const s=[1,.5,.25][i],[a,b]=pdraw(s);seen8[i]=1;const f=v=>+v.toFixed(1);say(`Squares fully inside: ${f(a)} m². With the edge squares too: ${f(b)} m².<br>So the puddle is <b>between ${f(a)} and ${f(b)} m²</b>. ${i<2?'Try smaller squares.':'Smaller squares, closer answer!'}`);if(seen8[0]&&seen8[1]&&seen8[2])win()}
+function wdraw(t){const fall=Math.min(1,t*1.6),dip=Math.max(0,Math.min(1,(t-.32)/.3)),c=15,b=225,lv=8+3*dip,y=30+fall*fall*165;let g='';for(let i=0;i<=14;i+=2)g+=`<path d="M125 ${b-i*c}h8" stroke="var(--ink)"/>`+txt(118,b-i*c+5,i,'end');
+$('p').innerHTML=svg(250,`<rect x="126" y="${b-lv*c}" width="148" height="${lv*c}" fill="var(--a)" fill-opacity=".45"/>${dip?`<rect x="126" y="${b-lv*c}" width="148" height="${3*dip*c}" fill="var(--c)" fill-opacity=".7"/>`:''}<path d="M125 12V${b}H275V12" fill="none" stroke="var(--ink)" stroke-width="3"/>${g}<path transform="translate(200 ${y})" d="M-32 16L-36 -4L-14 -24L16 -20L36 -2L28 20L0 28Z" fill="var(--b)" stroke="var(--ink)" stroke-width="2"/>`+txt(200,246,'height in cm'),'A stone dropping into a tank of water')}
+function drop(){say('Watch the water…');run(2200,wdraw,()=>{say('The water went up from 8 cm to 11 cm. That is <b>3 new layers of 100 cubes = 300 cm³</b>. The stone pushed the water up, so the stone takes up 300 cm³.');win()})}
+
+/* 9. How it began */
+const H=[['Body units','People measured with their bodies. In Egypt a <b>cubit</b> was elbow to fingertip. What is the problem?','<path d="M90 120H250" stroke="var(--b)" stroke-width="26" stroke-linecap="round"/><path d="M250 112h52M250 120h60M250 128h50" stroke="var(--b)" stroke-width="8" stroke-linecap="round"/><path d="M90 120V40" stroke="var(--b)" stroke-width="30" stroke-linecap="round"/><path d="M78 165H312M78 157v16M312 157v16" stroke="var(--ink)" stroke-width="2"/>'+txt(195,190,'1 cubit')],
+['One fair cubit','Arms are different! So builders used one agreed length, the <b>royal cubit</b>, about 52 cm. Now it was a unit of <b>measurement</b>.','<rect x="50" y="80" width="300" height="34" fill="var(--c)" stroke="var(--ink)" stroke-width="2"/>'+[1,2,3,4,5,6].map(i=>`<path d="M${50+i*300/7} 80v18" stroke="var(--ink)" stroke-width="2"/>`).join('')+txt(200,145,'royal cubit = 7 palms, about 52 cm')],
+['Ropes on the land','The Nile flooded the farms every year. Surveyors used <b>ropes with knots</b> to measure the land. A rope has 1 direction.','<rect x="0" y="140" width="400" height="60" fill="var(--a)" fill-opacity=".4"/><path d="M50 100Q200 122 350 100" fill="none" stroke="var(--b)" stroke-width="5"/>'+[0,1,2,3,4,5,6].map(i=>dot([50+i*50,100+22*(1-((i-3)/3)**2)*.5],8)).join('')+txt(200,70,'equal spaces between the knots')],
+['A square of land','A field has 2 directions. So they used a square: 100 cubits by 100 cubits. It was called a <b>setat</b>.','<rect x="120" y="14" width="150" height="150" fill="var(--a)" fill-opacity=".5" stroke="var(--ink)" stroke-width="3"/>'+txt(195,95,'1 setat')+txt(195,186,'100 cubits')+txt(280,95,'100 cubits','start')],
+['One metre for everyone','In the 1790s, France made the <b>metre</b>. It came from the size of the Earth: the North Pole to the equator, cut into 10 million parts.','<circle cx="200" cy="100" r="80" fill="var(--a)" fill-opacity=".4" stroke="var(--ink)" stroke-width="2"/><path d="M120 100H280" stroke="var(--ink)" stroke-dasharray="5"/><path d="M200 20A80 80 0 0 1 280 100" fill="none" stroke="var(--b)" stroke-width="7"/>'+txt(200,14,'North Pole')+txt(290,105,'equator','start')],
+['Light keeps the metre','Since 1983 we use light. A metre is how far light goes in <b>1/299,792,458 of a second</b>. It is the same everywhere.','<circle cx="60" cy="100" r="22" fill="var(--c)" stroke="var(--ink)" stroke-width="2"/><path d="M90 100H340" stroke="var(--c)" stroke-width="10" stroke-linecap="round"/><path d="M90 135H340M90 127v16M340 127v16" stroke="var(--ink)" stroke-width="2"/>'+txt(215,160,'1 metre')]];let hi;
+function hist(){hi=0;hshow()}
+function hshow(){const h=H[hi];$('x').innerHTML=`<p class="step">Story ${hi+1} of ${H.length}</p><h3>${h[0]}</h3>${svg(205,h[2],h[0])}<div class="say" id="m" aria-live="polite">${h[1]}</div><div class="row"><button onclick="hi--;hshow()" ${hi?'':'disabled'}>← Before</button><button onclick="hi++;hshow()" ${hi<H.length-1?'':'disabled'}>Then what? →</button></div>`;if(hi==H.length-1)win()}
+
+/* 10. Fence or field */
+let L,W,gf;
+function farmer(){L=4;W=2;gf=[0,0,0];$('x').innerHTML=`<p>Each flower needs a 1 m × 1 m square of soil.</p>${slider('Length in metres','L',1,12,4,'fm')}${slider('Width in metres','W',1,6,2,'fm')}<div id="p"></div><div class="say" id="m"></div><ul class="goals" id="g"></ul>`;farm()}
+function fm(k,v){k=='L'?L=v:W=v;farm()}
+function farm(){let p='';for(let i=0;i<L;i++)for(let j=0;j<W;j++)p+=`<rect x="${i*31+14}" y="${j*31+12}" width="31" height="31" fill="var(--a)" fill-opacity=".3" stroke="var(--ink)"/><text x="${i*31+29.5}" y="${j*31+34}" text-anchor="middle" style="font-size:18px">🌼</text>`;
+$('p').innerHTML=svg(210,p+`<rect x="14" y="12" width="${L*31}" height="${W*31}" fill="none" stroke="var(--b)" stroke-width="5"/>`,'A flower field with a fence');const A=L*W,Fc=2*(L+W);if(A==12)gf[0]=1;if(A==12&&Fc==14)gf[1]=1;if(Fc==16)gf['s'+A]=1;gf[2]=Object.keys(gf).filter(k=>k[0]=='s').length>1;
+say(`Flowers (surface): ${L} × ${W} = <b>${A} m²</b><br>Fence (length around): <b>${Fc} m</b>`);$('g').innerHTML=goals([['Grow exactly 12 flowers',gf[0]],['Grow 12 flowers with the shortest fence',gf[1]],['Use a 16 m fence. Make two fields with different numbers of flowers',gf[2]]]);if(gf[0]&&gf[1]&&gf[2])win()}
+
+/* 11. Which unit? */
+const W11=[['🎀','How long is the ribbon?',0,'You move along it one way.'],['🧱','How much paint covers the wall?',1,'Paint covers a surface.'],['🏊','How much water fills the pool?',2,'Water fills space.'],['🐍','A curly snake, from nose to tail?',0,'Curly or straight, you only move along it. One number is enough.'],['🎁','How much paper wraps the box?',1,'Paper covers the outside surface, even on a 3D box.'],['🚧','How long is the fence around a park?',0,'The park is a surface, but the fence is a length.'],['🎈','How much air is in the balloon?',2,'Air fills space.'],['🟩','How much grass is on the football field?',1,'Grass covers a surface.'],['🚚','How much sand is in the truck?',2,'Sand fills space.']];let n11,s11;
+function which(){n11=s11=0;wq()}
+function wq(){if(n11==W11.length){$('x').innerHTML=`<h3>${s11} of ${W11.length} on first try</h3><div class="row"><button onclick="which()">Play again</button></div>`;win();return}
+const w=W11[n11];$('x').innerHTML=`<p class="step">${n11+1} of ${W11.length}</p><p class="q"><span style="font-size:44px;vertical-align:middle">${w[0]}</span> ${w[1]}</p><div class="row">${btns(['Go along it: m','Cover it: m²','Fill it: m³'],'wa')}</div><div class="say" id="m" aria-live="polite">Do you go along it, cover it or fill it?</div>`}
+function wa(i){const w=W11[n11],ok=i==w[2];s11+=ok;S.querySelectorAll('#x .row button').forEach((b,j)=>{b.disabled=true;b.setAttribute('aria-pressed',j==w[2])});say(`<b>${ok?'Yes!':'Look again.'}</b> ${w[3]}<br><button onclick="n11++;wq()">Next</button>`)}
+
+/* 12. Bust the mistake. The first option is always the right one here; the game shuffles them. */
+const Q=[['Tara says 8 hands. Dad says 6 hands. It is the same table. Who is wrong?',['Nobody','Tara','Dad'],'Their "one" is different. Each number is right for its own hand.'],['A stick lies from 2 cm to 7 cm on a ruler. How long is it?',['5 cm','7 cm'],'Count the spaces from where it starts, not the last number.'],['A line gets longer and longer. Does it become 2D?',['No','Yes'],'It needs a new direction, not more length.'],['Can a 2 × 1 rectangle measure a floor?',['Yes, but a square is simpler','No, never'],'It covers with no gaps. But you must always say which way it lies.'],['How many cm² are in 1 m²?',['10,000','100'],'100 rows with 100 small squares in each row.'],['Two fields have the same fence. Do they have the same area?',['Not always','Always'],'4 × 4 and 6 × 2 both need 16 m of fence. The areas are 16 m² and 12 m².'],['A square with 2 m sides. What is its area?',['4 m²','2 m²'],'Two rows of two squares.'],['You measure a table in feet, not metres. What changes?',['The number','The table'],'A new unit gives a new count. The table stays the same.'],['A sheet of real paper is…',['3D','2D'],'It is very thin, but it has thickness. Only its surface is 2D.'],['A room is 3 m × 2 m × 2 m. How many 1 m cubes fill it?',['12','7','16'],'6 cubes in a layer, 2 layers. Adding gives 7. Counting faces you see gives 16.'],['Is a diagonal on the floor a third dimension?',['No','Yes'],'You can get there with only length and width. Up is the new one.'],['A puddle has no formula. Does it have an area?',['Yes','No'],'It covers a surface, so it has an area. Cover it and count.']];let n,score,ord;
+function quiz(){n=score=0;ask()}
+function ask(){if(n==Q.length){$('x').innerHTML=`<h3>${score} of ${Q.length} on first try</h3><p>Scientists change their minds when a test shows something new. Tell a friend one thing that surprised you.</p><div class="row"><button onclick="quiz()">Try again</button></div>`;win();return}
+ord=Q[n][1].map((_,i)=>i);for(let i=ord.length-1;i;i--){const j=Math.random()*(i+1)|0;[ord[i],ord[j]]=[ord[j],ord[i]]}
+$('x').innerHTML=`<p class="step">${n+1} of ${Q.length}</p><p class="q">${Q[n][0]}</p><div class="row">${btns(ord.map(i=>Q[n][1][i]),'ans')}</div><div class="say" id="m" aria-live="polite"></div>`}
+function ans(i){const ok=ord[i]==0;score+=ok;S.querySelectorAll('#x .row button').forEach((b,j)=>{b.disabled=true;b.setAttribute('aria-pressed',ord[j]==0)});say(`<b>${ok?'Yes!':'Good try. Think again.'}</b> ${Q[n][2]}<br><button onclick="n++;ask()">Next</button>`)}
+
+/* Missions: title, question, options, right answer, experiment, big idea, why, try for real, extra (11 to 14) */
+const M=[
+['What is a unit?','A child and a grown-up measure the same table with their hands. Will they get the same number?',['Yes','No'],1,unit,'Unit means ONE.','You choose a thing and call it "one". Then you count how many ones. A <b>unit</b> can be anything: a hand, a book, an apple. A <b>unit of measurement</b> is a "one" that everybody agrees on, like 1 metre. So your answer and mine can match.','Measure your bed with your hand. Ask a grown-up to do it too. Then use a tape measure.','If the unit is half as long, what happens to the number? Why?'],
+['A dot goes for a walk','You dip a pencil in paint and roll it sideways on paper. What does it leave?',['A dot','A thin line','A filled shape'],2,move,'Every new direction makes a new dimension.','Move a dot: a line. Roll the line: a surface. Lift the surface: a cube. The unit grows in the same way: <b>1 m → 1 m² → 1 m³</b>. A unit tells you how many directions you are measuring.','Dip a pencil in paint and roll it on paper. Then push it forward by its tip. Compare the two marks.','A 1 m square sweeps up only 2 cm. How many cm³ did it make?'],
+['The corner detective','How many different directions do you need to make a flat floor?',['1','2','3'],1,room,'Two different directions make a plane.','A plane is a flat surface, like a floor or a wall. Two planes meet in a <b>line</b>. Three planes meet at a <b>point</b>: the corner. Dimension means how many numbers you need to say <b>where</b> something is.','Stand in a corner. Put one hand on each wall. Find the line where they meet and the point on the floor.','When you count from the other end, the numbers change. Did the ball move?'],
+['Can string measure cloth?','Can we use metres of string to say how big a cloth is?',['Yes','No'],1,thread,'A line cannot measure a surface.','A line has length but no width. Thin string needs more metres, thick rope needs fewer. The answer keeps changing. So to measure a <b>surface</b>, the unit must be a small <b>surface</b> too.','Cover a book with wool. Cover it again with ribbon. Measure both. Do they match?','How many metres of 0.1 mm thread would cover the same cloth?'],
+['Cover the floor','Which shapes can cover a floor with no gaps?',['Only squares','Squares and some others','Every shape'],1,cover,'Many shapes can cover. Not only squares.','Squares, rectangles, triangles and hexagons all cover with no gaps. A fair unit must leave <b>no gaps</b> and <b>no overlaps</b>, and be the <b>same size</b> each time. So why did we choose the square? Find out next.','Cover a tray with coins, then with square paper. Which one leaves gaps?','Can a pentagon with 5 equal sides cover a floor? Draw it and try.'],
+['Square or rectangle?','A 2 × 1 rectangle also covers a floor. So why do we use squares?',['Rectangles leave gaps','A square is the same both ways','A square is bigger'],1,duel,'A square is 1 this way and 1 that way.','A rectangle is <b>not wrong</b>. It can measure a floor. But it is 2 one way and 1 the other, so you must say how it lies and use two rulers. A square is the same in both directions. One ruler is enough, and <b>length × width counts the squares</b>. That is why we say 1 <b>square</b> metre.','Cover a table with dominoes or playing cards. Turn them. Did anything need cutting?','One 2 × 1 rectangle is 2 m². Change the rule length × width so it counts rectangles.'],
+['Fill the box','A box is 3 m long, 2 m wide and 2 m high. How many 1 m cubes fill it?',['7','12','16'],1,box,'To measure space, fill it with cubes.','A cube is 1 m in all three directions, so it stacks with no gaps. Count one row, then one layer, then all the layers: <b>length × width × height</b>. Bricks can fill a box too, but you must say which way they lie.','Fill a lunch box with sugar cubes or toy blocks. Count one layer first.','Double all three sides of a box. Does it hold 2 times more, or something else?'],
+['No formula? No problem!','A puddle has a wobbly edge and no formula. Can you still measure it?',['No','Yes'],1,noform,'Cover it or fill it, then count.','People measured before they had formulas. For a <b>surface</b>, cover it with squares and count. For a <b>space</b>, fill it with cubes or water. A formula is only a <b>fast way to count</b>.','Draw around your foot on squared paper and count. Then drop a stone in a jar and mark the water.','What happens to the answer if the squares get smaller and smaller forever?'],
+['How did it all start?','Long ago, floods covered the farms in Egypt. What did people use to measure the land?',['Ropes','Metre sticks'],0,hist,'People made units because they needed to be fair.','First came body units. Then came one agreed length. A rope measures 1 direction. A field has 2 directions, so people used a <b>square</b> of land. Today the whole world can share the metre.','Make a rope with knots at equal spaces. Measure your garden or a room.','Invent your own unit for length. Now make its square unit and its cube unit.'],
+['Fence or field?','Two fields use the same length of fence. Do they grow the same number of flowers?',['Always','Not always'],1,farmer,'Around is a length. Inside is a surface.','A fence goes <b>along</b> the edge, so we use metres. Flowers <b>cover</b> the soil, so we use square metres. The same fence can hold a big field or a thin one.','Tie a loop of string. Make a thin shape, then a fat one. Which holds more buttons?','With a 24 m fence, which rectangle grows the most flowers?'],
+['Which unit?',0,0,0,which,'Along, cover or fill?','Go <b>along</b> it: metres. <b>Cover</b> it: square metres. <b>Fill</b> it: cubic metres. Ask what you are measuring, not what the object is. One box has edges (m), sides (m²) and space inside (m³).','Choose one thing at home. Find something in it to measure with m, m² and m³.','Why do we measure land in m² but rain in mm?'],
+['Bust the mistake',0,0,0,quiz,'Wrong ideas help us learn.','Every good scientist has been wrong. What matters is the test, and the reason you give after it.','Ask someone at home one of these questions. Can you show them why?','Write your own trick question about units.']];
+let cur=0,g0=null,done={};try{done=JSON.parse(localStorage.ssl_done||'{}')}catch(e){}
+const IC=['✋','✏️','🏠','🧵','🧩','🔲','📦','💧','🏺','🌼','📏','💡'],SN=['Unit','Dot','Corner','String','Floor','Square','Box','Puddle','History','Fence','Which?','Mistakes'],
+COL=[['#7357d8','#eee9ff'],['#b8540a','#ffead6'],['#2b69ad','#e2efff'],['#bd3c76','#ffe3ee'],['#0f766f','#d9f5f0'],['#7357d8','#eee9ff'],['#b8540a','#ffead6'],['#2b69ad','#e2efff'],['#8a5a00','#fff0c2'],['#bd3c76','#ffe3ee'],['#0f766f','#d9f5f0'],['#7357d8','#eee9ff']];
+// Missions 1 to 7 open the topics. scripts/common.js uses the same number.
+const CORE=7,coreDone=()=>{let c=0;for(let i=0;i<CORE;i++)c+=done[i]?1:0;return c};
+const PAL=`<svg class="dot-pal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#ff9a4d"/><circle cx="17" cy="21" r="3.200" fill="#20243a"/><circle cx="31" cy="21" r="3.200" fill="#20243a"/><circle cx="18" cy="20" r="1" fill="#fff"/><circle cx="32" cy="20" r="1" fill="#fff"/><path d="M16 29q8 8 16 0" fill="none" stroke="#20243a" stroke-width="2.600" stroke-linecap="round"/></svg>`;
+function win(){if($('w')&&!$('w').innerHTML){$('w').innerHTML=`<button class="main" onclick="idea()">What did I find out?</button>`}}
+function idea(){const m=M[cur],before=coreDone();done[cur]=1;try{localStorage.ssl_done=JSON.stringify(done)}catch(e){}bar();
+$('w').innerHTML=`<div class="idea" id="i" tabindex="-1"><p class="big">${m[5]}</p>${g0==null?'':`<p>You guessed <b>${m[2][g0]}</b>. ${g0==m[3]?'Your test agreed with you.':'The test showed something new. Now you know more than before.'}</p>`}<p>${m[6]}</p><p><b>Try it for real:</b> ${m[7]}</p><details><summary>Extra challenge (11 to 14)</summary><p>${m[8]}</p></details><p class="step">⭐ You earned a star. Write one thing in your notebook.</p></div>`+(before<CORE&&coreDone()==CORE?`<div class="won">${'#ffe27a,#7fe0b0,#ffb1cf,#9fd0ff'.split(',').map((c,k)=>[0,1,2,3,4].map(j=>`<s style="left:${(k*5+j*21+4)%98}%;background:${c};animation-delay:${(k*3+j)%7/6}s"></s>`).join('')).join('')}${PAL}<h3>You are a Shape Scientist!</h3><p>All 9 topics are open now.</p><a class="go" href="index.html#topics">Choose a topic →</a></div>`:'');$('i').focus({preventScroll:true});$('i').scrollIntoView({block:'nearest',behavior:still.matches?'auto':'smooth'})}
+function guess(i){g0=i;const m=M[cur];$('q').innerHTML=`<p class="guess">My guess: <b>${m[2][i]}</b>. Now test it!</p>`;m[4]()}
+function bar(){const c=coreDone(),st=i=>`<button class="stop ${done[i]?'done':''}" style="--k:${COL[i][0]};--s:${COL[i][1]}" aria-pressed="${i==cur}" title="${M[i][0]}" aria-label="Mission ${i+1}: ${M[i][0]}${done[i]?', done':''}" onclick="go(${i})"><i>${IC[i]}</i><span>${SN[i]}</span></button>`,all=M.map((m,i)=>i);
+$('nav').innerHTML=`<p>${c<CORE?`${c} of ${CORE} done. Finish all ${CORE} to open the topics.`:'All topics are open! <a href="index.html#topics">Choose a topic →</a>'}</p><div class="stops core" style="--done:${Math.max(0,c-.5)/CORE*100}%">${all.slice(0,CORE).map(st).join('')}</div><p class="extra">Bonus missions</p><div class="stops">${all.slice(CORE).map(st).join('')}</div>`}
+function go(i,top){tok++;cur=i;g0=null;const m=M[i];bar();S.style.setProperty('--m',COL[i][0]);S.style.setProperty('--soft',COL[i][1]);
+S.innerHTML=`<p class="step">${IC[i]} ${i<CORE?`Mission ${i+1} of ${CORE}`:`Bonus mission ${i-CORE+1} of ${M.length-CORE}`}</p><h2 id="t" tabindex="-1">${m[0]}</h2>${m[1]?`<p class="q">${m[1]}</p>`:''}<div id="q">${m[1]?`<div class="row">${btns(m[2],'guess')}</div><p class="guess">Make a guess to open the experiment. Wrong guesses are welcome.</p>`:''}</div><div id="x"></div><div id="w"></div><div class="end">${i?`<button onclick="go(${i-1},1)">← Back</button>`:'<span></span>'}${i<M.length-1?`<button onclick="go(${i+1},1)">Next mission →</button>`:''}</div>`;
+if(!m[1])m[4]();if(top){$('t').focus({preventScroll:true});S.scrollIntoView()}}
+try{$('nb').value=localStorage.nb||''}catch(e){}
+$('nb').oninput=e=>{try{localStorage.nb=e.target.value}catch(x){}};
+go(Math.max(0,M.findIndex((m,i)=>!done[i])));
+</script></body></html>

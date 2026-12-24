@@ -21,3 +21,7 @@ write new questions in the same format, and copy the HTML page, changing the two
 
 ## Audience and navigation
 The site is written for ages 8 to 14 (no age bands). Every page has a pagination bar (previous / numbered / next) driven by `ORDER` in `scripts/common.js`, and multi-section pages also have previous / next section buttons.
+
+## Starter lab (prerequisite)
+`shape-scientist-lab.html` comes before every topic. Missions 1 to 7 (about 15 minutes) open the topics; 5 more are a bonus.
+The number 7 is `CORE` in `scripts/common.js` and in the lab page: change both together. Children who already have topic stars stay unlocked, and parents or teachers can open everything from the home page.

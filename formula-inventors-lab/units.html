@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Units & Measuring · Formula Inventors Lab</title><meta name="description" content="Before any formula, ask: what am I measuring? Boundary, surface, or space inside?">
-<link rel="stylesheet" href="styles/style.css"></head>
+<link rel="stylesheet" href="styles/style.css?v=2"></head>
 <body data-module="units">
 <header><div class="wrap"><div class="topline"><a class="home" href="index.html">← Home · Formula Inventors Lab</a></div>
 <h1 class="mh1">📏 Units & Measuring</h1><p class="lead">Before any formula, ask: what am I measuring? Boundary, surface, or space inside?</p></div></header>
@@ -44,7 +44,7 @@
 </section>
 <footer>🌟 A formula is a shortcut for a relationship you understand. <a class="home" href="index.html">← Back to all topics</a></footer>
 </main>
-<script src="scripts/common.js"></script>
+<script src="scripts/common.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id);
 $('unitChoice').addEventListener('change',()=>{let v=$('unitChoice').value,info={length:['metres (m)','📏','One direction: length.'],area:['square metres (m²)','🟦','Two directions multiplied: length × width.'],volume:['cubic metres (m³)','🧊','Three directions multiplied: length × width × height.']}[v];$('unitFormula').textContent=info[0];$('unitVisual').innerHTML='<div style="font-size:3rem">'+info[1]+'</div>';$('unitExplain').textContent=info[2]});

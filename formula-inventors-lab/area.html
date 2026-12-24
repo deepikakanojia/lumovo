@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Area · Formula Inventors Lab</title><meta name="description" content="Find out how much surface a shape covers, and why the formulas work.">
-<link rel="stylesheet" href="styles/style.css"></head>
+<link rel="stylesheet" href="styles/style.css?v=2"></head>
 <body data-module="area">
 <header><div class="wrap"><div class="topline"><a class="home" href="index.html">← Home · Formula Inventors Lab</a></div>
 <h1 class="mh1">🟦 Area</h1><p class="lead">Find out how much surface a shape covers, and why the formulas work.</p></div></header>
@@ -63,7 +63,7 @@
 </div><button class="btn" onclick="complete('circle')">Circle explorer badge ✓</button></section>
 <footer>🌟 A formula is a shortcut for a relationship you understand. <a class="home" href="index.html">← Back to all topics</a></footer>
 </main>
-<script src="scripts/common.js"></script>
+<script src="scripts/common.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id);
 function rectDraw(){let l=+$('rectL').value,w=+$('rectW').value;$('rectLv').textContent=l;$('rectWv').textContent=w;$('rowCount').textContent=l;$('colCount').textContent=w;$('rectArea').textContent=(l*w)+' square units';$('rectReason').textContent=l+' squares in each row × '+w+' rows = '+(l*w)+' unit squares. Multiplication is a quicker way to count equal rows.';let cell=32,ox=(460-l*cell)/2,oy=(300-w*cell)/2,s='';for(let y=0;y<w;y++)for(let x=0;x<l;x++)s+=`<rect x="${ox+x*cell}" y="${oy+y*cell}" width="${cell}" height="${cell}" fill="${(x+y)%2?'#dcd4ff':'#eeeaff'}" stroke="#8b78dc" stroke-width="1.4"/>`;s+=`<text x="230" y="18" text-anchor="middle" font-size="13" fill="#51428e" font-weight="bold">${l} columns × ${w} rows</text>`;$('rectSvg').innerHTML=s}
