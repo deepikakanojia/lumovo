@@ -52,3 +52,13 @@
   hold.onclick = function () { held = !held; box.classList.toggle('held', held); hold.setAttribute('aria-label', held ? 'Play the animation' : 'Pause the animation'); run(); };
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; run(); }, { threshold: .4 }).observe(svg); else { seen = true; run(); }
 })();
+
+/* Growth line under the game: See it, Ask why, Find how, Use it. Repeats while it is on screen. */
+(function () {
+  var g = document.querySelector('.grow'); if (!g || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var li = g.querySelectorAll('li'), t = g.querySelector('svg').cloneNode(true), k = 0, timer = 0, seen = false, box = document.getElementById('fence');
+  t.setAttribute('class', 'gtrack'); g.insertBefore(t, g.firstChild); g.classList.add('glow-run', 'gstep0');
+  function show() { for (var i = 0; i < 5; i++) g.classList.toggle('gstep' + i, i === k); li.forEach(function (l, i) { l.classList.toggle('on', i < k); l.classList.toggle('now', i === k - 1); }); }
+  function next() { timer = 0; if (!seen) return; if (!(box && box.classList.contains('held'))) { k = (k + 1) % 5; show(); } timer = setTimeout(next, k === 4 ? 5000 : k ? 1300 : 500); }
+  new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen && !timer) timer = setTimeout(next, 400); }, { threshold: .5 }).observe(g);
+})();
