@@ -44,7 +44,7 @@
 </section>
 <footer>🌟 A formula is a shortcut for a relationship you understand. <a class="home" href="index.html">← Back to all topics</a></footer>
 </main>
-<script src="scripts/common.js?v=2"></script>
+<script src="scripts/common.js?v=3"></script>
 <script>
 const $=id=>document.getElementById(id);
 $('unitChoice').addEventListener('change',()=>{let v=$('unitChoice').value,info={length:['metres (m)','📏','One direction: length.'],area:['square metres (m²)','🟦','Two directions multiplied: length × width.'],volume:['cubic metres (m³)','🧊','Three directions multiplied: length × width × height.']}[v];$('unitFormula').textContent=info[0];$('unitVisual').innerHTML='<div style="font-size:3rem">'+info[1]+'</div>';$('unitExplain').textContent=info[2]});
