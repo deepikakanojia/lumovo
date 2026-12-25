@@ -115,13 +115,13 @@ label.inline{display:inline-flex;align-items:center;gap:8px}
 
 /* ===== Starter lab: the first thing a child sees, before the topics ===== */
 .topic .progress-track{flex:none;width:100%;margin-bottom:6px}
-.start{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center;padding:26px 44px;border-radius:30px;color:#fff;background:radial-gradient(circle at 88% 12%,#e0609a 0,transparent 46%),linear-gradient(125deg,#4b35b0,#7446cf);box-shadow:0 20px 50px rgba(83,55,180,.3);scroll-margin-top:16px}
+.start{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center;padding:31px 44px;border-radius:30px;color:#fff;background:radial-gradient(circle at 88% 12%,#e0609a 0,transparent 46%),linear-gradient(125deg,#4b35b0,#7446cf);box-shadow:0 20px 50px rgba(83,55,180,.3);scroll-margin-top:16px}
 .start>div{display:grid;grid-template-columns:auto 1fr;gap:0 24px;align-items:center}.start>div>*{grid-column:1/-1}.start>div>.start-go{grid-column:1}.start>div>.start-steps{grid-column:2;grid-row:4}
 .start h2{font-size:clamp(2.1rem,3.9vw,3.4rem);line-height:1.12;margin:14px 0 8px}.start p{font-size:clamp(1.18rem,1.55vw,1.4rem);margin:0;color:#f3eeff;max-width:620px;text-wrap:balance}
 .start-tags{display:flex;flex-wrap:wrap;gap:9px}.start .start-tags span{background:#ffffff2e;color:#fff;font-size:1.05rem;font-weight:800;padding:6px 16px;border-radius:99px}.start .start-tags .t-time{background:#ffe27a;color:#4d3700}
 .start-steps{display:flex;align-items:center;gap:6px;margin:22px 0 0}.start-steps i{flex:0 1 32px;height:12px;border-radius:9px;background:#ffffff3d}.start-steps i.on{background:#7fe0b0}.start-steps b{margin-left:6px;white-space:nowrap}
 .start-go{display:inline-flex;align-items:center;min-height:60px;margin-top:22px;background:#ffe27a;color:#3d2c00;font-weight:850;font-size:1.35rem;text-decoration:none;padding:10px 26px;border-radius:16px;box-shadow:0 8px 20px rgba(30,10,90,.28);transition:transform .2s}.start-go:hover{transform:translateY(-2px)}.start-go:focus-visible{outline:4px solid #fff;outline-offset:3px}
-.start-art{width:100%;height:clamp(200px,22.5vw,345px)}
+.start-art{width:100%;height:clamp(240px,27vw,414px)}
 .start-art .a1{animation:hop 2.6s ease-in-out infinite}.start-art .a2,.start-art .a3,.start-art .a4{animation:pop .6s both;transform-box:fill-box;transform-origin:center}.start-art .a2{animation-delay:.3s}.start-art .a3{animation-delay:.7s}.start-art .a4{animation-delay:1.1s}
 @keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-14px)}}@keyframes pop{from{opacity:0;transform:scale(.4)}}
 @media(max-width:760px){.start{grid-template-columns:1fr;padding:24px 20px;gap:14px}.start-art{height:auto}.start-art text{font-size:18px}.start>div{column-gap:14px}.start-go{padding:8px 16px;font-size:1rem}.start-steps i{min-width:4px}.start-steps b{font-size:.9rem}}
@@ -160,3 +160,4 @@ label.inline{display:inline-flex;align-items:center;gap:8px}
 @media(max-width:600px){.map .topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px;padding:24px 10px 26px}.spot:last-child{grid-column:1/-1;width:calc(50% - 5px);justify-self:center}.spot{aspect-ratio:1.02}.spot .float>b{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.spot .float,.spot .tip,.map-start{transition:none;animation:none!important}}
 .hero h1{max-width:none;font-size:clamp(2.5rem,5.4vw,4.6rem)}.hero h1>span{display:block;text-wrap:balance}
+@media(max-width:760px){.start{padding-block:35px}.start-art{height:240px}}

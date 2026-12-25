@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>(function(){var t=null;try{t=localStorage.getItem('upleaf-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
   <link rel="stylesheet" href="../assets/site.css?v=20261225c">
+<link rel="stylesheet" href="../assets/fence.css?v=5">
 </head>
 <body>
   <!-- OFFER STRIP -->
@@ -241,8 +242,9 @@
               <h3>Maths Mastery</h3>
               <p class="lead-in">Beyond marks. Think like a scientist.</p>
               <p>Your child won't memorise the formula. They'll see it in real life, work it out and use it.</p>
+              <p class="fw-tip">Watch it together. First count the steps, then the rule appears.</p>
             </div>
-            <div class="mastery-media"><img src="../maths-mastery-demo/perimeter-quest.jpg" alt="Demo lesson illustration: a child and a robot build a glowing garden fence" loading="lazy"></div>
+            <div class="fence" id="fence" role="group" aria-label="Animation: a robot walks round a garden and finds the perimeter rule"></div>
           </div>
           <!-- Growth line: it draws itself once when it comes on screen (assets/site.js) -->
           <div class="grow">
@@ -314,5 +316,6 @@
   </footer>
 
   <script src="../assets/site.js?v=20261225c"></script>
+<script src="../assets/fence.js?v=4" defer></script>
 </body>
 </html>
