@@ -12,6 +12,25 @@ document.getElementById('year').textContent=new Date().getFullYear();
   m.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
   });
 })();
+// Resources menu: only the three groups show first. A mouse opens a group on hover, touch and keyboard on press.
+(function(){
+  var m=document.getElementById('tools-menu');if(!m)return;
+  var cats=[].slice.call(m.querySelectorAll('.cat')),btns=cats.map(function(c){return c.querySelector('.cat-btn')}),wide=matchMedia('(min-width:1151px) and (hover:hover)'),timer,touch=false;
+  function show(c){cats.forEach(function(x,i){var on=x===c;x.classList.toggle('open',on);btns[i].setAttribute('aria-expanded',on)})}
+  m.addEventListener('toggle',function(){if(!m.open)show(null)});
+  m.addEventListener('pointerdown',function(e){touch=e.pointerType!=='mouse'});
+  m.addEventListener('pointerleave',function(){clearTimeout(timer)});
+  cats.forEach(function(c,i){
+    c.addEventListener('pointerenter',function(e){clearTimeout(timer);if(e.pointerType==='mouse'&&wide.matches)timer=setTimeout(function(){show(c)},cats.some(function(x){return x.classList.contains('open')})?130:40)});
+    btns[i].addEventListener('click',function(e){clearTimeout(timer);show(wide.matches&&e.detail&&!touch?c:c.classList.contains('open')?null:c)});
+    c.addEventListener('keydown',function(e){
+      var k=e.key,links=[].slice.call(c.querySelectorAll('.cat-panel a')),at=links.indexOf(document.activeElement),step=k==='ArrowDown'?1:k==='ArrowUp'?-1:0;
+      if(step){e.preventDefault();if(at<0)btns[(i+step+btns.length)%btns.length].focus();else links[(at+step+links.length)%links.length].focus()}
+      else if(k==='ArrowRight'&&at<0){e.preventDefault();show(c);links[0].focus()}
+      else if(k==='ArrowLeft'&&at>=0){e.preventDefault();btns[i].focus()}
+    });
+  });
+})();
 // Onboarding dashboard: the video loops while it is on screen. A feature button shows that page instead.
 (function(){
   if(!document.getElementById('ob-vid'))return;
